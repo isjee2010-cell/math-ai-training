@@ -101,6 +101,10 @@ table.t th{background:#F6F3FC;font-size:13.5px}
 table.t input{width:100%;border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:14px}
 table.t .seg .chip{font-size:13px;padding:1px 8px}
 .talk{background:var(--butter);border-radius:12px;padding:10px 14px;font-size:15.5px;margin-bottom:10px}
+.pad{border:2px dashed var(--teal);background:var(--mint);border-radius:14px;padding:11px 16px;margin:2px 0 16px;font-size:15.5px}
+.pad>b{display:block;color:var(--teal-d);font-size:17px;margin-bottom:3px}
+.pad .pnote{color:var(--muted);font-size:14px;margin-top:3px}
+.pad .btn{display:inline-block;margin-top:9px;text-decoration:none}
 .talk b{margin-right:6px}
 details.reveal{font-size:14.5px;margin-top:6px}
 details.reveal summary{cursor:pointer;color:var(--accent-d);font-weight:700}
@@ -133,6 +137,9 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
   .stage-head h2{font-size:17px}
   .goal{font-size:11px;margin-bottom:3px}
   .out{font-size:10px;margin-bottom:6px;border:1px solid #e0d6b0}
+  .pad{font-size:10px;padding:4px 9px;margin:2px 0 6px;border-width:1px;border-radius:8px;break-inside:avoid}
+  .pad>b{font-size:11px;margin-bottom:0}
+  .pad .pnote{font-size:9px;margin-top:1px}
   .step{border:1px solid #aaa;border-radius:8px;margin-bottom:6px;break-inside:auto}
   .step>h3{padding:4px 9px;font-size:12px;break-after:avoid}
   .step .wide{break-inside:avoid}
@@ -227,7 +234,7 @@ const STAGES=[
  out:'준비 확인 → 캔버스는 아직 비워 둠',
  steps:[
   {k:'준비',min:20,
-   todo:['쓸 AI 하나 고르기 (ChatGPT·Claude·Gemini 유료 계정)','스킬로 설치할지, 대화마다 md 파일을 첨부할지 정하기 (스킬 묶음의 install-guide.md 참고)','아래 카드 하나로 첫 응답 시험하기','맨 위 "내 수업 정보" 채우기 (모둠 단원이 정해지면)'],
+   todo:['쓸 AI 하나 고르기 (ChatGPT·Claude·Gemini 유료 계정)','스킬로 설치할지, 대화마다 md 파일을 첨부할지 정하기 (스킬 묶음의 install-guide.md 참고)','아래 카드 하나로 첫 응답 시험하기','맨 위 "내 수업 정보" 채우기 (모둠 단원이 정해지면)','패들렛을 열어 두기 (단계가 끝날 때마다 ①~⑤ 칸에 결과를 올려요)'],
    checks:['첫 응답이 바로 결과물을 내지 않고, 성취기준이나 빠진 정보를 먼저 물었다','학생 실명·지도서 파일을 대화에 넣지 않았다'],
    cards:[
     {lv:'디딤',title:'md 파일 첨부로 시작하기',how:'01-lesson-flow-designer.md를 대화창에 첨부하고 아래 글을 보내요.',
@@ -241,6 +248,7 @@ const STAGES=[
 {id:'s1',tab:'① 설계',title:'① 설계',tm:'09:55–10:40 · 45분',
  goal:'공개 성취기준에서 출발해 모둠 단원의 1~3차시 흐름을 정합니다.',
  out:'산출물: 1~3차시 흐름표 → 캔버스 ① 줄',
+ pad:'1~3차시 흐름표, 그리고 "버린 것 하나와 그 까닭" 한 줄',
  talk:'AI가 짠 흐름에서 버릴 것 하나는 무엇이고, 왜 버리는가?',
  steps:[
   {k:'협의',min:10,
@@ -280,6 +288,7 @@ const STAGES=[
 {id:'s2',tab:'② 준비',title:'② 준비',tm:'10:50–11:50 · 60분',
  goal:'각자 자기 차시의 수업 자료 1개를 만들고, 자료 안에 "생각할 틈"을 넣습니다. 모둠 4명이 종류를 나눠요.',
  out:'산출물: 1인 1자료 (링크 또는 캡처) → 캔버스 ② 줄',
+ pad:'만든 자료(링크 또는 캡처)와 "학생이 멈춰서 생각하는 곳" 한 줄',
  talk:'이 자료에서 학생이 멈춰서 생각하는 곳은 어디인가?',
  steps:[
   {k:'협의',min:10,
@@ -320,6 +329,7 @@ const STAGES=[
 {id:'s3',tab:'③ 실행',title:'③ 실행',tm:'13:15–14:05 · 50분',
  goal:'수업 중 AI가 들어갈 장면을 정합니다. 노트북 챗봇과 확인 퀴즈 세트 중 하나를 골라 만들고, 서로 깨뜨려 봅니다.',
  out:'산출물: 수업 중 AI 사용 장면 1개 → 캔버스 ③ 줄',
+ pad:'챗봇 지침 또는 퀴즈 세트, 그리고 깨뜨려 본 결과 한 줄 (어떤 말에 무너졌는지, 어떻게 고쳤는지)',
  talk:'수업 중에 학생이 AI를 직접 쓰게 할 것인가, 교사만 쓸 것인가?',
  steps:[
   {k:'협의',min:10,
@@ -354,6 +364,7 @@ const STAGES=[
 {id:'s4',tab:'④ 평가',title:'④ 평가',tm:'14:05–14:45 · 40분',
  goal:'AI가 평가를 어디까지 도울 수 있는지 직접 비교합니다. 문항 변형은 모두 하고, 채점 비교는 빨리 끝난 모둠이 합니다.',
  out:'산출물: 형성평가 문항과 채점 기준 → 캔버스 ④ 줄',
+ pad:'변형한 형성평가 문항과 채점 기준, 그리고 직접 풀어 확인한 것 한 줄',
  talk:'AI 채점 초안에서 어디부터 교사가 직접 볼 것인가?',
  steps:[
   {k:'협의',min:5,
@@ -400,6 +411,7 @@ const STAGES=[
 {id:'s5',tab:'⑤ 성찰',title:'⑤ 성찰',tm:'14:55–15:15 · 20분',
  goal:'AI와 일한 과정을 돌아보고, AI가 틀린 순간을 다음 수업의 규칙으로 남깁니다.',
  out:'산출물: 캔버스의 검증 방법 칸, 패들렛에 모은 KPT 글',
+ pad:'KPT 성찰 보드의 "글 조합하기"로 만든 글 (T 칸 = 나의 네 번째 원칙)',
  talk:'오늘 AI가 틀렸던 순간을 다음 수업에 어떻게 남길 것인가?',
  steps:[
   {k:'검증',min:7,
@@ -492,6 +504,8 @@ INFO.forEach(f=>{
 
 /* 단계 그리기 */
 const tabs=document.getElementById('tabs');const panels=document.getElementById('panels');
+/* 강사가 주소 뒤에 ?padlet=패들렛주소 를 붙여 나눠 주면 단계마다 '패들렛 열기' 단추가 생긴다 */
+const PADLET=(()=>{try{const u=new URLSearchParams(location.search).get('padlet');if(!u)return '';const url=new URL(u);return (url.protocol==='https:'&&/(^|\.)padlet\.(com|org)$/.test(url.hostname))?url.href:'';}catch(e){return '';}})();
 const cardNodes=[];
 STAGES.forEach((s,si)=>{
   const tb=el('button','tab');tb.type='button';tb.textContent=s.tab;tb.setAttribute('role','tab');tb.dataset.id=s.id;
@@ -565,6 +579,14 @@ STAGES.forEach((s,si)=>{
     if(!stp.cards.length)R.appendChild(el('div','how','아래 표의 말을 모둠원의 챗봇에 그대로 넣어 보고, 실패한 줄은 지침을 고쳐 다시 넣어 보세요.'));
     body.append(L,R);if(WIDE.childNodes.length)body.appendChild(WIDE);box.appendChild(body);p.appendChild(box);
   });
+  if(s.pad){
+    const pd=el('div','pad');pd.setAttribute('role','note');
+    pd.appendChild(el('b',null,'📮 다 했으면 패들렛 '+esc(s.tab.charAt(0))+' 칸에 올리기'));
+    pd.appendChild(el('div',null,'올릴 것: '+esc(s.pad)));
+    pd.appendChild(el('div','pnote','맨 위에 모둠 이름과 내 이름(또는 별명)을 적고, AI가 만든 것에는 내가 검증한 것 한 줄을 붙여요. 학생 이름 같은 개인정보는 올리지 않아요.'));
+    if(PADLET){const a=el('a','btn ghost no-print','패들렛 열기 ↗');a.href=PADLET;a.target='_blank';a.rel='noopener';pd.appendChild(a);}
+    p.appendChild(pd);
+  }
   panels.appendChild(p);
 });
 function refreshCards(){cardNodes.forEach(([pre,t])=>{pre.innerHTML=fillHTML(t);});}
