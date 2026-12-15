@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPT 성찰 보드 — AI를 활용한 수학 수업 설계 연수</title>
+<style>
+:root{
+  --bg:#FBF8F3; --card:#FFFFFF;
+  --lav:#EDE9FB; --mint:#E2F4EC; --peach:#FDEDE4; --skyp:#E4F0FA; --butter:#FBF3DC;
+  --accent:#8B7ED8; --accent-d:#6F63BF; --teal:#57B79C; --teal-d:#3E8A73;
+  --coral:#E8907B; --coral-d:#D97862; --amber:#DBA84B;
+  --ink:#3F3A52; --muted:#8A85A0; --line:#EAE4F2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+button{font-family:inherit;cursor:pointer}
+textarea,input{font-family:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+header{background:linear-gradient(90deg,var(--lav),var(--skyp));padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+header .logo{font-weight:800;font-size:19.5px;letter-spacing:-.3px}
+header .logo span{color:var(--muted);font-weight:400;font-size:14px;margin-left:8px}
+header .save{margin-left:auto;font-size:14px;color:var(--muted)}
+
+main{max-width:1120px;margin:0 auto;padding:26px 18px 60px}
+h1{font-size:29px;letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:16.5px;margin-bottom:18px}
+.sub b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:0 3px 14px rgba(139,126,216,.06)}
+.badge{display:inline-block;background:var(--lav);color:var(--accent-d);font-size:14.5px;font-weight:700;border-radius:14px;padding:3px 13px;margin-bottom:8px}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:10px 20px;font-size:17px;font-weight:700;transition:.15s;box-shadow:0 3px 10px rgba(139,126,216,.25)}
+.btn:hover{background:var(--accent-d)}
+.btn.ghost{background:#fff;color:var(--accent-d);border:2px solid var(--accent);box-shadow:none}
+.btn.quiet{background:#fff;color:var(--muted);border:1px solid var(--line);box-shadow:none;font-weight:600}
+.btn.quiet:hover{color:var(--coral-d);border-color:var(--coral)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* 나 */
+.who{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.who label{font-size:14px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+.who input{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;background:#fff}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+
+/* 칩 */
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:4px 12px;font-size:14.5px;color:var(--ink);transition:.12s}
+.chip:hover{border-color:var(--accent);color:var(--accent-d)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.chip.ev{background:var(--skyp)}
+.chip.ev[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.how{background:var(--butter)}
+.chip.how[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
+.chip.starter{background:var(--lav)}
+
+/* KPT */
+.kpt{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kcol{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.kcol h3{padding:10px 14px;font-size:18.5px}
+.kcol h3 small{display:block;font-weight:400;font-size:14px;opacity:.8}
+.kcol .body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.kcol textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:16px;line-height:1.5;resize:vertical;min-height:92px}
+.kcol input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:15.5px}
+.kcol label,.lab{font-size:14px;font-weight:700;color:var(--muted);display:block;margin:8px 0 3px}
+.req{color:var(--coral-d);font-weight:700}
+.k-keep h3{background:var(--mint)} .k-prob h3{background:var(--peach)} .k-try h3{background:var(--lav)}
+.kcol.warn{box-shadow:0 0 0 3px var(--coral)}
+
+/* 근거 카드 */
+.tray{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.evcard{border:1px solid var(--line);border-radius:10px;background:#FCFBFE;overflow:hidden}
+.evhead{display:flex;justify-content:space-between;align-items:center;background:var(--mint);padding:4px 9px;font-size:13.5px;font-weight:700;color:var(--teal-d)}
+.evhead button{background:none;border:none;color:var(--muted);font-size:16px;padding:0 2px}
+.evhead button:hover{color:var(--coral-d)}
+.evcard textarea{border:none;border-radius:0;min-height:52px;font-size:15px;background:transparent}
+.evcard img{display:block;max-width:100%;max-height:140px;margin:8px auto;border-radius:8px}
+
+/* 예시 */
+details.example{background:var(--butter);border-radius:12px;padding:10px 14px;margin-bottom:16px}
+details.example summary{cursor:pointer;font-weight:700}
+details.example dl{margin-top:8px;font-size:15.5px}
+details.example dt{font-weight:800;margin-top:6px}
+details.example dd{margin-left:0}
+
+/* 조합 */
+.out{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:12px}
+.out .pane{border-radius:12px;padding:12px;background:var(--skyp)}
+.out .pane h4{font-size:15.5px;margin-bottom:6px}
+#padletText{width:100%;min-height:230px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px;line-height:1.55;background:#fff;resize:vertical}
+#talkText{font-size:16px;line-height:1.7;background:#fff;border-radius:10px;padding:10px;min-height:230px}
+.msg{font-weight:700;font-size:15px}
+.msg.ok{color:var(--teal-d)} .msg.bad{color:var(--coral-d)}
+.hidden{display:none !important}
+.note{font-size:14.5px;color:var(--muted);margin-top:6px}
+footer{text-align:center;color:var(--muted);font-size:15px;padding:24px}
+
+@media(max-width:900px){.kpt{grid-template-columns:1fr}.out{grid-template-columns:1fr}}
+@media(max-width:600px){.who{grid-template-columns:1fr}main{padding:18px 12px 50px}h1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,.btn,.chip,details.example{display:none!important}.kpt{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🪞 KPT 성찰 보드<span>AI를 활용한 수학 수업 설계 · 중등수학 1정 연수</span></div>
+  <div class="save" id="saveMsg" aria-live="polite">입력은 이 브라우저에 자동 저장됩니다</div>
+</header>
+
+<main>
+  <span class="badge">⑤ 성찰</span>
+  <h1>오늘 AI와 일한 하루, 근거를 붙여 돌아보기</h1>
+  <p class="sub">약속 하나: 모든 칸에 근거를 붙입니다. <b>'느낌상'은 오늘 금지어입니다.</b><br>
+  근거는 오늘 만든 것에서 가져옵니다. 캔버스 칸, 점검 결과 표, AI가 한 말 한 줄, 직접 풀어 본 결과, 모둠원 의견.</p>
+
+  <details class="example">
+    <summary>강사의 KPT 한 장 보기 (예시)</summary>
+    <dl>
+      <dt>Keep · AI가 잘 해 준 것</dt>
+      <dd>① 설계: 성취기준을 붙이자 지도안과 수준별 학습지 3종의 뼈대를 한 번에 잡아 주었다. 근거: 수업한차시 점검 결과 표</dd>
+      <dt>Problem · AI가 틀린 순간</dt>
+      <dd>② 준비: 학습지를 PDF로 내보내자 수식이 깨졌는데, AI는 "완성했다"고만 했다. 알아챈 방법: 인쇄 전에 PDF를 직접 열어 봄</dd>
+      <dt>Try · 나의 네 번째 원칙</dt>
+      <dd>학생에게 나가는 파일은 마지막 모양(PDF, 인쇄물)으로 내가 직접 열어 본다. 막으려는 Problem: 화면에서는 멀쩡하고 출력물에서만 깨지는 일</dd>
+    </dl>
+  </details>
+
+  <div class="card">
+    <div class="who">
+      <div><label for="wGroup">모둠</label><input id="wGroup" placeholder="예: 3모둠" data-save></div>
+      <div><label for="wName">이름 또는 별명 (선택)</label><input id="wName" placeholder="패들렛에 보일 이름" data-save></div>
+      <div><span class="lab" id="lvLab">학교급</span>
+        <div class="seg" role="group" aria-labelledby="lvLab" data-single="level">
+          <button class="chip" aria-pressed="false" data-v="중학교">중학교</button>
+          <button class="chip" aria-pressed="false" data-v="고등학교">고등학교</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpt">
+    <!-- Keep -->
+    <section class="kcol k-keep" id="colK" aria-labelledby="hK">
+      <h3 id="hK">Keep · 이어갈 것<small>오늘 AI가 잘 해 준 것</small></h3>
+      <div class="body">
+        <textarea id="kK" placeholder="AI가 무엇을 잘 해 주었나요? 무엇을 만들 때였나요?" data-save></textarea>
+        <span class="lab">어느 단계였나요?</span>
+        <div class="seg" data-single="stageK"></div>
+        <span class="lab">📎 근거 붙이기 (누르면 칸이 생기고, 다시 누르면 뗍니다)</span>
+        <div class="seg" data-ev="K"></div>
+        <div class="tray" id="trayK"></div>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="kcol k-prob" id="colP" aria-labelledby="hP">
+      <h3 id="hP">Problem · 고칠 것<small>AI가 틀린 순간 · <span class="req">근거 필수</span></small></h3>
+      <div class="body">
+        <textarea id="kP" placeholder="AI가 틀리거나, 그럴듯하지만 맞지 않은 결과를 낸 순간은?" data-save></textarea>
+        <span class="lab">어느 단계였나요?</span>
+        <div class="seg" data-single="stageP"></div>
+        <span class="lab">🔎 어떻게 알아챘나요? (여러 개 가능)</span>
+        <div class="seg" data-multi="how"></div>
+        <span class="lab">📎 근거 붙이기</span>
+        <div class="seg" data-ev="P"></div>
+        <div class="tray" id="trayP"></div>
+      </div>
+    </section>
+
+    <!-- Try -->
+    <section class="kcol k-try" id="colT" aria-labelledby="hT">
+      <h3 id="hT">Try · 해볼 것<small>나의 네 번째 원칙</small></h3>
+      <div class="body">
+        <span class="lab">세 가지 원칙: 만들기 전에 협의 · 답 대신 생각할 틈 · 만든 뒤에 검증</span>
+        <textarea id="kT" placeholder="나는 AI와 수업을 준비할 때 ______ 한다." data-save></textarea>
+        <span class="lab">✏️ 시작 문장 (누르면 칸에 들어갑니다)</span>
+        <div class="seg" id="starters"></div>
+        <label for="kTe">🔗 어느 Problem을 막으려는 원칙인가요?</label>
+        <input type="text" id="kTe" placeholder="예: 출력물에서만 수식이 깨지는 일" data-save>
+        <label for="kTw">학교에 돌아가 처음 해 볼 수업 (선택)</label>
+        <input type="text" id="kTw" placeholder="예: 다음 주 중2 확률 도입 차시" data-save>
+      </div>
+    </section>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <b>📋 패들렛에 올릴 글 만들기</b>
+    <p class="note">아래 단추를 누르면 세 칸이 한 편의 글로 묶입니다. 글은 고쳐 써도 됩니다. 복사한 뒤 패들렛에서 <b>+</b>를 누르고 붙여 넣으세요. 첨부한 사진은 글에 담기지 않으니 패들렛에 따로 올립니다.</p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="btnCompose">글 조합하기</button>
+      <button class="btn ghost hidden" id="btnCopy">패들렛용 글 복사</button>
+      <a class="btn ghost hidden" id="btnPadlet" target="_blank" rel="noopener">패들렛 열기 ↗</a>
+      <span class="msg" id="composeMsg" aria-live="polite"></span>
+    </div>
+    <div class="out hidden" id="outBox">
+      <div class="pane"><h4>패들렛용 글</h4><textarea id="padletText" aria-label="패들렛용 글"></textarea></div>
+      <div class="pane"><h4>🎤 모둠에서 30초 말하기</h4><div id="talkText"></div></div>
+    </div>
+  </div>
+
+  <div class="row" style="justify-content:flex-end">
+    <button class="btn quiet" id="btnPrint">인쇄</button>
+    <button class="btn quiet" id="btnClear">모두 지우기</button>
+  </div>
+  <input type="file" id="imgPick" accept="image/*" class="hidden">
+</main>
+
+<footer>✏️ made by 지인섭 · 2026 AI를 활용한 수학 수업 설계 연수</footer>
+
+<script>
+const STAGES=['① 설계','② 준비','③ 실행','④ 평가','⑤ 성찰'];
+const HOW=['직접 다시 풀어 봄','성취기준 원문과 대조','학생이 되어 풀어 봄','모둠원이 찾음','점검 결과 표에서 걸림','출력물을 열어 봄'];
+const HOW_SAY={'직접 다시 풀어 봄':'직접 다시 풀어 보고','성취기준 원문과 대조':'성취기준 원문과 대조해 보고','학생이 되어 풀어 봄':'학생이 되어 풀어 보고','모둠원이 찾음':'모둠원이 찾아 주어','점검 결과 표에서 걸림':'점검 결과 표에서 걸려','출력물을 열어 봄':'출력물을 열어 보고'};
+const EVTYPES={
+  canvas:{label:'캔버스 칸',ph:'캔버스의 어느 칸에 무엇을 적었는지 옮겨 적으세요'},
+  check:{label:'점검 결과 표',ph:'점검 결과 표에서 통과·확인 필요가 나온 항목을 옮겨 적으세요'},
+  ai:{label:'AI가 한 말',ph:'AI의 답 가운데 한두 줄을 그대로 붙여 넣으세요'},
+  solve:{label:'직접 풀어 본 결과',ph:'내가 다시 풀어 본 식이나 값을 적으세요'},
+  peer:{label:'모둠원 의견',ph:'모둠원이 한 말을 적으세요 (이름은 빼도 됩니다)'},
+  img:{label:'🖼 사진',ph:''}
+};
+const STARTERS=['만들기 전에','AI에게 맡기지 않는 것은','학생에게 보여 주기 전에','AI가 "완성했다"고 하면','틀린 것을 찾으면'];
+const KEY='kpt-board-math-ai-v1';
+
+const $=id=>document.getElementById(id);
+const state={single:{},multi:{how:[]},ev:{K:{},P:{}},img:{K:{},P:{}}};
+
+/* ── 칩 만들기 ── */
+function chip(text,cls,pressed){
+  const b=document.createElement('button');
+  b.className='chip'+(cls?' '+cls:''); b.type='button';
+  b.textContent=text; b.setAttribute('aria-pressed',pressed?'true':'false');
+  return b;
+}
+function buildSingle(box,name,values){
+  box.setAttribute('role','group');
+  values.forEach(v=>{
+    const b=chip(v,'',state.single[name]===v); b.dataset.v=v;
+    b.onclick=()=>{state.single[name]=(state.single[name]===v)?'':v;syncSingle(box,name);save();};
+    box.appendChild(b);
+  });
+}
+function syncSingle(box,name){
+  box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===state.single[name]?'true':'false'));
+}
+document.querySelectorAll('[data-single]').forEach(box=>{
+  const name=box.dataset.single;
+  if(name==='level'){
+    box.querySelectorAll('button').forEach(b=>{b.type='button';b.onclick=()=>{state.single.level=(state.single.level===b.dataset.v)?'':b.dataset.v;syncSingle(box,'level');save();};});
+  } else buildSingle(box,name,STAGES);
+});
+const howBox=document.querySelector('[data-multi="how"]');
+HOW.forEach(v=>{
+  const b=chip(v,'how',false); b.dataset.v=v;
+  b.onclick=()=>{
+    const a=state.multi.how, i=a.indexOf(v);
+    if(i<0)a.push(v); else a.splice(i,1);
+    b.setAttribute('aria-pressed',i<0?'true':'false'); save();
+  };
+  howBox.appendChild(b);
+});
+function syncHow(){howBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',state.multi.how.includes(b.dataset.v)?'true':'false'));}
+
+/* ── 근거 ── */
+let imgTarget=null;
+document.querySelectorAll('[data-ev]').forEach(box=>{
+  const col=box.dataset.ev;
+  Object.entries(EVTYPES).forEach(([k,def])=>{
+    const b=chip(def.label,'ev',false); b.dataset.k=k;
+    b.onclick=()=>{
+      if(k==='img'){imgTarget=col;$('imgPick').click();return;}
+      if(k in state.ev[col]) delete state.ev[col][k]; else state.ev[col][k]='';
+      renderTray(col); save();
+    };
+    box.appendChild(b);
+  });
+});
+$('imgPick').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f||!imgTarget)return;
+  const rd=new FileReader();
+  rd.onload=ev=>{state.img[imgTarget]['img'+Date.now()]={name:f.name,src:ev.target.result};renderTray(imgTarget);};
+  rd.readAsDataURL(f); e.target.value='';
+});
+function renderTray(col){
+  const tray=$('tray'+col); tray.replaceChildren();
+  document.querySelectorAll(`[data-ev="${col}"] button`).forEach(b=>{
+    const k=b.dataset.k;
+    const on=k==='img'?Object.keys(state.img[col]).length>0:(k in state.ev[col]);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  Object.keys(EVTYPES).forEach(k=>{
+    if(k==='img'||!(k in state.ev[col]))return;
+    const card=document.createElement('div'); card.className='evcard';
+    const head=document.createElement('div'); head.className='evhead';
+    const t=document.createElement('span'); t.textContent='근거 · '+EVTYPES[k].label;
+    const x=document.createElement('button'); x.type='button'; x.textContent='✕'; x.setAttribute('aria-label',EVTYPES[k].label+' 근거 떼기');
+    x.onclick=()=>{delete state.ev[col][k];renderTray(col);save();};
+    head.append(t,x);
+    const ta=document.createElement('textarea'); ta.placeholder=EVTYPES[k].ph; ta.value=state.ev[col][k];
+    ta.setAttribute('aria-label',EVTYPES[k].label+' 근거 내용');
+    ta.oninput=()=>{state.ev[col][k]=ta.value;save();};
+    card.append(head,ta); tray.appendChild(card);
+  });
+  Object.entries(state.img[col]).forEach(([k,im])=>{
+    const card=document.createElement('div'); card.className='evcard';
+    const head=document.createElement('div'); head.className='evhead';
+    const t=document.createElement('span'); t.textContent='사진 · '+im.name;
+    const x=document.createElement('button'); x.type='button'; x.textContent='✕'; x.setAttribute('aria-label','사진 떼기');
+    x.onclick=()=>{delete state.img[col][k];renderTray(col);};
+    head.append(t,x);
+    const img=document.createElement('img'); img.src=im.src; img.alt='첨부한 사진';
+    card.append(head,img); tray.appendChild(card);
+  });
+}
+
+/* ── 시작 문장 ── */
+STARTERS.forEach(s=>{
+  const b=chip(s,'starter',false); b.setAttribute('aria-pressed','false'); b.removeAttribute('aria-pressed');
+  b.onclick=()=>{
+    const ta=$('kT'); const add=s+' ';
+    ta.value=ta.value.trim()?ta.value.replace(/\s*$/,'\n'+add):add;
+    ta.focus(); ta.selectionStart=ta.selectionEnd=ta.value.length; save();
+  };
+  $('starters').appendChild(b);
+});
+
+/* ── 저장 ── */
+let saveTimer=null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    const data={fields:{},single:state.single,multi:state.multi,ev:state.ev};
+    document.querySelectorAll('[data-save]').forEach(el=>data.fields[el.id]=el.value);
+    try{localStorage.setItem(KEY,JSON.stringify(data));$('saveMsg').textContent='저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});}
+    catch(e){$('saveMsg').textContent='이 브라우저에서는 자동 저장이 되지 않습니다';}
+  },400);
+}
+function load(){
+  let d=null; try{d=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  if(!d)return;
+  Object.entries(d.fields||{}).forEach(([id,v])=>{if($(id))$(id).value=v;});
+  Object.assign(state.single,d.single||{});
+  state.multi.how=(d.multi&&Array.isArray(d.multi.how))?d.multi.how:[];
+  ['K','P'].forEach(c=>{state.ev[c]=(d.ev&&d.ev[c])||{};});
+}
+document.querySelectorAll('[data-save]').forEach(el=>el.addEventListener('input',save));
+
+/* ── 글 조합 ── */
+const val=id=>$(id).value.trim();
+function evLines(col){
+  const out=[];
+  Object.keys(EVTYPES).forEach(k=>{if(k!=='img'&&(k in state.ev[col])&&state.ev[col][k].trim())out.push(EVTYPES[k].label+': '+state.ev[col][k].trim().replace(/\s*\n\s*/g,' / '));});
+  if(Object.keys(state.img[col]).length)out.push('사진 '+Object.keys(state.img[col]).length+'장 (패들렛에 따로 올림)');
+  return out;
+}
+function compose(){
+  const K=val('kK'),P=val('kP'),T=val('kT');
+  const evK=evLines('K'),evP=evLines('P'),how=state.multi.how;
+  const missing=[];
+  ['K','P','T'].forEach(c=>$('col'+c).classList.remove('warn'));
+  if(!K){missing.push('Keep');$('colK').classList.add('warn');}
+  if(!P){missing.push('Problem');$('colP').classList.add('warn');}
+  if(!T){missing.push('Try');$('colT').classList.add('warn');}
+  const pNoEv=P&&!evP.length&&!how.length;
+  if(pNoEv)$('colP').classList.add('warn');
+
+  const who=[val('wGroup'),state.single.level,val('wName')].filter(Boolean).join(' · ');
+  const L=[];
+  L.push('[KPT 성찰'+(who?' · '+who:'')+']','');
+  L.push('■ Keep · AI가 잘 해 준 것'+(state.single.stageK?' ('+state.single.stageK+')':''));
+  L.push(K||'(아직 쓰지 않음)');
+  evK.forEach(e=>L.push('  - 근거 · '+e));
+  L.push('');
+  L.push('■ Problem · AI가 틀린 순간'+(state.single.stageP?' ('+state.single.stageP+')':''));
+  L.push(P||'(아직 쓰지 않음)');
+  if(how.length)L.push('  - 알아챈 방법 · '+how.join(', '));
+  evP.forEach(e=>L.push('  - 근거 · '+e));
+  if(pNoEv)L.push('  - 근거 · (아직 붙이지 않음)');
+  L.push('');
+  L.push('■ Try · 나의 네 번째 원칙');
+  L.push(T||'(아직 쓰지 않음)');
+  if(val('kTe'))L.push('  - 막으려는 Problem · '+val('kTe'));
+  if(val('kTw'))L.push('  - 처음 해 볼 수업 · '+val('kTw'));
+  $('padletText').value=L.join('\n');
+
+  const one=s=>s.replace(/\s*\n\s*/g,' ').replace(/[.。]\s*$/,'');
+  const talk=$('talkText'); talk.replaceChildren();
+  const parts=[];
+  parts.push(K?`오늘 AI가 ${state.single.stageK?state.single.stageK.slice(2)+' 단계에서 ':''}잘 해 준 것은 "${one(K)}"입니다.`:'(Keep을 먼저 써 주세요.)');
+  if(evK.length)parts.push(`근거는 ${evK[0].split(': ').slice(1).join(': ')||evK[0]}입니다.`);
+  if(P){
+    parts.push(`하지만 ${state.single.stageP?state.single.stageP.slice(2)+' 단계에서 ':''}AI가 틀린 순간도 있었습니다. "${one(P)}".`);
+    if(how.length)parts.push(`${how.map(h=>HOW_SAY[h]||h).join(', ')} 알아챘습니다.`);
+  } else parts.push('(Problem을 써 주세요.)');
+  parts.push(T?`그래서 저의 네 번째 원칙은 "${one(T)}"입니다.`:'(Try를 써 주세요.)');
+  parts.forEach(s=>{const p=document.createElement('p');p.textContent=s;talk.appendChild(p);});
+
+  $('outBox').classList.remove('hidden'); $('btnCopy').classList.remove('hidden');
+  const m=$('composeMsg');
+  if(missing.length){m.className='msg bad';m.textContent=missing.join(', ')+' 칸이 비어 있어요.';}
+  else if(pNoEv){m.className='msg bad';m.textContent='Problem 칸에 근거나 알아챈 방법을 하나 붙여 주세요.';}
+  else{m.className='msg ok';m.textContent='글이 만들어졌어요. 고친 뒤 복사하세요.';}
+}
+$('btnCompose').onclick=compose;
+
+$('btnCopy').onclick=()=>{
+  const ta=$('padletText'); const m=$('composeMsg');
+  const ok=()=>{m.className='msg ok';m.textContent='복사했어요. 패들렛에서 + → 붙여 넣기 (Ctrl+V)';};
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(ta.value).then(ok,()=>{ta.select();document.execCommand('copy')?ok():(m.className='msg bad',m.textContent='글을 직접 드래그해 복사해 주세요.');});
+  } else {ta.select();document.execCommand('copy')?ok():(m.className='msg bad',m.textContent='글을 직접 드래그해 복사해 주세요.');}
+};
+
+/* 강사가 주소 뒤에 ?padlet=패들렛주소 를 붙여 나눠 주면 '패들렛 열기' 단추가 생긴다 */
+(function(){
+  const u=new URLSearchParams(location.search).get('padlet');
+  if(!u)return;
+  try{
+    const url=new URL(u);
+    if(url.protocol==='https:'&&/(^|\.)padlet\.(com|org)$/.test(url.hostname)){
+      $('btnPadlet').href=url.href; $('btnPadlet').classList.remove('hidden');
+    }
+  }catch(e){}
+})();
+
+$('btnPrint').onclick=()=>window.print();
+$('btnClear').onclick=()=>{
+  if(!confirm('이 보드에 쓴 내용을 모두 지울까요? 되돌릴 수 없습니다.'))return;
+  localStorage.removeItem(KEY); location.reload();
+};
+
+/* 시작 */
+load();
+document.querySelectorAll('[data-single]').forEach(box=>syncSingle(box,box.dataset.single));
+syncHow(); renderTray('K'); renderTray('P');
+</script>
+</body>
+</html>

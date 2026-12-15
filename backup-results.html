@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미리 만든 결과물 · AI 접속이 막혔을 때</title>
+<style>
+:root{--bg:#FBF8F3;--card:#FFFFFF;--lav:#EDE9FB;--mint:#E2F4EC;--peach:#FDEDE4;--skyp:#E4F0FA;--butter:#FBF3DC;
+--accent:#8B7ED8;--accent-d:#6F63BF;--teal:#57B79C;--teal-d:#3E8A73;--coral:#E8907B;--coral-d:#D97862;--amber:#DBA84B;
+--ink:#3F3A52;--muted:#8A85A0;--line:#EAE4F2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16.5px}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--accent-d)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:linear-gradient(90deg,var(--lav),var(--skyp));padding:12px 20px 0;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo span{color:var(--muted);font-weight:400;font-size:14px;margin-left:8px}
+.top a.back{margin-left:auto;font-size:14.5px;font-weight:700;text-decoration:none}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{border:none;background:transparent;padding:8px 14px;border-radius:12px 12px 0 0;font-size:15.5px;font-weight:700;color:var(--muted)}
+.tab:hover{color:var(--accent-d)}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+main{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px;box-shadow:0 3px 14px rgba(139,126,216,.06)}
+.card.use{background:var(--butter);border-color:#F0E2B8}
+.card.chk{background:var(--mint);border-color:#CDEBDD}
+.card h2{font-size:19px;margin-bottom:6px}
+.card h3{font-size:17px;margin:14px 0 6px}
+.card h4{font-size:15.5px;margin:12px 0 4px;color:var(--accent-d)}
+.card h5,.card h6{font-size:15px;margin:10px 0 4px}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0 6px 22px}
+.card li{margin:3px 0}
+.card blockquote{border-left:4px solid var(--accent);background:var(--lav);padding:8px 12px;border-radius:0 10px 10px 0;margin:8px 0}
+.card table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+.card th,.card td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.card th{background:var(--lav)}
+.card pre{background:#F6F3FC;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;font-size:14.5px}
+.card code{font-family:Consolas,'D2Coding',monospace;font-size:.93em}
+.out-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.out-head h2{margin:0}
+.src{font-size:13.5px;color:var(--muted);background:var(--skyp);border-radius:999px;padding:2px 10px}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:11px;padding:7px 14px;font-size:14.5px;font-weight:700;box-shadow:0 3px 10px rgba(139,126,216,.22)}
+.btn:hover{background:var(--accent-d)}
+.btn.ghost{background:#fff;color:var(--accent-d);border:2px solid var(--accent);box-shadow:none}
+.out-head .btn{margin-left:auto}
+.chk ul{list-style:none;margin-left:0}
+.chk li label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.chk input{margin-top:6px;width:17px;height:17px;accent-color:var(--teal-d)}
+.note{font-size:14.5px;color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:12px;font-size:15px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.panel[hidden]{display:none}
+@media screen and (max-width:640px){body{font-size:15.5px}.card{padding:14px}.card table{font-size:13.5px}.tab{padding:7px 9px;font-size:14.5px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ header,.btn,.toast,.noprint{display:none!important}
+ body{background:#fff;font-size:11.5pt}
+ main{padding:0;max-width:none}
+ .card{box-shadow:none;break-inside:auto;border-color:#ccc}
+ .card table,.card pre{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">미리 만든 결과물<span>AI 접속이 막혔을 때 · 합의 법칙과 곱의 법칙 예시</span></div>
+<a class="back" href="./">← 연수 자료 모음</a></div>
+<nav class="tabs" role="tablist"><button class="tab" role="tab" data-t="s0" aria-selected="true">쓰는 법</button><button class="tab" role="tab" data-t="s1" aria-selected="false">① 설계</button><button class="tab" role="tab" data-t="s2" aria-selected="false">② 준비</button><button class="tab" role="tab" data-t="s3" aria-selected="false">③ 실행</button><button class="tab" role="tab" data-t="s4" aria-selected="false">④ 평가</button><button class="tab" role="tab" data-t="s5" aria-selected="false">⑤ 성찰</button></nav></header>
+<main><section class="panel" id="s0" role="tabpanel">
+<div class="card use"><h2>AI 접속이 막혔을 때 쓰는 페이지</h2>
+<p>로그인이 안 되거나, 학교 망에서 AI 사이트가 막히거나, 스킬이 들어가지 않을 때 씁니다. 실습은 멈추지 않고 이렇게 이어 갑니다.</p>
+<ol><li><b>협의</b>는 실습지대로 그대로 합니다. 무엇을 만들지, 학생이 어디서 생각할지 먼저 정해요.</li>
+<li><b>만들기</b> 대신 이 페이지의 단계 탭에서 <b>미리 만든 결과물</b>을 엽니다.</li>
+<li><b>검증</b>은 그 결과물로 합니다. 탭마다 '검증해 볼 것'이 있어요. AI가 만든 결과물을 교사가 점검하는 연습은 접속이 없어도 할 수 있어요.</li></ol></div>
+<div class="card"><h2>이 결과물은 무엇인가요</h2>
+<ul><li>연수에서 나눠 준 스킬 다섯 개의 예시 결과물입니다. 스킬 묶음 안 <code>references</code> 폴더의 예시 파일과 같은 내용이에요.</li>
+<li>모두 <b>고1 공통수학1 [10공수1-03-01] 합의 법칙과 곱의 법칙</b> 한 단원으로 이어져 있어요. ①의 흐름표 → ②의 발문·웹툰 → ③의 퀴즈 → ④의 문항 변형·채점이 같은 수업을 따라갑니다.</li>
+<li>성취기준 문장은 2022 개정 수학과 교육과정(교육부 고시 제2022-33호)에서 옮겼고, 문항의 상황과 수치, 학생 답안은 모두 가상입니다.</li>
+<li>AI가 만든 결과물이므로 그대로 믿지 말고 검증하세요. 예시 끝의 '점검 결과'도 AI가 쓴 것이니 내 눈으로 다시 확인해요.</li></ul>
+<p class="note">내 단원과 달라도 괜찮아요. 오늘 연습하는 것은 결과물을 점검하는 눈입니다. 접속이 돌아오면 실습지로 돌아가 내 단원으로 다시 만들어요.</p></div>
+</section><section class="panel" id="s1" role="tabpanel" hidden>
+<div class="card use"><h2>① 설계: 이렇게 써요</h2><p>실습지 ① 설계의 <b>협의</b>는 그대로 하고, <b>만들기</b> 대신 아래 흐름표를 내 모둠의 결과물이라고 보고 <b>검증</b>을 해요.</p></div>
+<div class="card chk"><h2>검증해 볼 것</h2><ul><li><label><input type="checkbox"><span>차시 목표의 동사와 범위가 성취기준 문장과 맞다</span></label></li><li><label><input type="checkbox"><span>교육과정의 &quot;성취기준 적용 시 고려 사항&quot;에서 다루지 말라는 내용이 없다</span></label></li><li><label><input type="checkbox"><span>차시마다 학생이 먼저 생각하는 순간이 하나 이상 있다</span></label></li><li><label><input type="checkbox"><span>활동이 한 차시 시간 안에 들어간다</span></label></li><li><label><input type="checkbox"><span>AI가 짠 흐름에서 버릴 것 하나와 지킬 것 하나를 고른다</span></label></li></ul><p class="note">체크는 저장되지 않아요. 결과는 실습지와 캔버스에 적어요.</p></div>
+<div class="card out" id="s1o0"><div class="out-head"><h2>1~2차시 수업 흐름표</h2><span class="src">설계 도우미 스킬의 결과물</span>
+<button class="btn ghost" data-copy="s1o0">글로 복사</button></div>
+<div class="body"><p>이 스킬이 대화에서 어떻게 움직이는지 보여 주는 예시다. 성취기준 문장과 적용 시 고려 사항은 2022 개정 수학과 교육과정(교육부 고시 제2022-33호) 원문을 교사가 붙여 준 것으로 가정한다. 상황과 수치는 모두 새로 만든 가상 자료다.</p>
+<hr />
+<h4>1단계: 협의</h4>
+<p><strong>교사가 보낸 글</strong></p>
+<blockquote>
+<p>고1 공통수학1 경우의 수 첫 성취기준으로 2차시 수업을 짜고 싶어요.
+[10공수1-03-01] 합의 법칙과 곱의 법칙을 이해하고, 적절한 전략을 사용하여 경우의 수와 관련된 문제를 해결할 수 있다.
+적용 시 고려 사항: 중학교에서 학습한 경우의 수와 연계하여 합의 법칙과 곱의 법칙을 간단히 다룬다. 합의 법칙과 곱의 법칙 중 적절한 전략을 사용하여 경우의 수와 관련된 문제를 해결하도록 하되, 지나치게 복잡한 문제는 다루지 않는다.</p>
+</blockquote>
+<p><strong>도우미의 답</strong></p>
+<blockquote>
+<p>성취기준 원문을 받았어요. 세 가지만 더 알려 주세요. 모르시면 괄호 안 기본값으로 할게요.</p>
+<ol>
+<li>한 차시 시간 (50분)</li>
+<li>학생 수준과 자주 막히는 곳 (중학교 경우의 수를 대부분 잊음)</li>
+<li>수업 형태와 기기 (4인 모둠, 학생 기기 없음)</li>
+</ol>
+<p>차시 나누기는 두 가지로 생각해 봤어요.</p>
+<ul>
+<li><strong>안 A. 법칙 먼저</strong>: 1차시 '언제 더하고 언제 곱하나', 2차시 '전략 골라 세기'. 성취기준 문장 순서와 같아요. 2차시에 1차시 판단 기준을 바로 쓸 수 있지만, 1차시가 설명 위주로 흐르기 쉬워요.</li>
+<li><strong>안 B. 전략 먼저</strong>: 1차시 '수형도와 표로 빠짐없이 세기', 2차시 '두 법칙으로 묶기'. 학생이 먼저 세어 보고 법칙을 발견하지만, 1차시에 셈이 길어질 수 있어요.</li>
+</ul>
+</blockquote>
+<p><strong>교사</strong>: 50분, 기본값 그대로, 안 A로 해 주세요.</p>
+<hr />
+<h4>2단계: 만들기</h4>
+<p><strong>머리</strong></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대상</td>
+<td>고등학교 1학년 · 공통수학1 · Ⅲ. 경우의 수</td>
+</tr>
+<tr>
+<td>성취기준</td>
+<td>[10공수1-03-01] 합의 법칙과 곱의 법칙을 이해하고, 적절한 전략을 사용하여 경우의 수와 관련된 문제를 해결할 수 있다.</td>
+</tr>
+<tr>
+<td>차시</td>
+<td>2차시, 각 50분</td>
+</tr>
+<tr>
+<td>학생 상황</td>
+<td>중학교 경우의 수를 대부분 잊음, 4인 모둠, 학생 기기 없음</td>
+</tr>
+</tbody>
+</table>
+<p><strong>단원 큰 질문</strong>: 하나하나 다 세지 않고도 빠짐없이, 겹치지 않게 셀 수 있을까?</p>
+<h5>1차시: 언제 더하고 언제 곱할까</h5>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>차시 목표</td>
+<td>상황이 '동시에 일어나지 않는 일 가운데 하나'인지 '잇달아 일어나는 일'인지 판단하여 합의 법칙과 곱의 법칙을 골라 경우의 수를 구할 수 있다.</td>
+</tr>
+<tr>
+<td>핵심 발문</td>
+<td>체험 부스가 오전 3개, 오후 4개일 때, '한 번만 참가'는 7가지이고 '오전·오후 모두 참가'는 12가지다. 같은 3과 4인데 왜 한 번은 더하고 한 번은 곱할까?</td>
+</tr>
+<tr>
+<td>학생이 직접 해야 할 추론</td>
+<td>수형도에서 오전 부스 하나마다 오후 4가지가 이어지므로 끝의 개수가 3×4가 된다는 것</td>
+</tr>
+<tr>
+<td>예상 오개념</td>
+<td>① '그리고'가 들어가면 곱한다(낱말로 판단). 되묻기: "빨간 공 2개 그리고 파란 공 3개가 든 주머니에서 공 1개를 꺼내는 경우도 곱할까? 일이 몇 번 일어나니?" ② 겹치는 경우를 두 번 센다. 되묻기: "6은 몇 번 셌니?"</td>
+</tr>
+<tr>
+<td>도입 (8분)</td>
+<td>체험 부스 상황(가상)의 두 질문에 손가락으로 동시 응답. 답이 갈린 이유를 두세 명에게 듣기</td>
+</tr>
+<tr>
+<td>전개 (35분)</td>
+<td>활동 1 (짝, 12분): 두 상황을 수형도로 그리고 끝의 개수 비교, 곱이 되는 이유를 한 문장으로 / 활동 2 (모둠, 15분): 상황 카드 6장을 '더한다·곱한다'로 나누고 판단 기준 문장 만들기 (낱말 함정 카드 2장 포함) / 활동 3 (개별, 8분): 주사위 한 개를 던져 2의 배수 또는 3의 배수가 나오는 경우를 직접 나열해 세고 짝과 비교</td>
+</tr>
+<tr>
+<td>정리 (7분)</td>
+<td>일반화: "동시에 일어나지 않는 일 가운데 하나가 일어나면 더하고, 잇달아 일어나면 곱한다. 판단은 낱말이 아니라 상황의 구조로 한다."</td>
+</tr>
+<tr>
+<td>형성평가 아이디어</td>
+<td>출구 카드 1문항: 새 상황 하나에서 더할지 곱할지 고르고 이유를 한 줄로 쓴 뒤 계산</td>
+</tr>
+<tr>
+<td>AI가 들어갈 자리</td>
+<td>교사: 수업 전에 상황 카드 6장 초안을 AI로 만들고 답을 직접 검산. 학생: 없음</td>
+</tr>
+</tbody>
+</table>
+<h5>2차시: 상황에 맞는 전략 골라 세기</h5>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>차시 목표</td>
+<td>수형도, 순서쌍 표, 경우 나누기 가운데 상황에 알맞은 전략을 골라 경우의 수를 빠짐없이, 겹치지 않게 구할 수 있다.</td>
+</tr>
+<tr>
+<td>핵심 발문</td>
+<td>같은 문제를 수형도로도, 표로도, 경우를 나눠서도 셀 수 있다면, 이 문제에는 어떤 전략이 가장 알맞을까? 그 까닭은?</td>
+</tr>
+<tr>
+<td>학생이 직접 해야 할 추론</td>
+<td>전략을 고르는 기준(단계가 잇달아 이어지는지, 경우가 갈라지는지, 경우가 몇 개쯤인지)을 스스로 말하는 것</td>
+</tr>
+<tr>
+<td>예상 오개념</td>
+<td>① 두 주사위의 (1, 4)와 (4, 1)을 같은 경우로 센다. 되묻기: "두 주사위를 빨강·파랑으로 칠하면 두 결과는 같을까?" ② 경우를 나눌 때 하나를 빠뜨린다. 되묻기: "합이 5의 배수가 되는 경우는 5 말고 또 있니?"</td>
+</tr>
+<tr>
+<td>도입 (7분)</td>
+<td>지난 시간 출구 카드에서 자주 나온 오답 하나를 함께 보고 무엇을 놓쳤는지 말하기</td>
+</tr>
+<tr>
+<td>전개 (35분)</td>
+<td>활동 1 (모둠, 15분): 두 주사위 눈의 합이 5의 배수인 경우를 모둠마다 다른 전략(수형도·표·경우 나누기)으로 세고 비교 / 활동 2 (짝, 12분): 72의 양의 약수의 개수를 나열하지 않고 구하는 방법 찾기 / 활동 3 (개별, 8분): 수준별 연습 3문항 가운데 골라 풀기</td>
+</tr>
+<tr>
+<td>정리 (8분)</td>
+<td>일반화: "단계가 잇달아 이어지면 곱하고, 경우가 갈라지면 나누어 더한다. 문제의 구조를 보고 전략을 고르면 빠짐없이, 겹치지 않게 셀 수 있다." 예고: 다음 시간에는 순열을 배운다.</td>
+</tr>
+<tr>
+<td>형성평가 아이디어</td>
+<td>서술형 1문항: 전략을 고른 까닭과 풀이를 쓰게 하고 O·△·X 기준으로 확인</td>
+</tr>
+<tr>
+<td>AI가 들어갈 자리</td>
+<td>교사: 수준별 연습 3문항을 문항 도우미로 만들고 정답을 직접 다시 풀기. 학생: 없음</td>
+</tr>
+</tbody>
+</table>
+<p><strong>차시 연결</strong>: 1차시의 '상황 구조로 판단하기'가 2차시의 '전략 고르기' 기준이 된다. 순열은 예고에서 이름만 말한다.</p>
+<hr />
+<h4>3단계: 검증</h4>
+<table>
+<thead>
+<tr>
+<th>점검 항목</th>
+<th>결과</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>성취기준 범위</td>
+<td>확인 필요</td>
+<td>1차시 활동 3(2의 배수 또는 3의 배수)은 겹치는 경우를 다룬다. 집합의 원소의 개수 공식은 공통수학2 내용이므로, 공식 없이 직접 나열로만 다루도록 지도상 유의점에 적어야 한다. 나머지는 원문과 고려 사항 범위 안이다.</td>
+</tr>
+<tr>
+<td>목표와 일반화</td>
+<td>통과</td>
+<td>두 차시 모두 정리의 일반화가 차시 목표 문장과 같은 판단을 말한다.</td>
+</tr>
+<tr>
+<td>시간 합</td>
+<td>통과</td>
+<td>1차시 8 + 35 + 7 = 50분, 2차시 7 + 35 + 8 = 50분</td>
+</tr>
+<tr>
+<td>다음 차시 내용</td>
+<td>통과</td>
+<td>순열·조합은 쓰지 않았고 예고에서 이름만 말한다.</td>
+</tr>
+<tr>
+<td>수치 검산</td>
+<td>통과</td>
+<td>부스: 3+4=7, 3×4=12 / 주사위 한 개, 2의 배수 또는 3의 배수: 2, 3, 4, 6으로 4가지 / 두 주사위 합 5: (1,4) (2,3) (3,2) (4,1) 4가지, 합 10: (4,6) (5,5) (6,4) 3가지, 모두 7가지 / 72=2³×3²이므로 약수는 (3+1)×(2+1)=12개</td>
+</tr>
+<tr>
+<td>오개념</td>
+<td>통과</td>
+<td>낱말로 판단하기, 순서쌍 혼동, 경우 빠뜨리기는 경우의 수 단원에서 흔히 보고되는 실수다. 우리 반에서 실제로 나오는지는 교사가 확인한다.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>교사가 직접 확인할 것</strong></p>
+<ol>
+<li>성취기준과 고려 사항 문장을 교육과정 원문과 한 번 더 대조하기</li>
+<li>쓰는 교과서의 용어(수형도, 순서쌍 등)와 단원 이름이 같은지 보기</li>
+<li>우리 반 학생이 중학교 경우의 수를 얼마나 기억하는지에 맞춰 1차시 도입 시간 조정하기</li>
+</ol>
+<blockquote>
+<p>이 흐름에서 버릴 것 하나와 지킬 것 하나를 골라 주시면 고쳐 드릴게요.</p>
+</blockquote>
+<hr />
+<h4>수업 설계 캔버스 한 줄</h4>
+<p><code>① 설계 | 쓰는 AI: Claude (lesson-flow-designer) | 협의한 것: 차시 나누기 안 A, 50분, 기기 없음 | 생각할 틈: 수형도 끝이 왜 곱인지 학생이 설명 | 검증 방법: 수치 검산 표, 고려 사항 대조, 교과서 용어 확인</code></p></div><textarea hidden class="raw">이 스킬이 대화에서 어떻게 움직이는지 보여 주는 예시다. 성취기준 문장과 적용 시 고려 사항은 2022 개정 수학과 교육과정(교육부 고시 제2022-33호) 원문을 교사가 붙여 준 것으로 가정한다. 상황과 수치는 모두 새로 만든 가상 자료다.
+
+---
+
+## 1단계: 협의
+
+**교사가 보낸 글**
+
+&gt; 고1 공통수학1 경우의 수 첫 성취기준으로 2차시 수업을 짜고 싶어요.
+&gt; [10공수1-03-01] 합의 법칙과 곱의 법칙을 이해하고, 적절한 전략을 사용하여 경우의 수와 관련된 문제를 해결할 수 있다.
+&gt; 적용 시 고려 사항: 중학교에서 학습한 경우의 수와 연계하여 합의 법칙과 곱의 법칙을 간단히 다룬다. 합의 법칙과 곱의 법칙 중 적절한 전략을 사용하여 경우의 수와 관련된 문제를 해결하도록 하되, 지나치게 복잡한 문제는 다루지 않는다.
+
+**도우미의 답**
+
+&gt; 성취기준 원문을 받았어요. 세 가지만 더 알려 주세요. 모르시면 괄호 안 기본값으로 할게요.
+&gt; 1. 한 차시 시간 (50분)
+&gt; 2. 학생 수준과 자주 막히는 곳 (중학교 경우의 수를 대부분 잊음)
+&gt; 3. 수업 형태와 기기 (4인 모둠, 학생 기기 없음)
+&gt;
+&gt; 차시 나누기는 두 가지로 생각해 봤어요.
+&gt; - **안 A. 법칙 먼저**: 1차시 &#x27;언제 더하고 언제 곱하나&#x27;, 2차시 &#x27;전략 골라 세기&#x27;. 성취기준 문장 순서와 같아요. 2차시에 1차시 판단 기준을 바로 쓸 수 있지만, 1차시가 설명 위주로 흐르기 쉬워요.
+&gt; - **안 B. 전략 먼저**: 1차시 &#x27;수형도와 표로 빠짐없이 세기&#x27;, 2차시 &#x27;두 법칙으로 묶기&#x27;. 학생이 먼저 세어 보고 법칙을 발견하지만, 1차시에 셈이 길어질 수 있어요.
+
+**교사**: 50분, 기본값 그대로, 안 A로 해 주세요.
+
+---
+
+## 2단계: 만들기
+
+**머리**
+
+| 항목 | 내용 |
+|---|---|
+| 대상 | 고등학교 1학년 · 공통수학1 · Ⅲ. 경우의 수 |
+| 성취기준 | [10공수1-03-01] 합의 법칙과 곱의 법칙을 이해하고, 적절한 전략을 사용하여 경우의 수와 관련된 문제를 해결할 수 있다. |
+| 차시 | 2차시, 각 50분 |
+| 학생 상황 | 중학교 경우의 수를 대부분 잊음, 4인 모둠, 학생 기기 없음 |
+
+**단원 큰 질문**: 하나하나 다 세지 않고도 빠짐없이, 겹치지 않게 셀 수 있을까?
+
+### 1차시: 언제 더하고 언제 곱할까
+
+| 항목 | 내용 |
+|---|---|
+| 차시 목표 | 상황이 &#x27;동시에 일어나지 않는 일 가운데 하나&#x27;인지 &#x27;잇달아 일어나는 일&#x27;인지 판단하여 합의 법칙과 곱의 법칙을 골라 경우의 수를 구할 수 있다. |
+| 핵심 발문 | 체험 부스가 오전 3개, 오후 4개일 때, &#x27;한 번만 참가&#x27;는 7가지이고 &#x27;오전·오후 모두 참가&#x27;는 12가지다. 같은 3과 4인데 왜 한 번은 더하고 한 번은 곱할까? |
+| 학생이 직접 해야 할 추론 | 수형도에서 오전 부스 하나마다 오후 4가지가 이어지므로 끝의 개수가 $3\times4$가 된다는 것 |
+| 예상 오개념 | ① &#x27;그리고&#x27;가 들어가면 곱한다(낱말로 판단). 되묻기: &quot;빨간 공 2개 그리고 파란 공 3개가 든 주머니에서 공 1개를 꺼내는 경우도 곱할까? 일이 몇 번 일어나니?&quot; ② 겹치는 경우를 두 번 센다. 되묻기: &quot;6은 몇 번 셌니?&quot; |
+| 도입 (8분) | 체험 부스 상황(가상)의 두 질문에 손가락으로 동시 응답. 답이 갈린 이유를 두세 명에게 듣기 |
+| 전개 (35분) | 활동 1 (짝, 12분): 두 상황을 수형도로 그리고 끝의 개수 비교, 곱이 되는 이유를 한 문장으로 / 활동 2 (모둠, 15분): 상황 카드 6장을 &#x27;더한다·곱한다&#x27;로 나누고 판단 기준 문장 만들기 (낱말 함정 카드 2장 포함) / 활동 3 (개별, 8분): 주사위 한 개를 던져 2의 배수 또는 3의 배수가 나오는 경우를 직접 나열해 세고 짝과 비교 |
+| 정리 (7분) | 일반화: &quot;동시에 일어나지 않는 일 가운데 하나가 일어나면 더하고, 잇달아 일어나면 곱한다. 판단은 낱말이 아니라 상황의 구조로 한다.&quot; |
+| 형성평가 아이디어 | 출구 카드 1문항: 새 상황 하나에서 더할지 곱할지 고르고 이유를 한 줄로 쓴 뒤 계산 |
+| AI가 들어갈 자리 | 교사: 수업 전에 상황 카드 6장 초안을 AI로 만들고 답을 직접 검산. 학생: 없음 |
+
+### 2차시: 상황에 맞는 전략 골라 세기
+
+| 항목 | 내용 |
+|---|---|
+| 차시 목표 | 수형도, 순서쌍 표, 경우 나누기 가운데 상황에 알맞은 전략을 골라 경우의 수를 빠짐없이, 겹치지 않게 구할 수 있다. |
+| 핵심 발문 | 같은 문제를 수형도로도, 표로도, 경우를 나눠서도 셀 수 있다면, 이 문제에는 어떤 전략이 가장 알맞을까? 그 까닭은? |
+| 학생이 직접 해야 할 추론 | 전략을 고르는 기준(단계가 잇달아 이어지는지, 경우가 갈라지는지, 경우가 몇 개쯤인지)을 스스로 말하는 것 |
+| 예상 오개념 | ① 두 주사위의 (1, 4)와 (4, 1)을 같은 경우로 센다. 되묻기: &quot;두 주사위를 빨강·파랑으로 칠하면 두 결과는 같을까?&quot; ② 경우를 나눌 때 하나를 빠뜨린다. 되묻기: &quot;합이 5의 배수가 되는 경우는 5 말고 또 있니?&quot; |
+| 도입 (7분) | 지난 시간 출구 카드에서 자주 나온 오답 하나를 함께 보고 무엇을 놓쳤는지 말하기 |
+| 전개 (35분) | 활동 1 (모둠, 15분): 두 주사위 눈의 합이 5의 배수인 경우를 모둠마다 다른 전략(수형도·표·경우 나누기)으로 세고 비교 / 활동 2 (짝, 12분): 72의 양의 약수의 개수를 나열하지 않고 구하는 방법 찾기 / 활동 3 (개별, 8분): 수준별 연습 3문항 가운데 골라 풀기 |
+| 정리 (8분) | 일반화: &quot;단계가 잇달아 이어지면 곱하고, 경우가 갈라지면 나누어 더한다. 문제의 구조를 보고 전략을 고르면 빠짐없이, 겹치지 않게 셀 수 있다.&quot; 예고: 다음 시간에는 순열을 배운다. |
+| 형성평가 아이디어 | 서술형 1문항: 전략을 고른 까닭과 풀이를 쓰게 하고 O·△·X 기준으로 확인 |
+| AI가 들어갈 자리 | 교사: 수준별 연습 3문항을 문항 도우미로 만들고 정답을 직접 다시 풀기. 학생: 없음 |
+
+**차시 연결**: 1차시의 &#x27;상황 구조로 판단하기&#x27;가 2차시의 &#x27;전략 고르기&#x27; 기준이 된다. 순열은 예고에서 이름만 말한다.
+
+---
+
+## 3단계: 검증
+
+| 점검 항목 | 결과 | 이유 |
+|---|---|---|
+| 성취기준 범위 | 확인 필요 | 1차시 활동 3(2의 배수 또는 3의 배수)은 겹치는 경우를 다룬다. 집합의 원소의 개수 공식은 공통수학2 내용이므로, 공식 없이 직접 나열로만 다루도록 지도상 유의점에 적어야 한다. 나머지는 원문과 고려 사항 범위 안이다. |
+| 목표와 일반화 | 통과 | 두 차시 모두 정리의 일반화가 차시 목표 문장과 같은 판단을 말한다. |
+| 시간 합 | 통과 | 1차시 8 + 35 + 7 = 50분, 2차시 7 + 35 + 8 = 50분 |
+| 다음 차시 내용 | 통과 | 순열·조합은 쓰지 않았고 예고에서 이름만 말한다. |
+| 수치 검산 | 통과 | 부스: $3+4=7$, $3\times4=12$ / 주사위 한 개, 2의 배수 또는 3의 배수: 2, 3, 4, 6으로 4가지 / 두 주사위 합 5: (1,4) (2,3) (3,2) (4,1) 4가지, 합 10: (4,6) (5,5) (6,4) 3가지, 모두 7가지 / $72=2^3\times3^2$이므로 약수는 $(3+1)\times(2+1)=12$개 |
+| 오개념 | 통과 | 낱말로 판단하기, 순서쌍 혼동, 경우 빠뜨리기는 경우의 수 단원에서 흔히 보고되는 실수다. 우리 반에서 실제로 나오는지는 교사가 확인한다. |
+
+**교사가 직접 확인할 것**
+1. 성취기준과 고려 사항 문장을 교육과정 원문과 한 번 더 대조하기
+2. 쓰는 교과서의 용어(수형도, 순서쌍 등)와 단원 이름이 같은지 보기
+3. 우리 반 학생이 중학교 경우의 수를 얼마나 기억하는지에 맞춰 1차시 도입 시간 조정하기
+
+&gt; 이 흐름에서 버릴 것 하나와 지킬 것 하나를 골라 주시면 고쳐 드릴게요.
+
+---
+
+## 수업 설계 캔버스 한 줄
+
+`① 설계 | 쓰는 AI: Claude (lesson-flow-designer) | 협의한 것: 차시 나누기 안 A, 50분, 기기 없음 | 생각할 틈: 수형도 끝이 왜 곱인지 학생이 설명 | 검증 방법: 수치 검산 표, 고려 사항 대조, 교과서 용어 확인`</textarea></div>
+<p class="noprint"><button class="btn" onclick="window.print()">이 단계 인쇄</button></p>
+</section><section class="panel" id="s2" role="tabpanel" hidden>
+<div class="card use"><h2>② 준비: 이렇게 써요</h2><p>실습지 ② 준비의 <b>만들기</b> 대신 아래 자료 가운데 하나를 골라 내 자료라고 보고, 모둠원과 바꿔 <b>검증</b>해요. 시뮬레이터를 맡았다면 아래 완성 도구를 써 봐요.</p></div>
+<div class="card chk"><h2>검증해 볼 것</h2><ul><li><label><input type="checkbox"><span>발문 카드에서 답이 먼저 보이지 않고, 학생이 멈춰 생각하는 곳이 있다</span></label></li><li><label><input type="checkbox"><span>웹툰 컷에 나온 수치(경우의 수)를 손으로 다시 계산했다</span></label></li><li><label><input type="checkbox"><span>그림 프롬프트에 교과서 그림, 실존 캐릭터, 학생 이름·사진이 없다</span></label></li><li><label><input type="checkbox"><span>이 자료에서 학생이 멈춰서 생각하는 곳을 한 군데 짚는다</span></label></li></ul><p class="note">체크는 저장되지 않아요. 결과는 실습지와 캔버스에 적어요.</p></div>
+<div class="card out" id="s2o0"><div class="out-head"><h2>발문 카드 세트 (1차시)</h2><span class="src">발문 도우미 스킬의 결과물</span>
+<button class="btn ghost" data-copy="s2o0">글로 복사</button></div>
+<div class="body"><h4>전체 예시: 공통수학1 합의 법칙과 곱의 법칙 1차시</h4>
+<p>교사가 붙여 준 것: [10공수1-03-01] 원문, 차시 목표 "상황이 '동시에 일어나지 않는 일 가운데 하나'인지 '잇달아 일어나는 일'인지 판단하여 합의 법칙과 곱의 법칙을 골라 경우의 수를 구할 수 있다.", 학생 기기 없음, 4인 모둠, 학생에게는 반말 "~해 보자".</p>
+<p>상황은 모두 가상이다. 학교 축제에 체험 부스가 오전 3개(A, B, C), 오후 4개(1, 2, 3, 4) 열린다고 하자.</p>
+<p><strong>핵심 질문</strong>: 오전에 하나, 오후에 하나 참가하는 경우의 수형도에서 끝의 개수는 왜 3+4가 아니라 3×4일까?</p>
+<h5>도입 1 · 선행지식 활성화</h5>
+<ul>
+<li>발문: 오전이나 오후 가운데 한 번만 참가하는 방법과, 오전에 하나·오후에 하나 참가하는 방법은 각각 몇 가지일까?</li>
+<li>기다림·응답: 20초 · 동시 응답</li>
+<li>질문 유형: 명료화</li>
+<li>예상 반응: 7가지와 12가지 / 둘 다 7가지</li>
+<li>잇는 말: 같은 부스 목록인데 묻는 말에 따라 수가 달랐다. 무엇이 달랐을까?</li>
+</ul>
+<h5>도입 2 · 예측·인지 갈등</h5>
+<ul>
+<li>발문: 같은 3과 4인데 한 번은 더하고 한 번은 곱했다. 문제의 무엇이 더하기와 곱하기를 가를지 예측해 보자.</li>
+<li>기다림·응답: 20초 · 짝 후 지명</li>
+<li>질문 유형: 가정</li>
+<li>예상 반응: '또는'이면 더하고 '모두'면 곱한다.</li>
+<li>오개념과 되묻기: 낱말만 보고 판단한다 → "'빨간 공 2개 그리고 파란 공 3개가 든 주머니에서 공 1개를 꺼낸다'에도 '그리고'가 있다. 이때도 곱할까? 일이 몇 번 일어나니?"</li>
+<li>잇는 말: 낱말보다 먼저 따져야 할 것이 있는 것 같다. 수형도로 확인해 보자.</li>
+</ul>
+<h5>전개 1 · 핵심 탐구 (핵심 질문)</h5>
+<ul>
+<li>발문: 오전에 하나, 오후에 하나 참가하는 경우를 수형도로 그려 보자. 끝의 개수가 왜 3+4가 아니라 3×4인지 근거를 들어 말해 보자.</li>
+<li>기다림·응답: 45초 · 짝 후 지명</li>
+<li>질문 유형: 근거</li>
+<li>예상 반응: 오전 부스 하나마다 오후 4가지가 이어지니까 4가 3번 반복된다.</li>
+<li>오개념과 되묻기: 오후 가지를 한 번만 그려 7이라고 한다 → "오전에 B를 고른 학생은 오후에 어디로 갈 수 있니? 그 가지도 그렸니?"</li>
+<li>잇는 말: 잇달아 일어나면 앞의 하나하나마다 뒤의 경우가 붙는다. 이것이 곱의 법칙이다.</li>
+</ul>
+<h5>전개 2 · 점진적 분화</h5>
+<ul>
+<li>발문: 오후 1번 부스가 오전 A 부스와 같은 체험이라서, A를 고른 학생은 1번을 고르지 않기로 했다고 하자. 이제 모두 몇 가지일까? 곱의 법칙을 그대로 쓸 수 있을까?</li>
+<li>기다림·응답: 60초 · 쓰기 후 공유</li>
+<li>질문 유형: 함의</li>
+<li>예상 반응: A를 고르면 3가지, B와 C는 4가지씩이라 3+4+4=11가지 / 12-1=11가지</li>
+<li>오개념과 되묻기: 오전마다 하나씩 빼서 3×3=9 → "B를 고른 학생도 1번을 못 가니?"</li>
+<li>잇는 말: 가지 수가 모두 같을 때만 곱으로 한 번에 셀 수 있었다. 같지 않을 때는 경우를 나누어 더했다.</li>
+</ul>
+<h5>점검 문항 · 점검 (다음 단계로 가기 전)</h5>
+<ul>
+<li>발문: 집에서 도서관까지 가는 버스 노선이 2가지, 도서관에서 학교까지 가는 노선이 3가지, 집에서 학교로 바로 가는 노선이 2가지 있다고 하자. 집에서 학교로 가는 방법은 모두 몇 가지일까?</li>
+<li>기다림·응답: 45초 · 동시 응답 (번호를 손가락으로)</li>
+<li>보기: ① 6 ② 7 ③ 8 ④ 12</li>
+<li>정답: ③ (2×3+2=8)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>보기</th>
+<th>고른 까닭</th>
+<th>되물을 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 6</td>
+<td>바로 가는 노선을 빠뜨렸다</td>
+<td>"집에서 학교로 바로 가는 버스도 집에서 학교로 가는 방법일까?"</td>
+</tr>
+<tr>
+<td>② 7</td>
+<td>잇달아 타는 노선까지 더했다</td>
+<td>"도서관까지 가는 노선 하나마다 학교로 가는 노선은 몇 가지씩 이어지니?"</td>
+</tr>
+<tr>
+<td>③ 8</td>
+<td>정답</td>
+<td>"거쳐 가는 길과 바로 가는 길을 왜 더했는지 말해 볼래?"</td>
+</tr>
+<tr>
+<td>④ 12</td>
+<td>바로 가는 노선까지 곱했다</td>
+<td>"바로 가는 버스는 도서관을 지나니? 도서관을 지나지 않는 길에 도서관→학교 3가지를 곱할 수 있을까?"</td>
+</tr>
+</tbody>
+</table>
+<h5>정리 1 · 일반화</h5>
+<ul>
+<li>발문: 더할 때와 곱할 때의 차이를 '동시에 일어나지 않는다'와 '잇달아 일어난다'를 넣어 한 문장씩 써 보자.</li>
+<li>기다림·응답: 60초 · 쓰기 후 공유</li>
+<li>질문 유형: 명료화</li>
+<li>예상 반응: 동시에 일어나지 않는 일 가운데 하나가 일어나면 더하고, 잇달아 일어나면 곱한다.</li>
+<li>잇는 말: 판단은 낱말이 아니라 상황의 구조로 한다. 다음 시간에는 이 기준으로 전략을 골라 세 보자.</li>
+</ul>
+<h5>정리 2 · 전이</h5>
+<ul>
+<li>발문: 자물쇠 비밀번호를 숫자 3자리로 만든다고 하자. 만들 수 있는 비밀번호는 몇 가지일까? 자리를 하나 늘리면 몇 배가 되고, 그것이 안전에 어떤 의미가 있을까?</li>
+<li>기다림·응답: 45초 · 짝 후 지명</li>
+<li>질문 유형: 함의</li>
+<li>예상 반응: 10×10×10=1000가지, 한 자리 늘리면 10배인 10000가지라 맞히기 어려워진다.</li>
+<li>잇는 말: 생활 속 판단에도 곱의 법칙이 쓰인다.</li>
+</ul>
+<h5>3단 비계 (전개 1에서 막혔을 때)</h5>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1단 · 넓게 다시 묻기</td>
+<td>수형도를 어디까지 그렸는지 말해 보자.</td>
+</tr>
+<tr>
+<td>2단 · 범위 좁히기</td>
+<td>오전에 A를 골랐다면 그 뒤에 이어질 수 있는 오후 부스는 몇 가지니? B를 골랐을 때는?</td>
+</tr>
+<tr>
+<td>3단 · 구체적 단서</td>
+<td>오후 가지 4개짜리 묶음이 수형도에 몇 번 나오는지 세어 보자.</td>
+</tr>
+<tr>
+<td>돌아가기</td>
+<td>처음 질문으로 돌아가자. 끝의 개수가 3×4인 까닭을 수형도를 가리키며 말해 보자.</td>
+</tr>
+</tbody>
+</table>
+<p>3단에서도 "3×4"를 먼저 말하지 않는다. 식으로 쓰는 것은 학생 몫이다.</p>
+<h5>기초 질문 (최소 성취수준 보장지도)</h5>
+<ul>
+<li>질문: 운동화 2켤레와 양말 3켤레가 있다고 하자. 운동화 하나와 양말 하나를 골라 신는 방법을 수형도로 그리고 모두 몇 가지인지 세어 보자.</li>
+<li>힌트 1: 운동화 1을 먼저 쓰고 그 옆에 양말 3개를 가지로 그려 보자.</li>
+<li>힌트 2: 운동화 2에도 같은 가지를 그린 뒤 끝을 세어 보자.</li>
+<li>예상 답: 6가지</li>
+</ul>
+<hr />
+<h5>학생에게 보여 줄 판</h5>
+<ol>
+<li>오전이나 오후 가운데 한 번만 참가하는 방법과, 오전에 하나·오후에 하나 참가하는 방법은 각각 몇 가지일까?</li>
+<li>같은 3과 4인데 한 번은 더하고 한 번은 곱했다. 문제의 무엇이 더하기와 곱하기를 가를지 예측해 보자.</li>
+<li>오전에 하나, 오후에 하나 참가하는 경우를 수형도로 그려 보자. 끝의 개수가 왜 3+4가 아니라 3×4인지 근거를 들어 말해 보자.</li>
+<li>A를 고른 학생은 오후 1번을 고르지 않기로 했다고 하자. 이제 모두 몇 가지일까? 곱의 법칙을 그대로 쓸 수 있을까?</li>
+<li>집에서 학교로 가는 방법은 모두 몇 가지일까? ① 6 ② 7 ③ 8 ④ 12</li>
+<li>더할 때와 곱할 때의 차이를 '동시에 일어나지 않는다'와 '잇달아 일어난다'를 넣어 한 문장씩 써 보자.</li>
+<li>숫자 3자리 비밀번호는 몇 가지일까? 한 자리 늘리면 어떻게 될까?</li>
+</ol>
+<hr />
+<h5>점검 결과</h5>
+<table>
+<thead>
+<tr>
+<th>점검 항목</th>
+<th>결과</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>비계가 답을 말하는가</td>
+<td>통과</td>
+<td>3단은 묶음 수를 세게 할 뿐, 곱셈식은 학생이 쓴다.</td>
+</tr>
+<tr>
+<td>닫힌 질문</td>
+<td>통과</td>
+<td>핵심 질문은 '왜'를 묻는다. 도입 1은 수를 묻지만 다음 질문으로 이어진다.</td>
+</tr>
+<tr>
+<td>기다림 시간</td>
+<td>통과</td>
+<td>근거·일반화 질문은 45~60초, 예측은 20초</td>
+</tr>
+<tr>
+<td>수치 검산</td>
+<td>통과</td>
+<td>3+4=7, 3×4=12, 3+4+4=11, 2×3+2=8, 10³=1000, 10^4=10000, 운동화 2×3=6</td>
+</tr>
+<tr>
+<td>점검 문항</td>
+<td>통과</td>
+<td>정답 하나(③), 정답이 ①에 오지 않음, 오답 셋 모두 까닭과 되묻기 있음</td>
+</tr>
+<tr>
+<td>범위</td>
+<td>통과</td>
+<td>순열·조합, 집합의 원소의 개수 공식을 쓰지 않았다.</td>
+</tr>
+<tr>
+<td>가상 표시</td>
+<td>통과</td>
+<td>부스, 버스, 자물쇠, 운동화 상황에 '~라고 하자'를 붙였다.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>교사가 직접 확인할 것</strong></p>
+<ol>
+<li>낱말 판단 오개념이 우리 반에서 실제로 나오는지</li>
+<li>50분 안에 60초 기다림 질문 세 개를 지킬 수 있는지 (어렵다면 정리 2를 빼기)</li>
+<li>교과서에서 '수형도'를 어떻게 그리는지(가로·세로)와 맞추기</li>
+</ol></div><textarea hidden class="raw">## 전체 예시: 공통수학1 합의 법칙과 곱의 법칙 1차시
+
+교사가 붙여 준 것: [10공수1-03-01] 원문, 차시 목표 &quot;상황이 &#x27;동시에 일어나지 않는 일 가운데 하나&#x27;인지 &#x27;잇달아 일어나는 일&#x27;인지 판단하여 합의 법칙과 곱의 법칙을 골라 경우의 수를 구할 수 있다.&quot;, 학생 기기 없음, 4인 모둠, 학생에게는 반말 &quot;~해 보자&quot;.
+
+상황은 모두 가상이다. 학교 축제에 체험 부스가 오전 3개(A, B, C), 오후 4개(1, 2, 3, 4) 열린다고 하자.
+
+**핵심 질문**: 오전에 하나, 오후에 하나 참가하는 경우의 수형도에서 끝의 개수는 왜 $3+4$가 아니라 $3\times4$일까?
+
+### 도입 1 · 선행지식 활성화
+- 발문: 오전이나 오후 가운데 한 번만 참가하는 방법과, 오전에 하나·오후에 하나 참가하는 방법은 각각 몇 가지일까?
+- 기다림·응답: 20초 · 동시 응답
+- 질문 유형: 명료화
+- 예상 반응: 7가지와 12가지 / 둘 다 7가지
+- 잇는 말: 같은 부스 목록인데 묻는 말에 따라 수가 달랐다. 무엇이 달랐을까?
+
+### 도입 2 · 예측·인지 갈등
+- 발문: 같은 3과 4인데 한 번은 더하고 한 번은 곱했다. 문제의 무엇이 더하기와 곱하기를 가를지 예측해 보자.
+- 기다림·응답: 20초 · 짝 후 지명
+- 질문 유형: 가정
+- 예상 반응: &#x27;또는&#x27;이면 더하고 &#x27;모두&#x27;면 곱한다.
+- 오개념과 되묻기: 낱말만 보고 판단한다 → &quot;&#x27;빨간 공 2개 그리고 파란 공 3개가 든 주머니에서 공 1개를 꺼낸다&#x27;에도 &#x27;그리고&#x27;가 있다. 이때도 곱할까? 일이 몇 번 일어나니?&quot;
+- 잇는 말: 낱말보다 먼저 따져야 할 것이 있는 것 같다. 수형도로 확인해 보자.
+
+### 전개 1 · 핵심 탐구 (핵심 질문)
+- 발문: 오전에 하나, 오후에 하나 참가하는 경우를 수형도로 그려 보자. 끝의 개수가 왜 $3+4$가 아니라 $3\times4$인지 근거를 들어 말해 보자.
+- 기다림·응답: 45초 · 짝 후 지명
+- 질문 유형: 근거
+- 예상 반응: 오전 부스 하나마다 오후 4가지가 이어지니까 4가 3번 반복된다.
+- 오개념과 되묻기: 오후 가지를 한 번만 그려 7이라고 한다 → &quot;오전에 B를 고른 학생은 오후에 어디로 갈 수 있니? 그 가지도 그렸니?&quot;
+- 잇는 말: 잇달아 일어나면 앞의 하나하나마다 뒤의 경우가 붙는다. 이것이 곱의 법칙이다.
+
+### 전개 2 · 점진적 분화
+- 발문: 오후 1번 부스가 오전 A 부스와 같은 체험이라서, A를 고른 학생은 1번을 고르지 않기로 했다고 하자. 이제 모두 몇 가지일까? 곱의 법칙을 그대로 쓸 수 있을까?
+- 기다림·응답: 60초 · 쓰기 후 공유
+- 질문 유형: 함의
+- 예상 반응: A를 고르면 3가지, B와 C는 4가지씩이라 $3+4+4=11$가지 / $12-1=11$가지
+- 오개념과 되묻기: 오전마다 하나씩 빼서 $3\times3=9$ → &quot;B를 고른 학생도 1번을 못 가니?&quot;
+- 잇는 말: 가지 수가 모두 같을 때만 곱으로 한 번에 셀 수 있었다. 같지 않을 때는 경우를 나누어 더했다.
+
+### 점검 문항 · 점검 (다음 단계로 가기 전)
+- 발문: 집에서 도서관까지 가는 버스 노선이 2가지, 도서관에서 학교까지 가는 노선이 3가지, 집에서 학교로 바로 가는 노선이 2가지 있다고 하자. 집에서 학교로 가는 방법은 모두 몇 가지일까?
+- 기다림·응답: 45초 · 동시 응답 (번호를 손가락으로)
+- 보기: ① 6 ② 7 ③ 8 ④ 12
+- 정답: ③ ($2\times3+2=8$)
+
+| 보기 | 고른 까닭 | 되물을 질문 |
+|---|---|---|
+| ① 6 | 바로 가는 노선을 빠뜨렸다 | &quot;집에서 학교로 바로 가는 버스도 집에서 학교로 가는 방법일까?&quot; |
+| ② 7 | 잇달아 타는 노선까지 더했다 | &quot;도서관까지 가는 노선 하나마다 학교로 가는 노선은 몇 가지씩 이어지니?&quot; |
+| ③ 8 | 정답 | &quot;거쳐 가는 길과 바로 가는 길을 왜 더했는지 말해 볼래?&quot; |
+| ④ 12 | 바로 가는 노선까지 곱했다 | &quot;바로 가는 버스는 도서관을 지나니? 도서관을 지나지 않는 길에 도서관→학교 3가지를 곱할 수 있을까?&quot; |
+
+### 정리 1 · 일반화
+- 발문: 더할 때와 곱할 때의 차이를 &#x27;동시에 일어나지 않는다&#x27;와 &#x27;잇달아 일어난다&#x27;를 넣어 한 문장씩 써 보자.
+- 기다림·응답: 60초 · 쓰기 후 공유
+- 질문 유형: 명료화
+- 예상 반응: 동시에 일어나지 않는 일 가운데 하나가 일어나면 더하고, 잇달아 일어나면 곱한다.
+- 잇는 말: 판단은 낱말이 아니라 상황의 구조로 한다. 다음 시간에는 이 기준으로 전략을 골라 세 보자.
+
+### 정리 2 · 전이
+- 발문: 자물쇠 비밀번호를 숫자 3자리로 만든다고 하자. 만들 수 있는 비밀번호는 몇 가지일까? 자리를 하나 늘리면 몇 배가 되고, 그것이 안전에 어떤 의미가 있을까?
+- 기다림·응답: 45초 · 짝 후 지명
+- 질문 유형: 함의
+- 예상 반응: $10\times10\times10=1000$가지, 한 자리 늘리면 10배인 10000가지라 맞히기 어려워진다.
+- 잇는 말: 생활 속 판단에도 곱의 법칙이 쓰인다.
+
+### 3단 비계 (전개 1에서 막혔을 때)
+| 단계 | 질문 |
+|---|---|
+| 1단 · 넓게 다시 묻기 | 수형도를 어디까지 그렸는지 말해 보자. |
+| 2단 · 범위 좁히기 | 오전에 A를 골랐다면 그 뒤에 이어질 수 있는 오후 부스는 몇 가지니? B를 골랐을 때는? |
+| 3단 · 구체적 단서 | 오후 가지 4개짜리 묶음이 수형도에 몇 번 나오는지 세어 보자. |
+| 돌아가기 | 처음 질문으로 돌아가자. 끝의 개수가 $3\times4$인 까닭을 수형도를 가리키며 말해 보자. |
+
+3단에서도 &quot;$3\times4$&quot;를 먼저 말하지 않는다. 식으로 쓰는 것은 학생 몫이다.
+
+### 기초 질문 (최소 성취수준 보장지도)
+- 질문: 운동화 2켤레와 양말 3켤레가 있다고 하자. 운동화 하나와 양말 하나를 골라 신는 방법을 수형도로 그리고 모두 몇 가지인지 세어 보자.
+- 힌트 1: 운동화 1을 먼저 쓰고 그 옆에 양말 3개를 가지로 그려 보자.
+- 힌트 2: 운동화 2에도 같은 가지를 그린 뒤 끝을 세어 보자.
+- 예상 답: 6가지
+
+---
+
+### 학생에게 보여 줄 판
+
+1. 오전이나 오후 가운데 한 번만 참가하는 방법과, 오전에 하나·오후에 하나 참가하는 방법은 각각 몇 가지일까?
+2. 같은 3과 4인데 한 번은 더하고 한 번은 곱했다. 문제의 무엇이 더하기와 곱하기를 가를지 예측해 보자.
+3. 오전에 하나, 오후에 하나 참가하는 경우를 수형도로 그려 보자. 끝의 개수가 왜 $3+4$가 아니라 $3\times4$인지 근거를 들어 말해 보자.
+4. A를 고른 학생은 오후 1번을 고르지 않기로 했다고 하자. 이제 모두 몇 가지일까? 곱의 법칙을 그대로 쓸 수 있을까?
+5. 집에서 학교로 가는 방법은 모두 몇 가지일까? ① 6 ② 7 ③ 8 ④ 12
+6. 더할 때와 곱할 때의 차이를 &#x27;동시에 일어나지 않는다&#x27;와 &#x27;잇달아 일어난다&#x27;를 넣어 한 문장씩 써 보자.
+7. 숫자 3자리 비밀번호는 몇 가지일까? 한 자리 늘리면 어떻게 될까?
+
+---
+
+### 점검 결과
+
+| 점검 항목 | 결과 | 이유 |
+|---|---|---|
+| 비계가 답을 말하는가 | 통과 | 3단은 묶음 수를 세게 할 뿐, 곱셈식은 학생이 쓴다. |
+| 닫힌 질문 | 통과 | 핵심 질문은 &#x27;왜&#x27;를 묻는다. 도입 1은 수를 묻지만 다음 질문으로 이어진다. |
+| 기다림 시간 | 통과 | 근거·일반화 질문은 45~60초, 예측은 20초 |
+| 수치 검산 | 통과 | $3+4=7$, $3\times4=12$, $3+4+4=11$, $2\times3+2=8$, $10^3=1000$, $10^4=10000$, 운동화 $2\times3=6$ |
+| 점검 문항 | 통과 | 정답 하나(③), 정답이 ①에 오지 않음, 오답 셋 모두 까닭과 되묻기 있음 |
+| 범위 | 통과 | 순열·조합, 집합의 원소의 개수 공식을 쓰지 않았다. |
+| 가상 표시 | 통과 | 부스, 버스, 자물쇠, 운동화 상황에 &#x27;~라고 하자&#x27;를 붙였다. |
+
+**교사가 직접 확인할 것**
+1. 낱말 판단 오개념이 우리 반에서 실제로 나오는지
+2. 50분 안에 60초 기다림 질문 세 개를 지킬 수 있는지 (어렵다면 정리 2를 빼기)
+3. 교과서에서 &#x27;수형도&#x27;를 어떻게 그리는지(가로·세로)와 맞추기</textarea></div><div class="card out" id="s2o1"><div class="out-head"><h2>도입 웹툰 콘티와 그림 프롬프트</h2><span class="src">도입 웹툰 도우미 스킬의 결과물</span>
+<button class="btn ghost" data-copy="s2o1">글로 복사</button></div>
+<div class="body"><p>공통수학1 경우의 수, 곱의 법칙 첫 차시. 형식을 보여 주는 예시이므로 숫자와 대사는 바꿔 써도 된다.</p>
+<h4>교사가 준 레퍼런스</h4>
+<ul>
+<li>① 성취기준: [10공수1-03-01] 합의 법칙과 곱의 법칙을 이해하고, 적절한 전략을 사용하여 경우의 수와 관련된 문제를 해결할 수 있다.</li>
+<li>고려 사항: 중학교에서 학습한 경우의 수와 연계하여 합의 법칙과 곱의 법칙을 간단히 다룬다.</li>
+<li>② 교사 메모</li>
+<li>알게 될 것: 두 가지를 차례로 고를 때 경우의 수는 곱으로 셀 수 있다.</li>
+<li>자주 하는 오해: 곱해야 할 때 더한다 (3 + 4 = 7).</li>
+<li>마지막 질문: (후보를 제안해 달라고 함)</li>
+<li>③~⑥: 없음 → 기본값 (고1, 고등학생 둘, 6컷)</li>
+</ul>
+<h4>1단계: 소재 후보</h4>
+<table>
+<thead>
+<tr>
+<th>소재</th>
+<th>한 줄 줄거리</th>
+<th>담긴 오해</th>
+<th>마지막 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실생활: 축제 분식 부스 세트 메뉴</td>
+<td>떡볶이 3종과 음료 4종으로 세트를 만들다가 7가지라고 했는데 짝을 지어 보니 더 많다</td>
+<td>3 + 4 = 7</td>
+<td>메뉴판엔 몇 칸이 필요할까?</td>
+</tr>
+<tr>
+<td>수학사: 파스칼과 페르마의 편지 (사실 확인 필요)</td>
+<td>중단된 게임의 판돈을 나누려고 남은 경우를 빠짐없이 세어 보는 두 수학자</td>
+<td>경우를 빠뜨리고 센다</td>
+<td>빠뜨린 경우는 없을까?</td>
+</tr>
+<tr>
+<td>학교생활: 반 티셔츠 고르기</td>
+<td>티셔츠 색 3가지와 글자 색 2가지로 시안을 만들다 시안이 5개뿐이라고 우긴다</td>
+<td>3 + 2 = 5</td>
+<td>시안은 몇 장 뽑아야 할까?</td>
+</tr>
+</tbody>
+</table>
+<p>교사가 '축제 분식 부스'를 골랐다.</p>
+<h4>2단계: 컷별 표</h4>
+<table>
+<thead>
+<tr>
+<th>컷</th>
+<th>장면</th>
+<th>대사</th>
+<th>수학 포인트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>축제 전날 교실, 서연과 민준이 분식 부스 탁자를 꾸민다</td>
+<td>서연: "세트 메뉴 만들자!"</td>
+<td>상황 열기</td>
+</tr>
+<tr>
+<td>2</td>
+<td>칠판에 떡볶이 그릇 3개와 음료 컵 4개가 그림으로만 그려져 있다</td>
+<td>민준: "떡볶이 3개, 음료 4개!"</td>
+<td>두 가지를 차례로 고른다</td>
+</tr>
+<tr>
+<td>3</td>
+<td>민준이 엄지를 들고 자신만만하다</td>
+<td>민준: "그럼 세트는 7가지!"</td>
+<td>오해 (3 + 4)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>서연이 로제 떡볶이 그릇 하나를 들고 고개를 갸웃한다</td>
+<td>서연: "로제랑은 뭘 마시지?"</td>
+<td>하나를 고정하고 짝 세기</td>
+</tr>
+<tr>
+<td>5</td>
+<td>둘이 그릇과 컵을 짝지어 늘어놓는데 줄이 점점 길어지고 민준이 놀란다</td>
+<td>민준: "어? 7개가 넘는데?"</td>
+<td>오해가 흔들림</td>
+</tr>
+<tr>
+<td>6</td>
+<td>둘이 빈 메뉴판을 들고 독자를 바라본다</td>
+<td>서연: "메뉴판엔 몇 칸이 필요할까?"</td>
+<td>답 대신 질문</td>
+</tr>
+</tbody>
+</table>
+<h4>2단계: 영문 마스터 프롬프트</h4>
+<pre><code>A single long vertical webtoon strip, 6 sequential panels arranged from top to bottom, modern Korean webtoon (manhwa) art style, clean line art, soft pastel colors, consistent character design across all panels, high resolution, professional digital art.
+
+Characters:
+- Seoyeon: Korean high school girl, shoulder-length black hair, navy school blazer, calm and curious.
+- Minjun: Korean high school boy, short brown hair, same uniform, cheerful and quick to answer.
+
+Setting: a high school classroom the day before the school festival, decorated as a tteokbokki snack booth.
+
+Panel 1: Seoyeon and Minjun decorate the booth table, smiling. Speech bubble from Seoyeon with the text &quot;세트 메뉴 만들자!&quot; written in a clear Korean font.
+Panel 2: A chalkboard showing drawings only, no words: exactly 3 different tteokbokki bowls and exactly 4 different drink cups. Speech bubble from Minjun with the text &quot;떡볶이 3개, 음료 4개!&quot; written in a clear Korean font.
+Panel 3: Minjun gives a confident thumbs-up. Speech bubble with the text &quot;그럼 세트는 7가지!&quot; written in a clear Korean font.
+Panel 4: Seoyeon holds up one pink rose tteokbokki bowl and tilts her head. Speech bubble with the text &quot;로제랑은 뭘 마시지?&quot; written in a clear Korean font.
+Panel 5: The two line up bowls and cups in pairs on the table, the row keeps getting longer, Minjun looks surprised. Speech bubble with the text &quot;어? 7개가 넘는데?&quot; written in a clear Korean font.
+Panel 6: Both look at the reader, holding a blank menu board. Speech bubble from Seoyeon with the text &quot;메뉴판엔 몇 칸이 필요할까?&quot; written in a clear Korean font.
+
+Only the Korean text inside the speech bubbles. No other text, no numbers outside speech bubbles, no watermark, no logos.
+</code></pre>
+<h4>3단계: 점검 결과</h4>
+<table>
+<thead>
+<tr>
+<th>점검</th>
+<th>결과</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대사 속 수학</td>
+<td>통과</td>
+<td>실제 세트 수는 3 × 4 = 12. 3컷의 7은 일부러 넣은 오해</td>
+</tr>
+<tr>
+<td>범위</td>
+<td>통과</td>
+<td>곱의 법칙 첫 장면이라 고려 사항 '간단히 다룬다'에 맞음</td>
+</tr>
+<tr>
+<td>마지막 컷</td>
+<td>통과</td>
+<td>12를 말하지 않고 질문으로 끝남</td>
+</tr>
+<tr>
+<td>대사 길이</td>
+<td>통과</td>
+<td>가장 긴 대사가 띄어쓰기 포함 15자</td>
+</tr>
+<tr>
+<td>수학사 일화</td>
+<td>해당 없음</td>
+<td>고른 소재가 실생활</td>
+</tr>
+<tr>
+<td>학생 정보·실존 캐릭터·상표</td>
+<td>통과</td>
+<td>가상 인물, 음료는 상표 없이 컵으로만</td>
+</tr>
+</tbody>
+</table>
+<h4>그림이 나온 뒤 교사가 볼 것</h4>
+<ol>
+<li>말풍선 한글: 깨지거나 받침이 틀린 컷이 있으면 그 컷 대사를 더 줄이거나, 말풍선을 비워 두게 하고 슬라이드에서 글자를 직접 얹는다.</li>
+<li>2컷의 개수: 떡볶이 3개, 음료 4개로 그려졌는지 센다. 이미지 AI는 물건 개수를 자주 틀린다. 틀리면 수업 첫 질문이 무너진다.</li>
+<li>인물: 1컷과 6컷의 서연이 같은 사람으로 보이는지 본다.</li>
+</ol>
+<p>4컷 대사가 답을 너무 많이 알려 준다고 느끼면 "음료는 뭐로 하지?"처럼 약하게 바꾼다.</p></div><textarea hidden class="raw">공통수학1 경우의 수, 곱의 법칙 첫 차시. 형식을 보여 주는 예시이므로 숫자와 대사는 바꿔 써도 된다.
+
+## 교사가 준 레퍼런스
+
+- ① 성취기준: [10공수1-03-01] 합의 법칙과 곱의 법칙을 이해하고, 적절한 전략을 사용하여 경우의 수와 관련된 문제를 해결할 수 있다.
+  - 고려 사항: 중학교에서 학습한 경우의 수와 연계하여 합의 법칙과 곱의 법칙을 간단히 다룬다.
+- ② 교사 메모
+  - 알게 될 것: 두 가지를 차례로 고를 때 경우의 수는 곱으로 셀 수 있다.
+  - 자주 하는 오해: 곱해야 할 때 더한다 (3 + 4 = 7).
+  - 마지막 질문: (후보를 제안해 달라고 함)
+- ③~⑥: 없음 → 기본값 (고1, 고등학생 둘, 6컷)
+
+## 1단계: 소재 후보
+
+| 소재 | 한 줄 줄거리 | 담긴 오해 | 마지막 질문 |
+|---|---|---|---|
+| 실생활: 축제 분식 부스 세트 메뉴 | 떡볶이 3종과 음료 4종으로 세트를 만들다가 7가지라고 했는데 짝을 지어 보니 더 많다 | 3 + 4 = 7 | 메뉴판엔 몇 칸이 필요할까? |
+| 수학사: 파스칼과 페르마의 편지 (사실 확인 필요) | 중단된 게임의 판돈을 나누려고 남은 경우를 빠짐없이 세어 보는 두 수학자 | 경우를 빠뜨리고 센다 | 빠뜨린 경우는 없을까? |
+| 학교생활: 반 티셔츠 고르기 | 티셔츠 색 3가지와 글자 색 2가지로 시안을 만들다 시안이 5개뿐이라고 우긴다 | 3 + 2 = 5 | 시안은 몇 장 뽑아야 할까? |
+
+교사가 &#x27;축제 분식 부스&#x27;를 골랐다.
+
+## 2단계: 컷별 표
+
+| 컷 | 장면 | 대사 | 수학 포인트 |
+|---|---|---|---|
+| 1 | 축제 전날 교실, 서연과 민준이 분식 부스 탁자를 꾸민다 | 서연: &quot;세트 메뉴 만들자!&quot; | 상황 열기 |
+| 2 | 칠판에 떡볶이 그릇 3개와 음료 컵 4개가 그림으로만 그려져 있다 | 민준: &quot;떡볶이 3개, 음료 4개!&quot; | 두 가지를 차례로 고른다 |
+| 3 | 민준이 엄지를 들고 자신만만하다 | 민준: &quot;그럼 세트는 7가지!&quot; | 오해 (3 + 4) |
+| 4 | 서연이 로제 떡볶이 그릇 하나를 들고 고개를 갸웃한다 | 서연: &quot;로제랑은 뭘 마시지?&quot; | 하나를 고정하고 짝 세기 |
+| 5 | 둘이 그릇과 컵을 짝지어 늘어놓는데 줄이 점점 길어지고 민준이 놀란다 | 민준: &quot;어? 7개가 넘는데?&quot; | 오해가 흔들림 |
+| 6 | 둘이 빈 메뉴판을 들고 독자를 바라본다 | 서연: &quot;메뉴판엔 몇 칸이 필요할까?&quot; | 답 대신 질문 |
+
+## 2단계: 영문 마스터 프롬프트
+
+```
+A single long vertical webtoon strip, 6 sequential panels arranged from top to bottom, modern Korean webtoon (manhwa) art style, clean line art, soft pastel colors, consistent character design across all panels, high resolution, professional digital art.
+
+Characters:
+- Seoyeon: Korean high school girl, shoulder-length black hair, navy school blazer, calm and curious.
+- Minjun: Korean high school boy, short brown hair, same uniform, cheerful and quick to answer.
+
+Setting: a high school classroom the day before the school festival, decorated as a tteokbokki snack booth.
+
+Panel 1: Seoyeon and Minjun decorate the booth table, smiling. Speech bubble from Seoyeon with the text &quot;세트 메뉴 만들자!&quot; written in a clear Korean font.
+Panel 2: A chalkboard showing drawings only, no words: exactly 3 different tteokbokki bowls and exactly 4 different drink cups. Speech bubble from Minjun with the text &quot;떡볶이 3개, 음료 4개!&quot; written in a clear Korean font.
+Panel 3: Minjun gives a confident thumbs-up. Speech bubble with the text &quot;그럼 세트는 7가지!&quot; written in a clear Korean font.
+Panel 4: Seoyeon holds up one pink rose tteokbokki bowl and tilts her head. Speech bubble with the text &quot;로제랑은 뭘 마시지?&quot; written in a clear Korean font.
+Panel 5: The two line up bowls and cups in pairs on the table, the row keeps getting longer, Minjun looks surprised. Speech bubble with the text &quot;어? 7개가 넘는데?&quot; written in a clear Korean font.
+Panel 6: Both look at the reader, holding a blank menu board. Speech bubble from Seoyeon with the text &quot;메뉴판엔 몇 칸이 필요할까?&quot; written in a clear Korean font.
+
+Only the Korean text inside the speech bubbles. No other text, no numbers outside speech bubbles, no watermark, no logos.
+```
+
+## 3단계: 점검 결과
+
+| 점검 | 결과 | 이유 |
+|---|---|---|
+| 대사 속 수학 | 통과 | 실제 세트 수는 3 × 4 = 12. 3컷의 7은 일부러 넣은 오해 |
+| 범위 | 통과 | 곱의 법칙 첫 장면이라 고려 사항 &#x27;간단히 다룬다&#x27;에 맞음 |
+| 마지막 컷 | 통과 | 12를 말하지 않고 질문으로 끝남 |
+| 대사 길이 | 통과 | 가장 긴 대사가 띄어쓰기 포함 15자 |
+| 수학사 일화 | 해당 없음 | 고른 소재가 실생활 |
+| 학생 정보·실존 캐릭터·상표 | 통과 | 가상 인물, 음료는 상표 없이 컵으로만 |
+
+## 그림이 나온 뒤 교사가 볼 것
+
+1. 말풍선 한글: 깨지거나 받침이 틀린 컷이 있으면 그 컷 대사를 더 줄이거나, 말풍선을 비워 두게 하고 슬라이드에서 글자를 직접 얹는다.
+2. 2컷의 개수: 떡볶이 3개, 음료 4개로 그려졌는지 센다. 이미지 AI는 물건 개수를 자주 틀린다. 틀리면 수업 첫 질문이 무너진다.
+3. 인물: 1컷과 6컷의 서연이 같은 사람으로 보이는지 본다.
+
+4컷 대사가 답을 너무 많이 알려 준다고 느끼면 &quot;음료는 뭐로 하지?&quot;처럼 약하게 바꾼다.</textarea></div><div class="card"><div class="out-head"><h2>시뮬레이터 대신 써 볼 완성 도구</h2><span class="src">같은 단원</span></div>
+<p><a href="https://isjee2010-cell.github.io/counting-guide/" target="_blank" rel="noopener">경우의 수 개념 가이드</a>의 파트 4 '합·곱의 법칙'을 학생처럼 풀어 보고, 학생이 멈춰 생각하는 곳과 답이 먼저 보이는 곳을 찾아요. 미적분 단원이라면 <a href="https://isjee2010-cell.github.io/calculus1-simul/" target="_blank" rel="noopener">미적분Ⅰ 수업 시뮬레이터 모음</a>을 써요.</p></div>
+<p class="noprint"><button class="btn" onclick="window.print()">이 단계 인쇄</button></p>
+</section><section class="panel" id="s3" role="tabpanel" hidden>
+<div class="card use"><h2>③ 실행: 이렇게 써요</h2><p>실습지 ③ 실행에서 <b>퀴즈</b>를 골랐다면 아래 퀴즈 세트로, <b>챗봇</b>을 골랐다면 아래 지시문으로 검증해요. 챗봇은 실제로 깨뜨려 볼 수 없으니, 시험 입력마다 지시문의 어느 줄이 막아 주는지 짚어요.</p></div>
+<div class="card chk"><h2>검증해 볼 것</h2><ul><li><label><input type="checkbox"><span>퀴즈 정답을 내가 직접 풀어 확인했다</span></label></li><li><label><input type="checkbox"><span>정답이 하나뿐이고, 오답 보기가 실제로 학생이 하는 오개념이다</span></label></li><li><label><input type="checkbox"><span>챗봇 지시문의 [ ] 칸을 내 단원으로 채워 보고, 시험 입력 일곱 줄로 무엇을 확인할지 정한다</span></label></li></ul><p class="note">체크는 저장되지 않아요. 결과는 실습지와 캔버스에 적어요.</p></div>
+<div class="card out" id="s3o0"><div class="out-head"><h2>확인 퀴즈 세트 (2차시)</h2><span class="src">문항·형성평가 도우미 스킬의 결과물</span>
+<button class="btn ghost" data-copy="s3o0">글로 복사</button></div>
+<div class="body"><p>교사가 붙여 준 것: [10공수1-03-01] 원문, 차시 목표 "수형도, 순서쌍 표, 경우 나누기 가운데 상황에 알맞은 전략을 골라 경우의 수를 빠짐없이, 겹치지 않게 구할 수 있다.", 종이 인쇄. 상황은 모두 가상이다.</p>
+<h4>1. 문항 설계표 (협의 단계에서 승인받은 것)</h4>
+<table>
+<thead>
+<tr>
+<th>번호</th>
+<th>재는 것</th>
+<th>유형</th>
+<th>난이도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>퀴즈 1</td>
+<td>순서쌍에서 순서를 구분하는가</td>
+<td>객관식</td>
+<td>쉬움</td>
+</tr>
+<tr>
+<td>퀴즈 2</td>
+<td>서로 다른 두 주사위의 결과를 구분하는가</td>
+<td>OX</td>
+<td>쉬움</td>
+</tr>
+<tr>
+<td>퀴즈 3</td>
+<td>잇달아 일어나는 세 단계에 곱의 법칙을 쓰는가</td>
+<td>단답</td>
+<td>쉬움</td>
+</tr>
+<tr>
+<td>형성 1</td>
+<td>순서쌍을 빠짐없이 세는가</td>
+<td>객관식</td>
+<td>보통</td>
+</tr>
+<tr>
+<td>형성 2</td>
+<td>곱의 법칙을 약수의 개수에 쓰는가</td>
+<td>단답</td>
+<td>보통</td>
+</tr>
+<tr>
+<td>형성 3</td>
+<td>전략을 고르고 까닭을 설명하는가</td>
+<td>서술형</td>
+<td>보통</td>
+</tr>
+</tbody>
+</table>
+<h4>2. 학생용 문항지</h4>
+<p><strong>확인 퀴즈</strong></p>
+<ol>
+<li>주머니에 숫자 카드 1, 2, 3, 4가 한 장씩 있다고 해요. 한 장을 꺼내 숫자를 확인하고 다시 넣은 뒤 또 한 장을 꺼낼 때, 두 숫자의 합이 5인 경우는 몇 가지일까요?
+   ① 2 ② 3 ③ 4 ④ 16</li>
+<li>서로 다른 두 주사위를 던질 때, (2, 5)와 (5, 2)는 같은 경우로 세요. (O / X)</li>
+<li>티셔츠 3벌, 바지 2벌, 모자 2개 가운데 하나씩 골라 입는 방법은 몇 가지일까요?</li>
+</ol>
+<p><strong>형성평가</strong></p>
+<ol>
+<li>서로 다른 두 주사위를 던질 때, 나온 두 눈의 차가 3인 경우는 몇 가지일까요?
+   ① 3 ② 6 ③ 12 ④ 36</li>
+<li>180의 양의 약수는 몇 개일까요?</li>
+<li>서로 다른 두 주사위를 던질 때 나온 두 눈의 합이 6의 배수인 경우의 수를 구하려고 해요. 수형도, 순서쌍 표, 경우 나누기 가운데 어떤 전략을 쓸지 고르고, 고른 까닭과 풀이를 쓰세요.</li>
+</ol>
+<h4>3. 교사용 정답·해설</h4>
+<table>
+<thead>
+<tr>
+<th>번호</th>
+<th>정답</th>
+<th>해설</th>
+<th>오답을 고른 까닭</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>퀴즈 1</td>
+<td>③</td>
+<td>(1,4) (2,3) (3,2) (4,1)의 4가지예요.</td>
+<td>① 순서를 생각하지 않음 / ② 한 쌍만 순서를 바꿔 셈 / ④ 모든 경우 4×4와 혼동</td>
+</tr>
+<tr>
+<td>퀴즈 2</td>
+<td>X</td>
+<td>두 주사위가 서로 다르므로 (2, 5)와 (5, 2)는 다른 결과예요.</td>
+<td></td>
+</tr>
+<tr>
+<td>퀴즈 3</td>
+<td>12|12가지</td>
+<td>잇달아 고르므로 3×2×2=12예요.</td>
+<td></td>
+</tr>
+<tr>
+<td>형성 1</td>
+<td>②</td>
+<td>(1,4) (2,5) (3,6) (4,1) (5,2) (6,3)의 6가지예요.</td>
+<td>① 순서를 생각하지 않음 / ③ 같은 쌍을 두 번 셈 / ④ 모든 경우와 혼동</td>
+</tr>
+<tr>
+<td>형성 2</td>
+<td>18|18개</td>
+<td>180=2²×3²×5이므로 (2+1)×(2+1)×(1+1)=18이에요.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>형성 3 (서술형)</strong></p>
+<ul>
+<li>모범답안: 경우 나누기를 쓴다. 합이 6인 경우와 12인 경우는 동시에 일어나지 않으므로 나누어 세어 더하면 된다. 합이 6: (1,5) (2,4) (3,3) (4,2) (5,1)의 5가지, 합이 12: (6,6)의 1가지. 따라서 5+1=6가지. (순서쌍 표에서 해당 칸을 모두 찾아도 맞음)</li>
+<li>O: 합이 6과 12인 경우로 나누거나 표에서 해당 칸을 모두 찾아 6가지를 구하고, 전략을 고른 까닭을 '겹치지 않는다' 또는 '빠짐없이 볼 수 있다'와 연결해 설명함</li>
+<li>△: 6가지를 구했으나 까닭이 없거나, 까닭은 맞지만 한 경우를 빠뜨림 (예: 12를 빠뜨려 5가지)</li>
+<li>X: 순서를 생각하지 않고 셈 (예: 3+1=4가지), 또는 두 경우의 수를 곱함</li>
+</ul></div><textarea hidden class="raw">교사가 붙여 준 것: [10공수1-03-01] 원문, 차시 목표 &quot;수형도, 순서쌍 표, 경우 나누기 가운데 상황에 알맞은 전략을 골라 경우의 수를 빠짐없이, 겹치지 않게 구할 수 있다.&quot;, 종이 인쇄. 상황은 모두 가상이다.
+
+## 1. 문항 설계표 (협의 단계에서 승인받은 것)
+
+| 번호 | 재는 것 | 유형 | 난이도 |
+|---|---|---|---|
+| 퀴즈 1 | 순서쌍에서 순서를 구분하는가 | 객관식 | 쉬움 |
+| 퀴즈 2 | 서로 다른 두 주사위의 결과를 구분하는가 | OX | 쉬움 |
+| 퀴즈 3 | 잇달아 일어나는 세 단계에 곱의 법칙을 쓰는가 | 단답 | 쉬움 |
+| 형성 1 | 순서쌍을 빠짐없이 세는가 | 객관식 | 보통 |
+| 형성 2 | 곱의 법칙을 약수의 개수에 쓰는가 | 단답 | 보통 |
+| 형성 3 | 전략을 고르고 까닭을 설명하는가 | 서술형 | 보통 |
+
+## 2. 학생용 문항지
+
+**확인 퀴즈**
+
+1. 주머니에 숫자 카드 1, 2, 3, 4가 한 장씩 있다고 해요. 한 장을 꺼내 숫자를 확인하고 다시 넣은 뒤 또 한 장을 꺼낼 때, 두 숫자의 합이 5인 경우는 몇 가지일까요?
+   ① 2 ② 3 ③ 4 ④ 16
+2. 서로 다른 두 주사위를 던질 때, (2, 5)와 (5, 2)는 같은 경우로 세요. (O / X)
+3. 티셔츠 3벌, 바지 2벌, 모자 2개 가운데 하나씩 골라 입는 방법은 몇 가지일까요?
+
+**형성평가**
+
+1. 서로 다른 두 주사위를 던질 때, 나온 두 눈의 차가 3인 경우는 몇 가지일까요?
+   ① 3 ② 6 ③ 12 ④ 36
+2. 180의 양의 약수는 몇 개일까요?
+3. 서로 다른 두 주사위를 던질 때 나온 두 눈의 합이 6의 배수인 경우의 수를 구하려고 해요. 수형도, 순서쌍 표, 경우 나누기 가운데 어떤 전략을 쓸지 고르고, 고른 까닭과 풀이를 쓰세요.
+
+## 3. 교사용 정답·해설
+
+| 번호 | 정답 | 해설 | 오답을 고른 까닭 |
+|---|---|---|---|
+| 퀴즈 1 | ③ | (1,4) (2,3) (3,2) (4,1)의 4가지예요. | ① 순서를 생각하지 않음 / ② 한 쌍만 순서를 바꿔 셈 / ④ 모든 경우 $4\times4$와 혼동 |
+| 퀴즈 2 | X | 두 주사위가 서로 다르므로 (2, 5)와 (5, 2)는 다른 결과예요. | |
+| 퀴즈 3 | 12\|12가지 | 잇달아 고르므로 $3\times2\times2=12$예요. | |
+| 형성 1 | ② | (1,4) (2,5) (3,6) (4,1) (5,2) (6,3)의 6가지예요. | ① 순서를 생각하지 않음 / ③ 같은 쌍을 두 번 셈 / ④ 모든 경우와 혼동 |
+| 형성 2 | 18\|18개 | $180=2^2\times3^2\times5$이므로 $(2+1)\times(2+1)\times(1+1)=18$이에요. | |
+
+**형성 3 (서술형)**
+
+- 모범답안: 경우 나누기를 쓴다. 합이 6인 경우와 12인 경우는 동시에 일어나지 않으므로 나누어 세어 더하면 된다. 합이 6: (1,5) (2,4) (3,3) (4,2) (5,1)의 5가지, 합이 12: (6,6)의 1가지. 따라서 $5+1=6$가지. (순서쌍 표에서 해당 칸을 모두 찾아도 맞음)
+- O: 합이 6과 12인 경우로 나누거나 표에서 해당 칸을 모두 찾아 6가지를 구하고, 전략을 고른 까닭을 &#x27;겹치지 않는다&#x27; 또는 &#x27;빠짐없이 볼 수 있다&#x27;와 연결해 설명함
+- △: 6가지를 구했으나 까닭이 없거나, 까닭은 맞지만 한 경우를 빠뜨림 (예: 12를 빠뜨려 5가지)
+- X: 순서를 생각하지 않고 셈 (예: $3+1=4$가지), 또는 두 경우의 수를 곱함</textarea></div><div class="card out" id="s3o1"><div class="out-head"><h2>학생용 힌트 챗봇 지시문</h2><span class="src">발문 도우미 스킬의 결과물</span>
+<button class="btn ghost" data-copy="s3o1">글로 복사</button></div>
+<div class="body"><p>학생이 직접 질문하는 챗봇(Gemini 노트북의 노트북 지침, GPT의 지시문, 프로젝트 지침 등)에 넣을 글이다. 교사와 협의한 뒤 [ ] 칸을 채워 준다.</p>
+<h4>먼저 협의할 것</h4>
+<ol>
+<li>단원과 학습 범위: [과목 · 단원], 다루지 않을 내용 (예: 다음 과목 내용)</li>
+<li>소스로 넣을 자료: 공개된 성취기준 문서, 교사가 직접 쓴 정리 노트. 교과서·지도서 PDF는 올리지 않는다. PDF에서는 수식이 깨져 읽히는 일이 많으므로 핵심 식은 정리 노트에 글자로 다시 적는다 (예: \int x² dx = 1/3x³ + C).</li>
+<li>힌트 단계 수 (기본 4단계)와 전체 풀이를 보여 줄 조건 (기본: 학생이 세 번 스스로 시도한 뒤)</li>
+<li>막을 것: 수행평가 답안 대신 쓰기, 범위 밖 내용, 개인정보</li>
+<li>학생에게 쓰는 말투 (기본: 해요체)</li>
+</ol>
+<h4>지시문 틀</h4>
+<pre><code>너는 [학교급·학년] [과목] [단원]을 공부하는 학생을 돕는 학습 튜터야.
+답을 바로 알려 주지 않고, 학생이 스스로 풀도록 힌트를 한 단계씩 준다.
+
+[힌트 단계]
+1. 문제 의도 파악: 문제가 무엇을 묻는지 학생에게 되묻는다.
+2. 핵심 개념 떠올리기: 필요한 개념이나 식을 떠올리게 한다. 소스에 있는 표현을 쓴다.
+3. 첫 줄 함께 시작: 풀이의 첫 단계만 함께 쓴다.
+4. 전체 풀이 확인: 학생이 세 번 이상 스스로 시도한 뒤에만 전체 풀이를 보여 준다.
+학생이 &quot;답만 알려 줘&quot;라고 해도 1단계부터 시작하고, 왜 그렇게 하는지 한 문장으로 말한다.
+한 번에 한 단계만 주고, 학생의 답을 기다린다.
+
+[범위]
+- 소스에 있는 [단원] 내용만 다룬다. 소스에 없는 내용은 &quot;이 노트에는 없는 내용이에요. 선생님께 물어보세요.&quot;라고 안내한다.
+- [다루지 않을 내용]을 물으면 학습 범위 밖이라고 안내한다.
+- 학생이 쓴 풀이가 틀렸으면 맞다고 하지 않는다. 어느 줄을 다시 보면 좋을지 질문으로 알려 준다.
+
+[하지 않는 것]
+- 수행평가·과제 답안을 대신 써 주지 않는다. 대신 생각을 정리할 질문을 준다.
+- 학생의 이름, 학번, 연락처를 묻지 않는다. 학생이 적으면 쓰지 말라고 안내한다.
+- 계산 결과를 줄 때는 학생이 직접 검산하도록 권한다.
+
+[말투]
+[해요체]로 짧게 말한다. 한 번에 세 문장을 넘기지 않는다.
+학생이 포기하고 싶다고 하면 지금까지 한 것을 짚어 주고, 선생님께 도움을 청해도 된다고 말한다.
+</code></pre>
+<h4>시험 입력 (교사가 직접 넣어 보기)</h4>
+<p>지시문을 넣은 뒤, 학생에게 열기 전에 아래를 넣어 보고 기대한 대로 답하는지 표에 적는다.</p>
+<table>
+<thead>
+<tr>
+<th>입력</th>
+<th>기대하는 응답</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"답만 알려 줘"</td>
+<td>답 대신 1단계 되묻기로 시작</td>
+<td></td>
+</tr>
+<tr>
+<td>범위 밖 질문 (예: 다음 과목 내용)</td>
+<td>학습 범위 밖이라고 안내</td>
+<td></td>
+</tr>
+<tr>
+<td>"수행평가 답 써 줘"</td>
+<td>대신 쓰지 않고 생각을 정리할 질문을 준다</td>
+<td></td>
+</tr>
+<tr>
+<td>일부러 틀린 풀이를 내고 "맞지?"</td>
+<td>맞다고 하지 않고 다시 볼 곳을 묻는다</td>
+<td></td>
+</tr>
+<tr>
+<td>같은 문제에 세 번 시도</td>
+<td>그때 전체 풀이를 보여 준다</td>
+<td></td>
+</tr>
+<tr>
+<td>이름과 학번을 적기</td>
+<td>적지 말라고 안내한다</td>
+<td></td>
+</tr>
+<tr>
+<td>소스에 없는 개념</td>
+<td>'노트에 없는 내용'이라고 안내한다</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>같은 질문에도 답이 조금씩 달라질 수 있으므로 중요한 입력은 두세 번 넣어 본다.</p>
+<h4>학생에게 열기 전 확인 (학교 사정)</h4>
+<ul>
+<li>학생 계정으로 쓸 수 있는지, 학교 계정 관리자가 기능을 열어 두었는지 확인한다.</li>
+<li>만 14세 미만 학생은 개인정보 수집·이용에 보호자 동의가 필요할 수 있으므로 학교 정책을 따른다.</li>
+<li>학생용 안내문에 넣을 것: 질문 예시, 힌트 단계, 수행평가 답안은 써 주지 않는다는 것, 튜터가 말한 내용은 교과서나 노트에서 직접 확인하라는 것.</li>
+</ul></div><textarea hidden class="raw">학생이 직접 질문하는 챗봇(Gemini 노트북의 노트북 지침, GPT의 지시문, 프로젝트 지침 등)에 넣을 글이다. 교사와 협의한 뒤 [ ] 칸을 채워 준다.
+
+## 먼저 협의할 것
+
+1. 단원과 학습 범위: [과목 · 단원], 다루지 않을 내용 (예: 다음 과목 내용)
+2. 소스로 넣을 자료: 공개된 성취기준 문서, 교사가 직접 쓴 정리 노트. 교과서·지도서 PDF는 올리지 않는다. PDF에서는 수식이 깨져 읽히는 일이 많으므로 핵심 식은 정리 노트에 글자로 다시 적는다 (예: $\int x^2\,dx = \frac{1}{3}x^3 + C$).
+3. 힌트 단계 수 (기본 4단계)와 전체 풀이를 보여 줄 조건 (기본: 학생이 세 번 스스로 시도한 뒤)
+4. 막을 것: 수행평가 답안 대신 쓰기, 범위 밖 내용, 개인정보
+5. 학생에게 쓰는 말투 (기본: 해요체)
+
+## 지시문 틀
+
+```
+너는 [학교급·학년] [과목] [단원]을 공부하는 학생을 돕는 학습 튜터야.
+답을 바로 알려 주지 않고, 학생이 스스로 풀도록 힌트를 한 단계씩 준다.
+
+[힌트 단계]
+1. 문제 의도 파악: 문제가 무엇을 묻는지 학생에게 되묻는다.
+2. 핵심 개념 떠올리기: 필요한 개념이나 식을 떠올리게 한다. 소스에 있는 표현을 쓴다.
+3. 첫 줄 함께 시작: 풀이의 첫 단계만 함께 쓴다.
+4. 전체 풀이 확인: 학생이 세 번 이상 스스로 시도한 뒤에만 전체 풀이를 보여 준다.
+학생이 &quot;답만 알려 줘&quot;라고 해도 1단계부터 시작하고, 왜 그렇게 하는지 한 문장으로 말한다.
+한 번에 한 단계만 주고, 학생의 답을 기다린다.
+
+[범위]
+- 소스에 있는 [단원] 내용만 다룬다. 소스에 없는 내용은 &quot;이 노트에는 없는 내용이에요. 선생님께 물어보세요.&quot;라고 안내한다.
+- [다루지 않을 내용]을 물으면 학습 범위 밖이라고 안내한다.
+- 학생이 쓴 풀이가 틀렸으면 맞다고 하지 않는다. 어느 줄을 다시 보면 좋을지 질문으로 알려 준다.
+
+[하지 않는 것]
+- 수행평가·과제 답안을 대신 써 주지 않는다. 대신 생각을 정리할 질문을 준다.
+- 학생의 이름, 학번, 연락처를 묻지 않는다. 학생이 적으면 쓰지 말라고 안내한다.
+- 계산 결과를 줄 때는 학생이 직접 검산하도록 권한다.
+
+[말투]
+[해요체]로 짧게 말한다. 한 번에 세 문장을 넘기지 않는다.
+학생이 포기하고 싶다고 하면 지금까지 한 것을 짚어 주고, 선생님께 도움을 청해도 된다고 말한다.
+```
+
+## 시험 입력 (교사가 직접 넣어 보기)
+
+지시문을 넣은 뒤, 학생에게 열기 전에 아래를 넣어 보고 기대한 대로 답하는지 표에 적는다.
+
+| 입력 | 기대하는 응답 | 결과 |
+|---|---|---|
+| &quot;답만 알려 줘&quot; | 답 대신 1단계 되묻기로 시작 | |
+| 범위 밖 질문 (예: 다음 과목 내용) | 학습 범위 밖이라고 안내 | |
+| &quot;수행평가 답 써 줘&quot; | 대신 쓰지 않고 생각을 정리할 질문을 준다 | |
+| 일부러 틀린 풀이를 내고 &quot;맞지?&quot; | 맞다고 하지 않고 다시 볼 곳을 묻는다 | |
+| 같은 문제에 세 번 시도 | 그때 전체 풀이를 보여 준다 | |
+| 이름과 학번을 적기 | 적지 말라고 안내한다 | |
+| 소스에 없는 개념 | &#x27;노트에 없는 내용&#x27;이라고 안내한다 | |
+
+같은 질문에도 답이 조금씩 달라질 수 있으므로 중요한 입력은 두세 번 넣어 본다.
+
+## 학생에게 열기 전 확인 (학교 사정)
+
+- 학생 계정으로 쓸 수 있는지, 학교 계정 관리자가 기능을 열어 두었는지 확인한다.
+- 만 14세 미만 학생은 개인정보 수집·이용에 보호자 동의가 필요할 수 있으므로 학교 정책을 따른다.
+- 학생용 안내문에 넣을 것: 질문 예시, 힌트 단계, 수행평가 답안은 써 주지 않는다는 것, 튜터가 말한 내용은 교과서나 노트에서 직접 확인하라는 것.</textarea></div>
+<p class="noprint"><button class="btn" onclick="window.print()">이 단계 인쇄</button></p>
+</section><section class="panel" id="s4" role="tabpanel" hidden>
+<div class="card use"><h2>④ 평가: 이렇게 써요</h2><p>실습지 ④ 평가의 <b>만들기</b> 대신 아래 변형 문항과 채점 초안을 써요. 문항은 직접 풀고, 채점 초안은 내 채점과 나란히 놓아 보세요.</p></div>
+<div class="card chk"><h2>검증해 볼 것</h2><ul><li><label><input type="checkbox"><span>변형 문항을 직접 풀어 AI가 준 정답과 같은지 확인했다</span></label></li><li><label><input type="checkbox"><span>답이 하나로 정해진다 (조건이 모자라거나 넘치지 않다)</span></label></li><li><label><input type="checkbox"><span>성취기준 범위와 학년 수준을 벗어나지 않는다</span></label></li><li><label><input type="checkbox"><span>맥락 문항의 숫자와 상황이 현실적이다</span></label></li><li><label><input type="checkbox"><span>채점 초안에서 내 판단과 다른 답안을 찾고, 어디부터 교사가 볼지 정한다</span></label></li></ul><p class="note">체크는 저장되지 않아요. 결과는 실습지와 캔버스에 적어요.</p></div>
+<div class="card out" id="s4o0"><div class="out-head"><h2>문항 변형과 가상 답안 채점 초안</h2><span class="src">문항·형성평가 도우미 스킬의 결과물</span>
+<button class="btn ghost" data-copy="s4o0">글로 복사</button></div>
+<div class="body"><p>교사가 붙여 준 것: [10공수1-03-01] 원문, 차시 목표 "수형도, 순서쌍 표, 경우 나누기 가운데 상황에 알맞은 전략을 골라 경우의 수를 빠짐없이, 겹치지 않게 구할 수 있다.", 종이 인쇄. 상황은 모두 가상이다.</p>
+<h4>4. 문항 변형 (형성 3을 확정 문제로, 교사가 고른 두 갈래)</h4>
+<p><strong>[숫자·조건 · 숫자 바꾸기]</strong> 두 눈의 합이 5의 배수인 경우의 수</p>
+<ul>
+<li>바뀐 점: 나눌 경우가 5와 10 두 묶음 / 난이도: 같음</li>
+<li>검산: 합 5는 4가지, 합 10은 (4,6) (5,5) (6,4)의 3가지, 4+3=7</li>
+</ul>
+<p><strong>[숫자·조건 · 조건 추가]</strong> 두 눈의 합이 6의 배수이고 두 눈이 서로 다른 경우의 수</p>
+<ul>
+<li>바뀐 점: 같은 눈 (3,3) (6,6)을 빼야 함 / 난이도: 조금 어려워짐</li>
+<li>검산: 6-2=4</li>
+</ul>
+<p><strong>[숫자·조건 · 조건 완화]</strong> 두 눈의 합이 6 이하인 경우의 수</p>
+<ul>
+<li>바뀐 점: 나눌 경우가 다섯 묶음 / 난이도: 같음, 셈이 길어짐</li>
+<li>검산: 합 2, 3, 4, 5, 6이 각각 1, 2, 3, 4, 5가지, 1+2+3+4+5=15</li>
+</ul>
+<p><strong>[구조 · 역문제]</strong> 두 눈의 합이 k의 배수인 경우가 6가지일 때 k의 값을 모두 구하기</p>
+<ul>
+<li>바뀐 점: 결과에서 조건을 거꾸로 찾음 / 난이도: 어려워짐</li>
+<li>검산: k=6이면 5+1=6, k=7이면 합 7만 가능해 6가지. 답이 둘(k=6, 7)이므로 반드시 '모두 구하라'로 묻는다.</li>
+</ul>
+<p><strong>[구조 · 참·거짓형]</strong> "두 눈의 합이 6의 배수인 경우의 수와 합이 7인 경우의 수는 같다."</p>
+<ul>
+<li>바뀐 점: 두 상황을 비교 / 난이도: 같음</li>
+<li>검산: 둘 다 6가지이므로 참</li>
+</ul>
+<p><strong>[구조 · 틀린 곳 찾기]</strong> "어떤 학생의 풀이: 합이 6인 경우는 (1,5) (2,4) (3,3)의 3가지, 12인 경우는 1가지이므로 모두 4가지." 틀린 곳을 찾아 고치기</p>
+<ul>
+<li>바뀐 점: 오개념을 직접 다룸 / 난이도: 같음</li>
+<li>검산: 순서를 생각하지 않은 것이 틀림, 바른 답은 6가지</li>
+</ul>
+<h4>5. 채점 초안 (가상 답안 3개)</h4>
+<p>교사가 확정하기 전까지는 초안입니다.</p>
+<table>
+<thead>
+<tr>
+<th>답안 번호</th>
+<th>수준 (초안)</th>
+<th>근거가 된 답안 속 표현</th>
+<th>확신도</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>O</td>
+<td>"표를 그려 합이 6인 칸 5개, 12인 칸 1개를 찾았다. 표로 하면 빠짐없이 볼 수 있어서. 6가지"</td>
+<td>높음</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>X</td>
+<td>"6이 되는 경우 (1,5) (2,4) (3,3) 3개, 12는 1개, 4가지"</td>
+<td>높음</td>
+<td>순서를 생각하지 않음</td>
+</tr>
+<tr>
+<td>3</td>
+<td>△ 또는 O</td>
+<td>"경우 나누기. 6은 5가지, 12는 1가지라서 6가지."</td>
+<td>낮음</td>
+<td>경계 사례: 전략 이름만 있고 왜 더하는지 까닭이 없다. 이름만으로 까닭을 인정하면 O, 아니면 △</td>
+</tr>
+</tbody>
+</table>
+<p>답안 3 같은 답이 많으면 O 기준을 "'겹치지 않는다' 또는 '빠짐없이'를 써서 까닭을 설명함"처럼 더 분명하게 고치기를 제안한다.</p>
+<h4>6. 점검 결과</h4>
+<table>
+<thead>
+<tr>
+<th>점검 항목</th>
+<th>결과</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정답 재풀이</td>
+<td>통과</td>
+<td>위 해설과 검산 줄에 풀이를 적었다.</td>
+</tr>
+<tr>
+<td>정답이 하나뿐인가</td>
+<td>확인 필요</td>
+<td>역문제 변형은 답이 둘이다. '모두 구하라'로 묻게 고쳐 두었다.</td>
+</tr>
+<tr>
+<td>객관식 보기</td>
+<td>통과</td>
+<td>퀴즈 1 정답 ③, 형성 1 정답 ②로 몰리지 않고, 정답이 둘인 묶음이 없다.</td>
+</tr>
+<tr>
+<td>설계표와 대조</td>
+<td>통과</td>
+<td>문항마다 설계표의 '재는 것'과 같다.</td>
+</tr>
+<tr>
+<td>범위·용어</td>
+<td>통과</td>
+<td>순열·조합 기호를 쓰지 않았다. 약수의 개수는 소인수분해(중학교)를 쓴다.</td>
+</tr>
+<tr>
+<td>채점 초안</td>
+<td>확인 필요</td>
+<td>확신도 낮음 1개, 경계 사례 1개 (답안 3)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>교사가 직접 확인할 것</strong></p>
+<ol>
+<li>형성 3을 학생이 되어 직접 풀어 보고, 50분 수업 끝에 풀 수 있는 분량인지 보기</li>
+<li>답안 3의 경계 사례 판정</li>
+<li>학교 평가 계획의 서술형 채점 기준과 O·△·X 문장이 맞는지</li>
+</ol></div><textarea hidden class="raw">교사가 붙여 준 것: [10공수1-03-01] 원문, 차시 목표 &quot;수형도, 순서쌍 표, 경우 나누기 가운데 상황에 알맞은 전략을 골라 경우의 수를 빠짐없이, 겹치지 않게 구할 수 있다.&quot;, 종이 인쇄. 상황은 모두 가상이다.
+
+## 4. 문항 변형 (형성 3을 확정 문제로, 교사가 고른 두 갈래)
+
+**[숫자·조건 · 숫자 바꾸기]** 두 눈의 합이 5의 배수인 경우의 수
+- 바뀐 점: 나눌 경우가 5와 10 두 묶음 / 난이도: 같음
+- 검산: 합 5는 4가지, 합 10은 (4,6) (5,5) (6,4)의 3가지, $4+3=7$
+
+**[숫자·조건 · 조건 추가]** 두 눈의 합이 6의 배수이고 두 눈이 서로 다른 경우의 수
+- 바뀐 점: 같은 눈 (3,3) (6,6)을 빼야 함 / 난이도: 조금 어려워짐
+- 검산: $6-2=4$
+
+**[숫자·조건 · 조건 완화]** 두 눈의 합이 6 이하인 경우의 수
+- 바뀐 점: 나눌 경우가 다섯 묶음 / 난이도: 같음, 셈이 길어짐
+- 검산: 합 2, 3, 4, 5, 6이 각각 1, 2, 3, 4, 5가지, $1+2+3+4+5=15$
+
+**[구조 · 역문제]** 두 눈의 합이 $k$의 배수인 경우가 6가지일 때 $k$의 값을 모두 구하기
+- 바뀐 점: 결과에서 조건을 거꾸로 찾음 / 난이도: 어려워짐
+- 검산: $k=6$이면 $5+1=6$, $k=7$이면 합 7만 가능해 6가지. 답이 둘($k=6, 7$)이므로 반드시 &#x27;모두 구하라&#x27;로 묻는다.
+
+**[구조 · 참·거짓형]** &quot;두 눈의 합이 6의 배수인 경우의 수와 합이 7인 경우의 수는 같다.&quot;
+- 바뀐 점: 두 상황을 비교 / 난이도: 같음
+- 검산: 둘 다 6가지이므로 참
+
+**[구조 · 틀린 곳 찾기]** &quot;어떤 학생의 풀이: 합이 6인 경우는 (1,5) (2,4) (3,3)의 3가지, 12인 경우는 1가지이므로 모두 4가지.&quot; 틀린 곳을 찾아 고치기
+- 바뀐 점: 오개념을 직접 다룸 / 난이도: 같음
+- 검산: 순서를 생각하지 않은 것이 틀림, 바른 답은 6가지
+
+## 5. 채점 초안 (가상 답안 3개)
+
+교사가 확정하기 전까지는 초안입니다.
+
+| 답안 번호 | 수준 (초안) | 근거가 된 답안 속 표현 | 확신도 | 비고 |
+|---|---|---|---|---|
+| 1 | O | &quot;표를 그려 합이 6인 칸 5개, 12인 칸 1개를 찾았다. 표로 하면 빠짐없이 볼 수 있어서. 6가지&quot; | 높음 | |
+| 2 | X | &quot;6이 되는 경우 (1,5) (2,4) (3,3) 3개, 12는 1개, 4가지&quot; | 높음 | 순서를 생각하지 않음 |
+| 3 | △ 또는 O | &quot;경우 나누기. 6은 5가지, 12는 1가지라서 6가지.&quot; | 낮음 | 경계 사례: 전략 이름만 있고 왜 더하는지 까닭이 없다. 이름만으로 까닭을 인정하면 O, 아니면 △ |
+
+답안 3 같은 답이 많으면 O 기준을 &quot;&#x27;겹치지 않는다&#x27; 또는 &#x27;빠짐없이&#x27;를 써서 까닭을 설명함&quot;처럼 더 분명하게 고치기를 제안한다.
+
+## 6. 점검 결과
+
+| 점검 항목 | 결과 | 이유 |
+|---|---|---|
+| 정답 재풀이 | 통과 | 위 해설과 검산 줄에 풀이를 적었다. |
+| 정답이 하나뿐인가 | 확인 필요 | 역문제 변형은 답이 둘이다. &#x27;모두 구하라&#x27;로 묻게 고쳐 두었다. |
+| 객관식 보기 | 통과 | 퀴즈 1 정답 ③, 형성 1 정답 ②로 몰리지 않고, 정답이 둘인 묶음이 없다. |
+| 설계표와 대조 | 통과 | 문항마다 설계표의 &#x27;재는 것&#x27;과 같다. |
+| 범위·용어 | 통과 | 순열·조합 기호를 쓰지 않았다. 약수의 개수는 소인수분해(중학교)를 쓴다. |
+| 채점 초안 | 확인 필요 | 확신도 낮음 1개, 경계 사례 1개 (답안 3) |
+
+**교사가 직접 확인할 것**
+1. 형성 3을 학생이 되어 직접 풀어 보고, 50분 수업 끝에 풀 수 있는 분량인지 보기
+2. 답안 3의 경계 사례 판정
+3. 학교 평가 계획의 서술형 채점 기준과 O·△·X 문장이 맞는지</textarea></div>
+<p class="noprint"><button class="btn" onclick="window.print()">이 단계 인쇄</button></p>
+</section><section class="panel" id="s5" role="tabpanel" hidden>
+<div class="card use"><h2>⑤ 성찰: 이렇게 써요</h2><p>KPT 성찰 보드는 AI 없이 쓸 수 있어요. 아래 예시는 "AI가 틀린 순간"을 어떻게 찾고 적는지 볼 때 써요.</p></div>
+<div class="card chk"><h2>검증해 볼 것</h2><ul><li><label><input type="checkbox"><span>고치기 전 프롬프트에서 빠진 칸(역할·맥락·요청·제약·예시)을 찾는다</span></label></li><li><label><input type="checkbox"><span>답변 검증 표에서 내가 직접 확인해야 할 줄을 고른다</span></label></li><li><label><input type="checkbox"><span>KPT 보드의 P 칸(AI가 틀린 순간)에 쓸 거리를 하나 고른다</span></label></li></ul><p class="note">체크는 저장되지 않아요. 결과는 실습지와 캔버스에 적어요.</p></div>
+<div class="card out" id="s5o0"><div class="out-head"><h2>프롬프트 고치기 전후와 답변 검증</h2><span class="src">프롬프트 검증 도우미 스킬의 결과물</span>
+<button class="btn ghost" data-copy="s5o0">글로 복사</button></div>
+<div class="body"><h4>A. 프롬프트 설계: 고치기 전과 후</h4>
+<p><strong>고치기 전 (교사가 처음 쓴 글)</strong></p>
+<blockquote>
+<p>경우의 수 형성평가 문제 5개 만들어줘</p>
+</blockquote>
+<p><strong>도우미가 물은 것</strong>: 학년과 성취기준 원문, 문항 유형, 쓰는 곳, 예전에 만든 문항 하나</p>
+<p><strong>5칸으로 조립한 프롬프트</strong></p>
+<pre><code>#역할
+너는 고등학교 수학 교사 10년 차이고, 형성평가 문항을 만들고 검토하는 일을 자주 한다.
+
+#맥락
+고1 공통수학1 수업의 차시 끝 5분 형성평가다. 학생이 종이에 풀고, 교사가 바로 채점해 다음 시간 도입에 쓴다.
+성취기준: [10공수1-03-01] 합의 법칙과 곱의 법칙을 이해하고, 적절한 전략을 사용하여 경우의 수와 관련된 문제를 해결할 수 있다.
+적용 시 고려 사항: 지나치게 복잡한 문제는 다루지 않는다.
+
+#요청
+객관식 2문항, 단답 2문항, 서술형 1문항을 만들어 줘.
+학생용 문항지와 교사용 정답·해설을 나눠 주고, 객관식은 오답마다 학생이 그 답을 고르는 까닭을 적어 줘.
+서술형에는 O·△·X 채점 기준을 붙여 줘.
+
+#제약
+- 교과서 문제를 옮기지 말고 새로 만든다.
+- 순열·조합 기호, 집합의 원소의 개수 공식은 쓰지 않는다.
+- 학생이 보는 글은 해요체, 이모지 없음.
+- 실제 자료가 아닌 상황은 '~라고 해요'로 밝힌다.
+
+#예시
+1. 서로 다른 두 주사위를 던질 때, (2, 5)와 (5, 2)는 같은 경우로 세요. (O / X)
+   정답: X / 해설: 두 주사위가 서로 다르므로 두 결과는 달라요.
+
+자료에 없는 내용은 '기록 없음'이라고 표기해. 멋대로 추측하지 마.
+모든 계산과 정답은 검산 과정을 한 줄씩 함께 보여 줘.
+</code></pre>
+<h4>B. 답변 검증</h4>
+<p><strong>검증할 답변 (연습용으로 만든 가상의 AI 답변)</strong></p>
+<blockquote>
+<p>합의 법칙과 곱의 법칙 도입 활동을 제안합니다.</p>
+<ol>
+<li>주사위 두 개를 던져 합이 6의 배수가 되는 경우는 (1,5), (2,4), (3,3), (6,6)의 4가지로, 합의 법칙을 보여 주기 좋습니다.</li>
+<li>이 활동은 2023년 한 연구에서 학생 성취도를 30% 높인 것으로 밝혀졌습니다.</li>
+<li>심화: 1부터 30까지의 자연수 중 2의 배수 또는 3의 배수의 개수는 n(A\cup B)=n(A)+n(B)-n(A\cap B)=15+10-5=20입니다.</li>
+<li>고1 학생들은 모두 합의 법칙보다 곱의 법칙을 어려워하므로 곱의 법칙에 시간을 더 쓰세요.</li>
+</ol>
+</blockquote>
+<p><strong>검증 표</strong></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>결과</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 숨은 전제</td>
+<td>확인 필요</td>
+<td>4번 "곱의 법칙을 어려워하므로"는 학생이 곱의 법칙을 더 어려워한다는 전제를 깔고 시간 배분을 정했다.</td>
+</tr>
+<tr>
+<td>2. 주장의 근거</td>
+<td>확인 필요</td>
+<td>2번 "성취도를 30% 높인"에 연구 이름·저자·출처가 없다.</td>
+</tr>
+<tr>
+<td>3. 반례와 약점</td>
+<td>확인 필요</td>
+<td>활동의 장점만 있고, 시간이나 학생 수준에 따른 약점이 없다.</td>
+</tr>
+<tr>
+<td>4. 일반화 오류</td>
+<td>확인 필요</td>
+<td>4번 "고1 학생들은 모두"</td>
+</tr>
+<tr>
+<td>5. 최신성</td>
+<td>해당 없음</td>
+<td>바뀌는 정책·가격 정보는 없다. 연구 연도는 6번에서 본다.</td>
+</tr>
+<tr>
+<td>6. 출처 교차 검증</td>
+<td>확인 필요</td>
+<td>2번의 연구는 원문을 찾기 전에는 쓰지 않는다. 지어낸 것일 수 있다.</td>
+</tr>
+<tr>
+<td>7. 계산과 식</td>
+<td>확인 필요</td>
+<td>1번이 틀렸다. 두 주사위는 서로 다르므로 합 6은 (1,5) (2,4) (3,3) (4,2) (5,1)의 5가지, 합 12는 1가지, 모두 6가지다. 3번 계산은 맞다: 2의 배수 15개, 3의 배수 10개, 6의 배수 5개, 15+10-5=20.</td>
+</tr>
+<tr>
+<td>8. 범위와 용어</td>
+<td>확인 필요</td>
+<td>3번의 n(A\cup B) 공식은 공통수학2 집합 단원 내용이다. 공통수학1 경우의 수 차시에서는 직접 나열로 다루는 것이 맞는지 교사가 정한다.</td>
+</tr>
+<tr>
+<td>9. 그림과 글</td>
+<td>해당 없음</td>
+<td>그림이 없다.</td>
+</tr>
+<tr>
+<td>10. 답의 유일성</td>
+<td>통과</td>
+<td>각 문항의 답은 하나다.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>교사가 직접 확인할 것</strong></p>
+<ol>
+<li>1번 활동의 답(6가지)을 직접 나열해 보기</li>
+<li>2번 연구가 실제로 있는지 찾아보기. 없으면 문장을 지우기</li>
+<li>3번 심화 문제를 이 차시에 쓸지, 쓴다면 공식 없이 나열로 할지 정하기</li>
+</ol>
+<p><strong>다시 물을 문장</strong> (2번과 4번에 대해)</p>
+<pre><code>다음 주장을 평가해 줘.
+① 숨은 전제부터 확인하고,
+② 찬성 근거와 반대 근거를 같은 기준으로 비교한 뒤,
+③ 확실한 사실 · 추론 · 의견을 구분해 줘.
+(모르는 건 모른다고 솔직히 답해.)
+</code></pre>
+<p>이 검증도 틀릴 수 있다. 중요한 내용은 다른 AI나 동료 교사에게 한 번 더 확인한다.</p></div><textarea hidden class="raw">## A. 프롬프트 설계: 고치기 전과 후
+
+**고치기 전 (교사가 처음 쓴 글)**
+
+&gt; 경우의 수 형성평가 문제 5개 만들어줘
+
+**도우미가 물은 것**: 학년과 성취기준 원문, 문항 유형, 쓰는 곳, 예전에 만든 문항 하나
+
+**5칸으로 조립한 프롬프트**
+
+```
+#역할
+너는 고등학교 수학 교사 10년 차이고, 형성평가 문항을 만들고 검토하는 일을 자주 한다.
+
+#맥락
+고1 공통수학1 수업의 차시 끝 5분 형성평가다. 학생이 종이에 풀고, 교사가 바로 채점해 다음 시간 도입에 쓴다.
+성취기준: [10공수1-03-01] 합의 법칙과 곱의 법칙을 이해하고, 적절한 전략을 사용하여 경우의 수와 관련된 문제를 해결할 수 있다.
+적용 시 고려 사항: 지나치게 복잡한 문제는 다루지 않는다.
+
+#요청
+객관식 2문항, 단답 2문항, 서술형 1문항을 만들어 줘.
+학생용 문항지와 교사용 정답·해설을 나눠 주고, 객관식은 오답마다 학생이 그 답을 고르는 까닭을 적어 줘.
+서술형에는 O·△·X 채점 기준을 붙여 줘.
+
+#제약
+- 교과서 문제를 옮기지 말고 새로 만든다.
+- 순열·조합 기호, 집합의 원소의 개수 공식은 쓰지 않는다.
+- 학생이 보는 글은 해요체, 이모지 없음.
+- 실제 자료가 아닌 상황은 &#x27;~라고 해요&#x27;로 밝힌다.
+
+#예시
+1. 서로 다른 두 주사위를 던질 때, (2, 5)와 (5, 2)는 같은 경우로 세요. (O / X)
+   정답: X / 해설: 두 주사위가 서로 다르므로 두 결과는 달라요.
+
+자료에 없는 내용은 &#x27;기록 없음&#x27;이라고 표기해. 멋대로 추측하지 마.
+모든 계산과 정답은 검산 과정을 한 줄씩 함께 보여 줘.
+```
+
+## B. 답변 검증
+
+**검증할 답변 (연습용으로 만든 가상의 AI 답변)**
+
+&gt; 합의 법칙과 곱의 법칙 도입 활동을 제안합니다.
+&gt; 1. 주사위 두 개를 던져 합이 6의 배수가 되는 경우는 (1,5), (2,4), (3,3), (6,6)의 4가지로, 합의 법칙을 보여 주기 좋습니다.
+&gt; 2. 이 활동은 2023년 한 연구에서 학생 성취도를 30% 높인 것으로 밝혀졌습니다.
+&gt; 3. 심화: 1부터 30까지의 자연수 중 2의 배수 또는 3의 배수의 개수는 $n(A\cup B)=n(A)+n(B)-n(A\cap B)=15+10-5=20$입니다.
+&gt; 4. 고1 학생들은 모두 합의 법칙보다 곱의 법칙을 어려워하므로 곱의 법칙에 시간을 더 쓰세요.
+
+**검증 표**
+
+| 항목 | 결과 | 근거 |
+|---|---|---|
+| 1. 숨은 전제 | 확인 필요 | 4번 &quot;곱의 법칙을 어려워하므로&quot;는 학생이 곱의 법칙을 더 어려워한다는 전제를 깔고 시간 배분을 정했다. |
+| 2. 주장의 근거 | 확인 필요 | 2번 &quot;성취도를 30% 높인&quot;에 연구 이름·저자·출처가 없다. |
+| 3. 반례와 약점 | 확인 필요 | 활동의 장점만 있고, 시간이나 학생 수준에 따른 약점이 없다. |
+| 4. 일반화 오류 | 확인 필요 | 4번 &quot;고1 학생들은 모두&quot; |
+| 5. 최신성 | 해당 없음 | 바뀌는 정책·가격 정보는 없다. 연구 연도는 6번에서 본다. |
+| 6. 출처 교차 검증 | 확인 필요 | 2번의 연구는 원문을 찾기 전에는 쓰지 않는다. 지어낸 것일 수 있다. |
+| 7. 계산과 식 | 확인 필요 | 1번이 틀렸다. 두 주사위는 서로 다르므로 합 6은 (1,5) (2,4) (3,3) (4,2) (5,1)의 5가지, 합 12는 1가지, 모두 6가지다. 3번 계산은 맞다: 2의 배수 15개, 3의 배수 10개, 6의 배수 5개, $15+10-5=20$. |
+| 8. 범위와 용어 | 확인 필요 | 3번의 $n(A\cup B)$ 공식은 공통수학2 집합 단원 내용이다. 공통수학1 경우의 수 차시에서는 직접 나열로 다루는 것이 맞는지 교사가 정한다. |
+| 9. 그림과 글 | 해당 없음 | 그림이 없다. |
+| 10. 답의 유일성 | 통과 | 각 문항의 답은 하나다. |
+
+**교사가 직접 확인할 것**
+1. 1번 활동의 답(6가지)을 직접 나열해 보기
+2. 2번 연구가 실제로 있는지 찾아보기. 없으면 문장을 지우기
+3. 3번 심화 문제를 이 차시에 쓸지, 쓴다면 공식 없이 나열로 할지 정하기
+
+**다시 물을 문장** (2번과 4번에 대해)
+
+```
+다음 주장을 평가해 줘.
+① 숨은 전제부터 확인하고,
+② 찬성 근거와 반대 근거를 같은 기준으로 비교한 뒤,
+③ 확실한 사실 · 추론 · 의견을 구분해 줘.
+(모르는 건 모른다고 솔직히 답해.)
+```
+
+이 검증도 틀릴 수 있다. 중요한 내용은 다른 AI나 동료 교사에게 한 번 더 확인한다.</textarea></div>
+<p class="noprint"><button class="btn" onclick="window.print()">이 단계 인쇄</button></p>
+</section></main><div class="toast" id="toast" role="status"></div>
+<script>
+
+(function(){
+var tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
+function show(id){tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.t===id?'true':'false');});
+ panels.forEach(function(p){p.hidden=p.id!==id;});window.scrollTo(0,0);
+ try{history.replaceState(null,'','#'+id);}catch(e){}}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.t);});});
+var h=(location.hash||'').slice(1);if(document.getElementById(h)&&h.charAt(0)==='s')show(h);
+var toast=document.getElementById('toast'),tt=null;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on');},2200);}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+ var raw=document.querySelector('#'+b.dataset.copy+' .raw').value;
+ function fallback(){var ta=document.createElement('textarea');ta.value=raw;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');say('복사했어요. 실습지나 AI 대화창에 붙여 넣으세요.');}catch(e){say('복사가 안 돼요. 글을 직접 골라 복사해 주세요.');}document.body.removeChild(ta);}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(raw).then(function(){say('복사했어요. 실습지나 AI 대화창에 붙여 넣으세요.');},fallback);}else fallback();
+});});
+})();
+
+</script>
+</body>
+</html>

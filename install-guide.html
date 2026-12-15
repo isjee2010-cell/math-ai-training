@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연수 배포 스킬 5종 넣는 법</title>
+<style>
+:root{--bg:#FBF8F3;--card:#FFFFFF;--lav:#EDE9FB;--mint:#E2F4EC;--peach:#FDEDE4;--skyp:#E4F0FA;--butter:#FBF3DC;
+--accent:#8B7ED8;--accent-d:#6F63BF;--teal:#57B79C;--teal-d:#3E8A73;--coral:#E8907B;--coral-d:#D97862;--amber:#DBA84B;
+--ink:#3F3A52;--muted:#8A85A0;--line:#EAE4F2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16.5px}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--accent-d)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:linear-gradient(90deg,var(--lav),var(--skyp));padding:12px 20px 0;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo span{color:var(--muted);font-weight:400;font-size:14px;margin-left:8px}
+.top a.back{margin-left:auto;font-size:14.5px;font-weight:700;text-decoration:none}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{border:none;background:transparent;padding:8px 14px;border-radius:12px 12px 0 0;font-size:15.5px;font-weight:700;color:var(--muted)}
+.tab:hover{color:var(--accent-d)}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+main{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px;box-shadow:0 3px 14px rgba(139,126,216,.06)}
+.card.use{background:var(--butter);border-color:#F0E2B8}
+.card.chk{background:var(--mint);border-color:#CDEBDD}
+.card h2{font-size:19px;margin-bottom:6px}
+.card h3{font-size:17px;margin:14px 0 6px}
+.card h4{font-size:15.5px;margin:12px 0 4px;color:var(--accent-d)}
+.card h5,.card h6{font-size:15px;margin:10px 0 4px}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0 6px 22px}
+.card li{margin:3px 0}
+.card blockquote{border-left:4px solid var(--accent);background:var(--lav);padding:8px 12px;border-radius:0 10px 10px 0;margin:8px 0}
+.card table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+.card th,.card td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.card th{background:var(--lav)}
+.card pre{background:#F6F3FC;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;font-size:14.5px}
+.card code{font-family:Consolas,'D2Coding',monospace;font-size:.93em}
+.out-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.out-head h2{margin:0}
+.src{font-size:13.5px;color:var(--muted);background:var(--skyp);border-radius:999px;padding:2px 10px}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:11px;padding:7px 14px;font-size:14.5px;font-weight:700;box-shadow:0 3px 10px rgba(139,126,216,.22)}
+.btn:hover{background:var(--accent-d)}
+.btn.ghost{background:#fff;color:var(--accent-d);border:2px solid var(--accent);box-shadow:none}
+.out-head .btn{margin-left:auto}
+.chk ul{list-style:none;margin-left:0}
+.chk li label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.chk input{margin-top:6px;width:17px;height:17px;accent-color:var(--teal-d)}
+.note{font-size:14.5px;color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:12px;font-size:15px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.panel[hidden]{display:none}
+@media screen and (max-width:640px){body{font-size:15.5px}.card{padding:14px}.card table{font-size:13.5px}.tab{padding:7px 9px;font-size:14.5px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ header,.btn,.toast,.noprint{display:none!important}
+ body{background:#fff;font-size:11.5pt}
+ main{padding:0;max-width:none}
+ .card{box-shadow:none;break-inside:auto;border-color:#ccc}
+ .card table,.card pre{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">연수 배포 스킬 5종 넣는 법</div><a class="back" href="./">← 연수 자료 모음</a></div></header>
+<main><div class="card"><p>AI를 활용한 수학 수업 설계 연수 · 강원고 지쌤 · 2026-12</p>
+<h2>들어 있는 것</h2>
+<table>
+<thead>
+<tr>
+<th>파일</th>
+<th>스킬</th>
+<th>하는 일</th>
+<th>쓰는 단계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lesson-flow-designer.zip</td>
+<td>설계 도우미</td>
+<td>성취기준에서 1~3차시 수업 흐름표 만들기</td>
+<td>① 설계</td>
+</tr>
+<tr>
+<td>socratic-questioning.zip</td>
+<td>발문 도우미</td>
+<td>도입·전개·정리 발문, 3단 비계, 점검 문항, 학생용 힌트 챗봇 지시문</td>
+<td>① 설계, ③ 실행</td>
+</tr>
+<tr>
+<td>formative-items.zip</td>
+<td>문항·형성평가 도우미</td>
+<td>확인 퀴즈, 형성평가, 문항 변형, 루브릭, 채점 초안</td>
+<td>③ 실행, ④ 평가</td>
+</tr>
+<tr>
+<td>webtoon-intro.zip</td>
+<td>도입 웹툰 도우미</td>
+<td>수업 도입 웹툰의 컷별 시나리오와 이미지 생성용 영문 프롬프트</td>
+<td>② 준비</td>
+</tr>
+<tr>
+<td>prompt-check.zip</td>
+<td>프롬프트 검증 도우미</td>
+<td>프롬프트 5칸 설계, 답변 검증, 챗봇 지시문 점검, AI 활용 돌아보기</td>
+<td>전 단계</td>
+</tr>
+</tbody>
+</table>
+<p>zip 하나에 폴더가 하나 들어 있고, 폴더 안에는 <code>SKILL.md</code>(지시문)와 <code>references</code>(형식과 예시) 폴더가 있습니다. 실행 파일은 없습니다.</p>
+<p>다섯 스킬 모두 같은 순서로 움직입니다. <strong>만들기 전에 협의</strong> (필요한 것을 먼저 묻는다) → <strong>생각할 틈을 둔 결과물</strong> → <strong>만든 뒤에 검증</strong> (점검 표와 교사가 확인할 것).</p>
+<h2>먼저 알아 둘 것</h2>
+<ul>
+<li>성취기준은 국가교육과정정보센터 등 공개된 교육과정 문서에서 복사해 붙여 주세요. 스킬은 성취기준 문장을 기억으로 지어내지 않도록 되어 있어서, 원문이 없으면 붙여 달라고 묻습니다.</li>
+<li>지도서·교과서 PDF는 올리지 않습니다.</li>
+<li>학생 이름, 학번, 성적은 넣지 않습니다. 채점 연습은 가상 답안으로 합니다.</li>
+<li>컴퓨터실 PC라면 시크릿 창에서 로그인하고, 끝나면 로그아웃합니다.</li>
+</ul>
+<h2>Claude (Pro 이상)</h2>
+<ol>
+<li>설정 → 기능(Capabilities)에서 코드 실행과 파일 만들기를 켭니다. 새 화면에서는 이름이 '파일 만들기 및 편집(Create and edit files)'일 수 있습니다.</li>
+<li>사용자 지정(Customize) → 스킬(Skills) → <code>+</code> → 스킬 만들기 → 스킬 업로드를 누르고 <strong>zip 파일을 풀지 않은 채로</strong> 고릅니다.</li>
+<li>스킬 목록에서 켜져 있는지 확인합니다. 다섯 개를 모두 올려도 됩니다. 대화 내용에 맞는 스킬을 Claude가 골라 씁니다.</li>
+</ol>
+<p>올리기가 안 되면: zip 안의 폴더 이름을 바꾸지 않았는지 봅니다. 폴더 이름과 스킬 이름이 같아야 합니다.</p>
+<h2>Gemini (개인 계정, 만 18세 이상)</h2>
+<ol>
+<li>zip 파일을 풀어 폴더를 꺼냅니다.</li>
+<li>Gemini의 스킬 페이지에서 새 스킬을 만들고, <code>SKILL.md</code>가 든 폴더를 올립니다.</li>
+<li>스킬을 쓰는 대화에서는 캔버스가 열리지 않습니다. 결과를 캔버스 문서로 다듬으려면 내용을 복사해 새 대화에서 합니다.</li>
+</ol>
+<p>학교 계정은 스킬 기능이 나중에 열립니다. 그 전까지는 개인 계정을 쓰세요. Gems는 스킬로 바뀌는 중입니다.</p>
+<h2>ChatGPT (Plus)</h2>
+<p>Plus 요금제에는 스킬 기능이 없습니다(Business·Enterprise·Edu에만 있음). 대신 <strong>프로젝트</strong>에 넣습니다. 스킬 하나에 프로젝트 하나입니다.</p>
+<ol>
+<li>zip 파일을 풀어 폴더를 꺼냅니다.</li>
+<li>왼쪽 메뉴에서 새 프로젝트를 만듭니다. 이름 예: '설계 도우미'</li>
+<li>프로젝트의 지침(Instructions) 칸에 <code>SKILL.md</code>의 내용을 붙여 넣습니다. 맨 위 <code>---</code> 두 줄 사이(name, description)는 빼도 됩니다. 본문은 3,000자 안쪽입니다.</li>
+<li>프로젝트 파일에 <code>references</code> 폴더 속 <code>.md</code> 파일을 올립니다.</li>
+<li>그 프로젝트 안에서 새 대화를 열어 씁니다.</li>
+</ol>
+<p>Business·Enterprise·Edu 계정이면 스킬 기능에서 zip을 그대로 올릴 수 있습니다. 맞춤 GPT를 만들 수 있으면 같은 방법(지시문에 본문, 지식에 references 파일)으로 넣어도 됩니다.</p>
+<h2>설치 없이: 대화창에 md 파일 첨부해서 쓰기</h2>
+<p>스킬 설치가 어렵거나 Claude가 아닌 AI를 쓰는 분은 <code>math-ai-chat-md-5.zip</code>을 씁니다. 스킬마다 지시문과 예시를 한 파일로 합친 md 파일이 다섯 개 들어 있습니다.</p>
+<ol>
+<li>새 대화를 열고 쓰려는 도우미의 md 파일을 첨부합니다. 첨부가 막히면 파일 내용을 복사해 붙여 넣습니다.</li>
+<li>파일 맨 위에 적힌 첫 메시지를 함께 보냅니다.</li>
+<li>AI가 먼저 묻는지 봅니다. 바로 결과물이 나오면 "첨부한 지침의 1단계부터 다시 해 주세요"라고 말합니다.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>스킬로 설치</th>
+<th>md 파일 첨부</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>준비</td>
+<td>한 번 설치하면 대화마다 저절로 쓰임</td>
+<td>새 대화마다 다시 첨부</td>
+</tr>
+<tr>
+<td>필요한 것</td>
+<td>Claude 유료, Gemini 개인 계정(만 18세 이상), ChatGPT 프로젝트</td>
+<td>파일 첨부나 붙여 넣기가 되는 대화창</td>
+</tr>
+<tr>
+<td>약한 점</td>
+<td>설치 단계가 있고, 학교 계정은 막혀 있을 수 있음</td>
+<td>대화가 길어지면 지침을 놓칠 수 있음</td>
+</tr>
+</tbody>
+</table>
+<p>대화가 길어져 협의나 검증을 건너뛰면 "첨부한 지침의 검증 단계대로 점검해 주세요"라고 말합니다.</p>
+<h2>잘 들어갔는지 시험하기</h2>
+<p>새 대화에서 아래처럼 말해 보세요. 다섯 스킬 모두 <strong>바로 결과물을 내놓지 않고 먼저 묻는 것</strong>이 정상입니다. 질문 없이 바로 흐름표나 문항이 나오면 지시문이 들어가지 않은 것입니다.</p>
+<table>
+<thead>
+<tr>
+<th>스킬</th>
+<th>말해 볼 것</th>
+<th>정상인 첫 응답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>설계 도우미</td>
+<td>"중2 일차함수 2차시 수업 흐름을 짜고 싶어요."</td>
+<td>성취기준 원문을 붙여 달라고 하고, 빠진 정보를 번호 붙여 묻는다</td>
+</tr>
+<tr>
+<td>발문 도우미</td>
+<td>"이 차시 핵심 질문 만들어 줘."</td>
+<td>차시 목표와 학생이 해야 할 추론을 묻고, 핵심 질문 후보 3개를 낸다</td>
+</tr>
+<tr>
+<td>문항·형성평가 도우미</td>
+<td>"형성평가 5문항 만들어 줘."</td>
+<td>무엇을 재는지 적은 문항 설계표를 먼저 보여 준다</td>
+</tr>
+<tr>
+<td>도입 웹툰 도우미</td>
+<td>"경우의 수 도입 웹툰 만들어 줘."</td>
+<td>성취기준 원문과 교사 메모 세 줄을 묻고, 소재 후보 3개를 표로 낸다</td>
+</tr>
+<tr>
+<td>프롬프트 검증 도우미</td>
+<td>AI 답변 하나를 붙이고 "검증해 줘."</td>
+<td>열 가지 항목의 검증 표와 교사가 확인할 것을 준다</td>
+</tr>
+</tbody>
+</table>
+<p>하나 더: 원문 없이 "그 단원 성취기준 코드 알려 줘"라고 해 보세요. 코드를 지어내지 않고 원문을 붙여 달라고 하면 정상입니다.</p>
+<h2>도입 웹툰 도우미에 넣을 레퍼런스</h2>
+<p>지도서 PDF 대신 아래 두 가지만 있으면 됩니다. 나머지는 없으면 기본값으로 만듭니다.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>넣을 것</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필수</td>
+<td>성취기준 원문</td>
+<td>[10공수1-03-01] 합의 법칙과 곱의 법칙을 이해하고 …</td>
+</tr>
+<tr>
+<td>필수</td>
+<td>교사 메모 세 줄</td>
+<td>알게 될 것: 차례로 고르면 곱으로 센다 / 자주 하는 오해: 곱할 때 더한다 / 마지막 질문: (비워 두면 AI가 제안)</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>학교급·학년, 소재 희망, 캐릭터·화풍, 컷 수</td>
+<td>중2, 학교생활, 이전 웹툰 그림 한 장, 6컷</td>
+</tr>
+</tbody>
+</table>
+<p>그림은 이미지 생성 AI가 그립니다. Claude는 그림을 그리지 않으므로, 스킬이 준 영문 프롬프트를 Gemini(나노바나나 프로)나 ChatGPT 이미지 생성에 붙여 넣습니다. 이전 웹툰과 인물을 맞추려면 그 그림을 이미지 AI에 함께 올립니다. 그림이 나오면 말풍선 한글, 물건 개수, 인물이 같은지 세 가지를 꼭 봅니다.</p>
+<h2>확인한 날짜와 도움말</h2>
+<p>2026년 12월 9일에 아래 도움말로 확인한 내용입니다. 메뉴 이름과 요금제별 기능은 바뀔 수 있으므로 연수 1주 전에 다시 확인합니다. 세 AI 모두 이 묶음을 실제로 올려 보는 시험은 아직 하지 않았습니다(Claude 스킬 형식 검사는 통과).</p>
+<ul>
+<li>Claude: <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Use skills in Claude</a></li>
+<li>ChatGPT: <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">Skills in ChatGPT</a>, <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">Projects in ChatGPT</a></li>
+<li>Gemini: <a href="https://support.google.com/gemini/answer/18560919">Gems에서 스킬로의 전환</a>, <a href="https://support.google.com/gemini/answer/16972047">Gemini 앱의 노트북</a></li>
+<li>학생용 노트북 배정: <a href="https://support.google.com/edu/classroom/answer/16534159">클래스룸에서 노트북·Gem 배정</a></li>
+</ul></div>
+<p class="note">내려받기: <a href="downloads/math-ai-skills-5.zip">스킬 5종 묶음</a> · <a href="downloads/math-ai-chat-md-5.zip">md 첨부용 5종</a></p></main>
+</body>
+</html>

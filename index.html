@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI를 활용한 수학 수업설계 연수 · 자료 모음</title>
+<style>
+:root{--bg:#FBF8F3;--card:#FFFFFF;--lav:#EDE9FB;--mint:#E2F4EC;--peach:#FDEDE4;--skyp:#E4F0FA;--butter:#FBF3DC;
+--accent:#8B7ED8;--accent-d:#6F63BF;--teal:#57B79C;--teal-d:#3E8A73;--coral:#E8907B;--coral-d:#D97862;--amber:#DBA84B;
+--ink:#3F3A52;--muted:#8A85A0;--line:#EAE4F2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16.5px}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--accent-d)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:linear-gradient(90deg,var(--lav),var(--skyp));padding:12px 20px 0;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo span{color:var(--muted);font-weight:400;font-size:14px;margin-left:8px}
+.top a.back{margin-left:auto;font-size:14.5px;font-weight:700;text-decoration:none}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{border:none;background:transparent;padding:8px 14px;border-radius:12px 12px 0 0;font-size:15.5px;font-weight:700;color:var(--muted)}
+.tab:hover{color:var(--accent-d)}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+main{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px;box-shadow:0 3px 14px rgba(139,126,216,.06)}
+.card.use{background:var(--butter);border-color:#F0E2B8}
+.card.chk{background:var(--mint);border-color:#CDEBDD}
+.card h2{font-size:19px;margin-bottom:6px}
+.card h3{font-size:17px;margin:14px 0 6px}
+.card h4{font-size:15.5px;margin:12px 0 4px;color:var(--accent-d)}
+.card h5,.card h6{font-size:15px;margin:10px 0 4px}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0 6px 22px}
+.card li{margin:3px 0}
+.card blockquote{border-left:4px solid var(--accent);background:var(--lav);padding:8px 12px;border-radius:0 10px 10px 0;margin:8px 0}
+.card table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+.card th,.card td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.card th{background:var(--lav)}
+.card pre{background:#F6F3FC;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;font-size:14.5px}
+.card code{font-family:Consolas,'D2Coding',monospace;font-size:.93em}
+.out-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.out-head h2{margin:0}
+.src{font-size:13.5px;color:var(--muted);background:var(--skyp);border-radius:999px;padding:2px 10px}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:11px;padding:7px 14px;font-size:14.5px;font-weight:700;box-shadow:0 3px 10px rgba(139,126,216,.22)}
+.btn:hover{background:var(--accent-d)}
+.btn.ghost{background:#fff;color:var(--accent-d);border:2px solid var(--accent);box-shadow:none}
+.out-head .btn{margin-left:auto}
+.chk ul{list-style:none;margin-left:0}
+.chk li label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.chk input{margin-top:6px;width:17px;height:17px;accent-color:var(--teal-d)}
+.note{font-size:14.5px;color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:12px;font-size:15px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.panel[hidden]{display:none}
+@media screen and (max-width:640px){body{font-size:15.5px}.card{padding:14px}.card table{font-size:13.5px}.tab{padding:7px 9px;font-size:14.5px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ header,.btn,.toast,.noprint{display:none!important}
+ body{background:#fff;font-size:11.5pt}
+ main{padding:0;max-width:none}
+ .card{box-shadow:none;break-inside:auto;border-color:#ccc}
+ .card table,.card pre{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+}
+
+.hero{background:linear-gradient(120deg,var(--lav),var(--skyp));border-radius:20px;padding:22px 24px;margin-bottom:16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:26px;letter-spacing:-.5px;line-height:1.3}
+.hero p{color:var(--ink);margin-top:6px}
+.hero .three{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hero .three span{background:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14.5px}
+.hero .qr{margin-left:auto;text-align:center;font-size:13px;color:var(--muted)}
+.hero .qr svg{width:150px;height:150px;background:#fff;border-radius:12px;padding:6px;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.app{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 3px 14px rgba(139,126,216,.06);transition:.15s}
+.app:hover{border-color:var(--accent);transform:translateY(-2px)}
+.app b{font-size:17px;display:block}
+.app .when{font-size:13.5px;color:var(--accent-d);font-weight:700}
+.app p{font-size:14.5px;color:var(--muted);margin-top:4px}
+.app.warn{background:var(--peach);border-color:#F4D3C4}
+.dl li{margin:6px 0}
+h2.sec{font-size:18px;margin:22px 0 10px}
+.card ul.cases{list-style:none;margin-left:0}
+.card ul.cases li{padding:6px 0;border-bottom:1px dashed var(--line)}
+@media screen and (max-width:760px){.grid{grid-template-columns:1fr}.hero .qr{margin-left:0}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><div><h1>AI를 활용한 수학 수업설계 연수<br>자료 모음</h1>
+<p>중등수학 1정 연수 · 수업 설계, 준비, 실행, 평가, 성찰</p>
+<div class="three"><span>만들기 전에 협의</span><span>답 대신 생각할 틈</span><span>만든 뒤에 검증</span></div></div>
+<div class="qr"><svg xmlns="http://www.w3.org/2000/svg" width="296" height="296" class="segno"><path transform="scale(8)" class="qrline" stroke="#3f3a52" d="M2 2.5h7m1 0h1m1 0h2m6 0h3m1 0h3m1 0h7m-33 1h1m5 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h4m1 0h3m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m2 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h1m5 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h1m1 0h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h2m1 0h4m1 0h1m3 0h1m-24 1h1m1 0h2m1 0h3m6 0h4m3 0h2m3 0h1m2 0h1m1 0h2m-32 1h1m3 0h1m1 0h3m2 0h2m2 0h5m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h3m2 0h2m2 0h3m1 0h1m2 0h1m1 0h1m2 0h4m1 0h4m1 0h2m-32 1h2m1 0h1m3 0h1m2 0h1m5 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m-32 1h1m2 0h5m2 0h2m1 0h3m5 0h1m1 0h2m1 0h3m1 0h2m-33 1h1m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m5 0h1m3 0h1m2 0h1m2 0h2m-31 1h6m10 0h3m2 0h1m3 0h4m-28 1h2m1 0h1m2 0h6m1 0h1m2 0h1m2 0h1m1 0h4m1 0h3m-29 1h1m2 0h4m2 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m-28 1h3m1 0h1m1 0h2m4 0h1m4 0h2m1 0h4m1 0h2m1 0h2m-30 1h2m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-31 1h1m2 0h1m1 0h1m3 0h3m1 0h1m3 0h4m1 0h1m2 0h2m1 0h1m2 0h1m-28 1h1m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m1 0h1m1 0h3m3 0h2m1 0h1m-33 1h1m1 0h1m2 0h1m1 0h1m5 0h4m4 0h1m1 0h1m2 0h2m2 0h1m1 0h1m-31 1h1m3 0h1m1 0h5m1 0h2m2 0h1m4 0h1m7 0h2m-32 1h1m3 0h1m2 0h8m2 0h1m1 0h1m3 0h1m4 0h1m1 0h2m-33 1h1m1 0h1m1 0h4m1 0h5m3 0h1m1 0h1m4 0h6m-22 1h6m1 0h2m2 0h1m1 0h4m3 0h2m-30 1h7m1 0h1m1 0h2m1 0h2m1 0h6m1 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m3 0h5m1 0h2m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h13m1 0h1m-31 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m4 0h3m2 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h3m1 0h1m1 0h2m2 0h4m2 0h1m-31 1h1m5 0h1m2 0h1m1 0h1m1 0h2m2 0h3m4 0h2m1 0h2m3 0h1m-33 1h7m1 0h1m2 0h3m3 0h3m1 0h3m4 0h1m1 0h1"/></svg>
+이 페이지</div></section>
+
+<h2 class="sec">오늘 쓰는 웹앱</h2>
+<div class="grid">
+<a class="app" href="worksheets/practice-workbook.html"><span class="when">하루 종일</span><b>실습지 · 프롬프트 카드</b><p>단계마다 협의 → 만들기 → 검증. 카드를 눌러 복사해 AI에 붙여 넣어요.</p></a>
+<a class="app" href="canvas/lesson-design-canvas.html"><span class="when">모둠 결과물</span><b>수업 설계 캔버스</b><p>1~3차시를 다섯 단계 칸에 정리해요. 스킬이 준 '캔버스 한 줄'을 붙여 넣으면 칸이 채워져요.</p></a>
+<a class="app" href="kpt-board/kpt-reflection-board.html"><span class="when">⑤ 성찰</span><b>KPT 성찰 보드</b><p>K 잘 된 것, P AI가 틀린 순간, T 나의 네 번째 원칙.</p></a>
+</div>
+<p class="note" style="margin-top:8px">적은 내용은 지금 쓰는 브라우저에만 저장돼요. 컴퓨터실 PC라면 끝날 때 파일로 저장하거나 인쇄해서 챙기세요.</p>
+
+<h2 class="sec">내려받기</h2>
+<div class="card"><ul class="dl">
+<li><a href="downloads/math-ai-skills-5.zip"><b>스킬 5종 묶음</b></a> <span class="note">math-ai-skills-5.zip · 68KB · 설계·발문·문항·웹툰·프롬프트 검증 도우미, 넣는 법 포함</span></li>
+<li><a href="downloads/math-ai-chat-md-5.zip"><b>설치 없이 쓰는 md 5종</b></a> <span class="note">math-ai-chat-md-5.zip · 30KB · 대화창에 첨부해서 써요</span></li>
+<li><a href="downloads/math-ai-practice-pack.zip"><b>실습 웹앱 묶음</b></a> <span class="note">math-ai-practice-pack.zip · 36KB · 위 웹앱 세 개를 내 컴퓨터에서 열 때, 압축을 풀어 폴더째 열기</span></li>
+<li><a href="install-guide.html"><b>스킬 넣는 법</b></a> <span class="note">Claude · Gemini · ChatGPT별 순서와 시험해 볼 말</span></li>
+</ul></div>
+
+<h2 class="sec">AI 접속이 막혔을 때</h2>
+<div class="grid" style="grid-template-columns:1fr">
+<a class="app warn" href="backup-results.html"><span class="when">백업</span><b>미리 만든 결과물</b><p>로그인이 안 되거나 AI 사이트가 막혀도 실습을 이어 가요. 단계마다 스킬의 결과물이 있고, 그걸로 검증을 해요.</p></a>
+</div>
+
+<h2 class="sec">사례 둘러보기</h2>
+<div class="card"><ul class="cases"><li><a href="https://isjee2010-cell.github.io/ai-math-lecture/" target="_blank" rel="noopener"><b>특강 발표 화면 43장</b></a> <span class="note">답은 AI도 준다, 생각할 틈은 교사가 만든다</span></li><li><a href="https://isjee2010-cell.github.io/question-jinggeomdari/" target="_blank" rel="noopener"><b>질문 징검다리</b></a> <span class="note">성취기준별 발문 웹앱 (② 준비: 발문 카드)</span></li><li><a href="https://isjee2010-cell.github.io/calculus1-simul/" target="_blank" rel="noopener"><b>미적분Ⅰ 수업 시뮬레이터 모음</b></a> <span class="note">② 준비: 시뮬레이터</span></li><li><a href="https://isjee2010-cell.github.io/space-vector-book/" target="_blank" rel="noopener"><b>화살표로 읽는 공간</b></a> <span class="note">공간벡터 단원 (② 준비: 시뮬레이터)</span></li><li><a href="https://kanggo-matrix.netlify.app/" target="_blank" rel="noopener"><b>행렬 시뮬레이터</b></a> <span class="note">사진을 행렬로 (② 준비)</span></li><li><a href="https://isjee2010-cell.github.io/counting-guide/" target="_blank" rel="noopener"><b>경우의 수 개념 가이드</b></a> <span class="note">학생 되어 보기 (13:00)</span></li></ul></div>
+
+<h2 class="sec">지켜 주세요</h2>
+<div class="card"><ul>
+<li>학생 이름, 학번, 성적, 사진은 AI에 넣지 않아요. 채점 연습은 가상 답안으로 해요.</li>
+<li>지도서·교과서 PDF는 올리지 않아요. 공개된 교육과정·성취기준 문서와 내가 쓴 정리 노트만 써요.</li>
+<li>컴퓨터실 PC라면 시크릿 창에서 로그인하고, 끝나면 로그아웃하고 내려받은 파일을 지워요.</li>
+</ul></div>
+<p class="note" style="text-align:center;margin-top:20px">made by 강원고 지쌤</p>
+</main>
+</body>
+</html>
