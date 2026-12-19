@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모션그래픽 수업 영상 · ② 준비 사례 · 연수 자료 모음</title>
+<style>
+:root{--bg:#FBF8F3;--card:#FFFFFF;--lav:#EDE9FB;--mint:#E2F4EC;--peach:#FDEDE4;--skyp:#E4F0FA;--butter:#FBF3DC;
+--accent:#8B7ED8;--accent-d:#6F63BF;--teal:#57B79C;--teal-d:#3E8A73;--coral:#E8907B;--coral-d:#D97862;--amber:#DBA84B;
+--ink:#3F3A52;--muted:#8A85A0;--line:#EAE4F2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16.5px}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--accent-d)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:linear-gradient(90deg,var(--lav),var(--skyp));padding:12px 20px 0;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo span{color:var(--muted);font-weight:400;font-size:14px;margin-left:8px}
+.top a.back{margin-left:auto;font-size:14.5px;font-weight:700;text-decoration:none}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{border:none;background:transparent;padding:8px 14px;border-radius:12px 12px 0 0;font-size:15.5px;font-weight:700;color:var(--muted)}
+.tab:hover{color:var(--accent-d)}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+main{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px;box-shadow:0 3px 14px rgba(139,126,216,.06)}
+.card.use{background:var(--butter);border-color:#F0E2B8}
+.card.chk{background:var(--mint);border-color:#CDEBDD}
+.card h2{font-size:19px;margin-bottom:6px}
+.card h3{font-size:17px;margin:14px 0 6px}
+.card h4{font-size:15.5px;margin:12px 0 4px;color:var(--accent-d)}
+.card h5,.card h6{font-size:15px;margin:10px 0 4px}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0 6px 22px}
+.card li{margin:3px 0}
+.card blockquote{border-left:4px solid var(--accent);background:var(--lav);padding:8px 12px;border-radius:0 10px 10px 0;margin:8px 0}
+.card table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+.card th,.card td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.card th{background:var(--lav)}
+.card pre{background:#F6F3FC;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;font-size:14.5px}
+.card code{font-family:Consolas,'D2Coding',monospace;font-size:.93em}
+.out-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.out-head h2{margin:0}
+.src{font-size:13.5px;color:var(--muted);background:var(--skyp);border-radius:999px;padding:2px 10px}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:11px;padding:7px 14px;font-size:14.5px;font-weight:700;box-shadow:0 3px 10px rgba(139,126,216,.22)}
+.btn:hover{background:var(--accent-d)}
+.btn.ghost{background:#fff;color:var(--accent-d);border:2px solid var(--accent);box-shadow:none}
+.out-head .btn{margin-left:auto}
+.chk ul{list-style:none;margin-left:0}
+.chk li label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.chk input{margin-top:6px;width:17px;height:17px;accent-color:var(--teal-d)}
+.note{font-size:14.5px;color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:12px;font-size:15px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.panel[hidden]{display:none}
+/* 큰 글씨 (2026-12-19, 스킬 넣는 법과 같은 느낌으로). 화면에서만, 인쇄 크기는 그대로 */
+@media screen{
+ body{font-size:17.5px}
+ .logo{font-size:20px}.logo span{font-size:14.5px}
+ .top a.back{font-size:15.5px;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 14px;transition:background-color .2s}
+ .top a.back:hover{background:#fff}
+ .tab{font-size:17px;padding:9px 16px;flex:0 0 auto}
+ .card{padding:18px 22px;border-radius:18px;margin-bottom:16px}
+ .card h2{font-size:22px;margin-bottom:8px}
+ .card h3{font-size:19px}
+ .card h4{font-size:17px}
+ .card h5,.card h6{font-size:16px}
+ .card table{font-size:16px}
+ .card pre{font-size:15.5px}
+ .src{font-size:14.5px}
+ .btn{font-size:15.5px;padding:8px 15px}
+ .note{font-size:15.5px}
+ .toast{font-size:16px}
+}
+/* ===== 손길 효과 (2026-12-19): 마우스를 올리면 살짝 떠오르고, 빛이 마우스를 따라와요. 동작 줄이기 설정과 인쇄에서는 꺼져요 ===== */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card{position:relative;isolation:isolate}
+  .card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(139,126,216,.17),transparent 70%)}
+  .card:hover::after{opacity:1}
+  .btn{transition:transform .15s ease,background-color .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px)}
+}
+@media print{.card::after{display:none!important}}
+@media screen and (max-width:640px){body{font-size:16.5px}.card{padding:14px}.card table{font-size:14px}.tab{padding:7px 10px;font-size:15px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ header,.btn,.toast,.noprint{display:none!important}
+ body{background:#fff;font-size:11.5pt}
+ main{padding:0;max-width:none}
+ .card{box-shadow:none;break-inside:auto;border-color:#ccc}
+ .card table,.card pre{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+}
+
+.lead2{font-size:17px}
+.ask{background:var(--butter);border-radius:14px;padding:12px 16px;margin-top:12px}
+.ask b{display:block;font-size:18px;margin-bottom:4px}
+.vids{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.vid{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FCFBFF;display:flex;flex-direction:column}
+.vid .shot{display:block;position:relative;background:#1E1B2E;aspect-ratio:16/9}
+.vid .shot img,.vid video{display:block;width:100%;height:100%;object-fit:cover;border:0}
+.vid .shot .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.92);color:var(--accent-d);font-weight:800;border-radius:999px;padding:8px 16px;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.vid .txt{padding:12px 14px 14px}
+.vid .tag{display:inline-block;font-size:13.5px;font-weight:800;border-radius:999px;padding:1px 10px;margin-right:6px}
+.tag.pre{background:var(--skyp);color:#2F5C86}
+.tag.post{background:var(--mint);color:#2F6B53}
+.vid h3{margin:6px 0 2px;font-size:18px}
+.vid .meta{color:var(--muted);font-size:14px}
+.vid p{margin:6px 0 0;font-size:15px}
+.vid .sim{margin-top:8px;font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto}
+.card pre{font-family:inherit;line-height:1.7}
+@media screen and (max-width:760px){.vids{grid-template-columns:1fr}}
+@media print{.vids{grid-template-columns:repeat(2,1fr)}.vid .shot .play{display:none}.vid{break-inside:avoid}}
+@media screen{.vid p{font-size:16px}.vid .meta{font-size:14.5px}}
+/* ===== 손길 효과: 마우스를 올리면 살짝 떠오르고, 그림이 조금 커져요. 동작 줄이기 설정과 인쇄에서는 꺼져요 ===== */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .vid{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .vid:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(111,99,191,.15);border-color:var(--accent)}
+  .vid .shot img{transition:transform .5s ease}
+  .vid .shot:hover img{transform:scale(1.04)}
+  .vid .shot{overflow:hidden}
+}
+@media print{.vid{transform:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">모션그래픽 수업 영상<span>② 준비 사례 · 미적분Ⅰ 도입·정리 영상 4편</span></div>
+<a class="back" href="./">← 연수 자료 모음</a></div></header>
+<main>
+
+<div class="card"><h2>한눈에 보기</h2>
+<p class="lead2">미적분Ⅰ 미분·적분 단원의 개념 흐름을 움직이는 그림과 내레이션으로 보여 주는 영상이에요. 장면과 대사를 <b>기획안으로 먼저</b> 정한 뒤, 생성형 AI와 함께 애니메이션·내레이션·효과음을 HTML 파일 하나에 코드로 만들었어요.</p>
+<p>그래프와 수식은 이미지 생성 AI가 그린 것이 아니라 <b>코드로 그렸어요</b>. 그래서 수치가 정확하고, 고칠 곳만 골라 고칠 수 있어요.</p>
+<div class="ask"><b>🤔 영상을 탐구 전에 쓸까, 뒤에 쓸까?</b>영상은 모두가 같은 장면을 함께 보는 자료이고, 시뮬레이터는 각자 손으로 만지며 발견하는 자료예요. 3-0은 탐구 전에 단원을 여는 영상, 2-5·3-1·3-2는 탐구 뒤에 개념을 정리하는 영상이에요.</div>
+</div>
+
+<div class="card"><h2>영상 네 편</h2>
+<div class="vids"><div class="vid"><a class="shot" href="motion/3-0-integral-intro.html" target="_blank" rel="noopener"><img src="motion/3-0.jpg" alt="속도 그래프 아래 넓이가 쌓이며 위치 그래프가 그려지는 장면" loading="lazy"><span class="play">▶ 새 창에서 재생</span></a><div class="txt"><span class="tag pre">탐구 전 · 단원 열기</span><h3>3-0 넓이로 되찾는 위치</h3><div class="meta">적분 단원 도입 · HTML 영상 · 약 1분</div><p>자동차의 위치와 속도 → 질문 뒤집기 "속도만 알면 위치를 되찾을 수 있을까?" → 블랙박스의 속도 기록 → 속도 × 짧은 시간 조각을 모두 더하기 → 그래프 아래의 넓이 = 이동 거리</p><div class="sim">같은 내용의 시뮬레이터: 3-5 로봇 경주</div></div></div><div class="vid"><div class="shot"><video controls preload="none" poster="motion/2-5.jpg" src="motion/2-5-derivative-sign.mp4"></video></div><div class="txt"><span class="tag post">탐구 뒤 · 개념 정리</span><h3>2-5 도함수의 부호와 증가·감소</h3><div class="meta">미분 단원 · MP4 동영상 · 1분 37초</div><p>접선의 기울기 → f(x)와 f′(x)를 함께 보기 → 증감표 → 역의 반례: y = x³은 증가하지만 f′(0) = 0</p><div class="sim">같은 내용의 시뮬레이터: 2-4-3 부호를 따라서</div></div></div><div class="vid"><a class="shot" href="motion/3-1-indefinite-integral.html" target="_blank" rel="noopener"><img src="motion/3-1.jpg" alt="적분상수 장면" loading="lazy"><span class="play">▶ 새 창에서 재생</span></a><div class="txt"><span class="tag post">탐구 뒤 · 단원 정리</span><h3>3-1 부정적분</h3><div class="meta">적분 단원 · HTML 영상 · 6장면 34컷</div><p>도입 → 정의 → 적분상수 → 공식 → 실생활(속도에서 위치로) → 마무리. "상수는 미분하는 순간 사라진다. 그래서 +C."</p><div class="sim">같은 내용의 시뮬레이터: 3-1 원래 함수를 찾아라</div></div></div><div class="vid"><a class="shot" href="motion/3-2-definite-integral.html" target="_blank" rel="noopener"><img src="motion/3-2.jpg" alt="정적분의 성질과 수식 보관함 장면" loading="lazy"><span class="play">▶ 새 창에서 재생</span></a><div class="txt"><span class="tag post">탐구 뒤 · 단원 정리</span><h3>3-2 넓이에서 정적분까지</h3><div class="meta">적분 단원 · HTML 영상 · 약 3분</div><p>넓이함수 → 정적분의 정의 → 미분과의 관계 → 성질. 핵심 수식 7개가 화면 오른쪽 수식 보관함에 차례로 모여요.</p><div class="sim">같은 내용의 시뮬레이터: 3-2 부호 있는 넓이 저울, 3-3 넓이가 자라는 함수</div></div></div></div>
+<p class="note">시뮬레이터는 <a href="https://isjee2010-cell.github.io/calculus1-simul/" target="_blank" rel="noopener">미적분Ⅰ 수업 시뮬레이터 모음</a>에서 번호로 찾아요.</p>
+</div>
+
+<div class="card"><h2>재생할 때</h2>
+<ul>
+<li><b>크롬</b>에서, 인터넷에 연결된 상태로 열어요. 글꼴과 수식 표시 도구를 인터넷에서 불러와요.</li>
+<li>HTML 영상의 내레이션은 녹음한 소리가 아니라 <b>크롬의 한국어 음성</b>이 읽어요. 컴퓨터에 따라 목소리가 달라요. 3-2는 '크롬 음성 내레이션으로 재생'을 눌러요.</li>
+<li>3-1과 3-2는 대사가 끝나야 다음 컷으로 넘어가서 그림과 말이 어긋나지 않아요. 장면 단추로 필요한 장면만 다시 볼 수 있어요.</li>
+<li>3-2에는 내레이션 없이 기획안 시간대로 재생하는 방식도 있어요. 선생님이 직접 녹음해서 입힐 때 써요.</li>
+<li>수업 전에 교실 TV에서 소리가 나는지 한 번 확인해요.</li>
+</ul></div>
+
+<div class="card"><h2>세 원칙이 들어간 자리</h2>
+<div class="scroll"><table>
+<tr><th style="width:150px">원칙</th><th>이 영상에서</th></tr>
+<tr><td><b>만들기 전에 협의</b></td><td>탐구 전에 쓸지 뒤에 쓸지 먼저 정하고, 장면·대사·시간을 적은 기획안을 쓴 뒤에 AI와 코드로 만들었어요.</td></tr>
+<tr><td><b>답 대신 생각할 틈</b></td><td>3-0은 "속도만 알면 위치를 되찾을 수 있을까?"라는 질문을 던지고 단원을 열어요. 이 장면에서 영상을 멈추고 학생의 예상을 먼저 들어 볼 수 있어요. 2-5의 역의 반례(y = x³)도 멈춰서 묻기 좋은 곳이에요.</td></tr>
+<tr><td><b>만든 뒤에 검증</b></td><td>그래프와 수식을 코드로 그려 수치를 확인했고, 음성으로 읽을 대사는 화면의 수식과 따로 한글 발음으로 적었어요(예: ∫f(x)dx → "인테그랄 에프 엑스 디 엑스"). 내레이션이 수식을 잘못 읽지 않게 하려는 거예요.</td></tr>
+</table></div></div>
+
+<div class="card"><h2>연수 ② 준비에서 이렇게 보세요</h2>
+<ul>
+<li>도입 자료를 고를 때 '탐구 전에 여는 영상'인지 '탐구 뒤에 정리하는 영상'인지 먼저 정해요.</li>
+<li>직접 만드는 법은 연수 노션 페이지의 <b>부록 3</b>(클로드 스킬로 수업 도입 모션그래픽 만들기)에 있어요. 처음에는 20초 안팎으로 해 보세요.</li>
+<li>AI에게 부탁할 때는 영상부터 받지 말고 <b>기획안부터</b> 받아요.</li>
+</ul>
+<pre>나는 고등학교 2학년 미적분Ⅰ 교사야. 적분 단원을 여는 1분짜리 모션그래픽 영상을 만들려고 해.
+영상은 아직 만들지 말고, 먼저 기획안만 표로 보여 줘.
+표의 열: 장면 번호 | 시간 | 화면에 나오는 것 | 내레이션 대사 | 영상을 멈추고 학생에게 물을 곳
+그래프와 수식은 코드로 정확하게 그릴 거야. 수치가 들어가는 곳은 따로 표시해 줘. 내가 직접 다시 계산해서 확인할게.</pre>
+</div>
+<p class="note" style="text-align:center;margin-top:20px">made by 강원고 지쌤</p>
+</main>
+<script>
+/* 손길 효과: 상자 안의 빛이 마우스를 따라와요 (2026-12-19) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var SEL='.card,.sec,.app,.dlt,.case,details.more',ev=null,raf=0;
+  function move(){raf=0;var t=ev.target,el=t&&t.closest?t.closest(SEL):null;
+    while(el){var r=el.getBoundingClientRect();
+      if(r.width&&r.height){el.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100).toFixed(1)+'%');el.style.setProperty('--my',((ev.clientY-r.top)/r.height*100).toFixed(1)+'%');}
+      el=el.parentElement?el.parentElement.closest(SEL):null;}
+  }
+  document.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;ev=e;if(!raf)raf=requestAnimationFrame(move);},{passive:true});
+})();
+</script>
+</body>
+</html>

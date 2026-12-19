@@ -1,0 +1,956 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>넓이로 되찾는 위치</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a single theatre-style player — 16:9 stage on a dark ground, icon-only transport bar below */
+:root{
+  --bg:#0c1118; --panel:#151c27; --panel-2:#1c2533; --line:#273345;
+  --fg:#e6ecf3; --mute:#8b98aa; --accent:#ffc426; --coral:#ff7654;
+  --ui: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);margin:0;
+  display:grid;place-items:center;
+  padding-block:20px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  box-sizing:border-box}
+.player{width:min(100%, 1280px, calc((100dvh - 120px) * 16 / 9));min-width:0}
+.stage{position:relative;width:100%;aspect-ratio:16/9;max-width:100%;border-radius:14px;overflow:hidden;background:#e9eef4;cursor:pointer}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.big{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;
+  border:0;background:rgba(12,17,24,.78);display:grid;place-items:center;cursor:pointer;transition:transform .18s ease}
+.big:hover{transform:scale(1.06)}
+.big:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.big svg{width:40px;height:40px;fill:var(--accent)}
+.bar{display:flex;align-items:center;gap:8px;margin-top:12px}
+.btn{flex:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel);
+  color:var(--fg);display:grid;place-items:center;cursor:pointer;padding:0}
+.btn:hover{background:var(--panel-2)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn svg .f{fill:currentColor;stroke:none}
+.track{position:relative;flex:1;min-width:0;height:42px}
+.segs{position:absolute;left:8px;right:8px;top:50%;height:6px;transform:translateY(-50%);display:flex;gap:4px;pointer-events:none}
+.seg{height:100%;background:var(--line);border-radius:3px;position:relative;overflow:hidden;min-width:0}
+.seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent)}
+.track input{position:absolute;inset:0;width:100%;height:100%;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.track input::-webkit-slider-runnable-track{background:transparent;height:42px}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--fg);margin-top:13px;box-shadow:0 0 0 4px rgba(255,196,38,.25)}
+.track input::-moz-range-track{background:transparent}
+.track input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--fg)}
+.track input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--accent)}
+.time{flex:none;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;min-width:78px;text-align:right}
+.player:fullscreen{width:100%;height:100%;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;box-sizing:border-box}
+.player:fullscreen .stage{width:min(100%, calc((100vh - 90px) * 16 / 9));border-radius:0}
+.player:fullscreen .bar{width:min(100%, calc((100vh - 90px) * 16 / 9))}
+.btn.on{color:var(--accent);border-color:rgba(255,196,38,.45)}
+.panel{margin-top:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;font-size:14px}
+.field{display:flex;align-items:center;gap:10px;min-width:0}
+.field span{color:var(--mute);font-size:13px;letter-spacing:.02em}
+.field select{min-width:0;max-width:260px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:0 10px;font:inherit}
+.field input[type=range]{width:140px;accent-color:var(--accent)}
+.field output{font-variant-numeric:tabular-nums;color:var(--fg);min-width:46px}
+.pill{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel-2);color:var(--fg);font:inherit;cursor:pointer}
+.pill:hover{border-color:var(--accent)}
+.pill:focus-visible,.field select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{flex-basis:100%;margin:0;color:var(--mute);font-size:13px;line-height:1.5}
+.note:empty{display:none}
+.big[hidden],.panel[hidden]{display:none}
+@media (max-width:480px){.time{display:none}.btn{width:36px;height:36px}.bar{gap:6px}}
+</style>
+
+<div class="player" id="player">
+  <div class="stage" id="stageWrap">
+    <canvas id="stage" aria-label="속도-시간 그래프의 넓이가 이동 거리가 되는 과정을 보여 주는 1분 모션그래픽" role="img"></canvas>
+    <button class="big" id="bigPlay" aria-label="재생">
+      <svg viewBox="0 0 24 24" id="bigIcon"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
+  </div>
+  <div class="bar">
+    <button class="btn" id="playBtn" aria-label="재생">
+      <svg viewBox="0 0 24 24" id="playIcon"><path class="f" d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
+    <button class="btn" id="restartBtn" aria-label="처음부터">
+      <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>
+    </button>
+    <div class="track">
+      <div class="segs" id="segs"></div>
+      <input type="range" id="scrub" min="0" max="62000" step="10" value="0" aria-label="재생 위치">
+    </div>
+    <span class="time" id="time">0:00 / 1:02</span>
+    <button class="btn on" id="narrBtn" aria-label="내레이션 끄기" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12h5"/></svg>
+    </button>
+    <button class="btn" id="setBtn" aria-label="내레이션 설정" aria-expanded="false" aria-controls="panel">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    </button>
+    <button class="btn" id="soundBtn" aria-label="효과음 끄기">
+      <svg viewBox="0 0 24 24" id="soundIcon"></svg>
+    </button>
+    <button class="btn" id="fsBtn" aria-label="전체 화면">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </div>
+  <div class="panel" id="panel" hidden>
+    <label class="field" for="voiceSel"><span>목소리</span><select id="voiceSel"></select></label>
+    <label class="field" for="rateIn"><span>빠르기</span><input type="range" id="rateIn" min="0.8" max="1.3" step="0.05" value="1"><output id="rateOut" for="rateIn">1.00×</output></label>
+    <button class="pill" id="testBtn">들어 보기</button>
+    <p class="note" id="voiceNote"></p>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+/* ================= core math ================= */
+const W = 1920, H = 1080, DUR = 62, LW = 6, KY = 0.86, TAU = Math.PI * 2;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const eio = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eo = p => 1 - Math.pow(1 - p, 3);
+const ei = p => p * p * p;
+const back = p => { if (p <= 0) return 0; if (p >= 1) return 1; const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const sine = p => -(Math.cos(Math.PI * p) - 1) / 2;
+const fade = (t, a, b, c, d) => P(t, a, b) * (1 - P(t, c, d));
+const lerpBox = (a, b, p) => ({ x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p), w: lerp(a.w, b.w, p), h: lerp(a.h, b.h, p) });
+
+// velocity of the car over normalised time u in [0,1]
+const vRaw = u => Math.pow(Math.max(0, Math.sin(Math.PI * u)), 1.4) * (1 + 0.3 * Math.sin(TAU * u + 0.6));
+const NS = 2000; const sTab = new Float64Array(NS + 1); let vmax = 0;
+for (let i = 1; i <= NS; i++) {
+  const a = vRaw((i - 1) / NS), b = vRaw(i / NS);
+  vmax = Math.max(vmax, b); sTab[i] = sTab[i - 1] + (a + b) / 2 / NS;
+}
+const S = sTab[NS];
+const vN = u => vRaw(clamp(u)) / vmax;
+const sN = u => { const x = clamp(u) * NS, i = Math.floor(x); if (i >= NS) return 1; return (sTab[i] + (sTab[i + 1] - sTab[i]) * (x - i)) / S; };
+
+/* ================= palette ================= */
+const C = {
+  bg: [233, 238, 244], bgD: [16, 22, 33], ink: [40, 52, 70], inkD: [205, 214, 228], mute: [150, 162, 178],
+  blue: [44, 107, 226], coral: [255, 118, 84], yel: [255, 196, 38], yelE: [214, 150, 0],
+  road: [207, 214, 224], roadD: [38, 47, 63], car: [58, 72, 98], glass: [206, 225, 241], tire: [28, 34, 48],
+  white: [255, 255, 255], rec: [236, 74, 74], device: [40, 48, 64], screen: [9, 13, 20]
+};
+const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const mix = (a, b, p) => [lerp(a[0], b[0], p), lerp(a[1], b[1], p), lerp(a[2], b[2], p)];
+
+/* ================= layout ================= */
+const G1 = { x: 300, y: 170, w: 1000, h: 440 };
+const L2 = { x: 150, y: 300, w: 600, h: 420 }, R2 = { x: 1130, y: 300, w: 600, h: 420 };
+const SC = { x: 560, y: 190, w: 800, h: 340 };            // dash-cam screen
+const SCi = { x: 600, y: 220, w: 720, h: 290 };           // plotting area inside the screen
+const G4 = { x: 360, y: 160, w: 1200, h: 440 };
+const T5 = { x: 360, y: 110, w: 1200, h: 360 }, B5 = { x: 360, y: 600, w: 1200, h: 360 };
+const ROADY = 900, X0 = 360, X1 = 1560, LEN = X1 - X0, STRIPH = 30;
+
+/* Riemann helpers */
+const hBar = (N, j) => vN((j + .5) / N);
+const lenPiece = (N, j) => vRaw((j + .5) / N) / N / S * LEN;
+const lenExact = (N, j) => (sN((j + 1) / N) - sN(j / N)) * LEN;
+const gapOf = N => N <= 4 ? 6 : N <= 8 ? 4 : 2;
+
+/* ================= integral-sign path ================= */
+const segs = [
+  [[125, -305], [115, -365], [35, -372], [12, -280]],
+  [[12, -280], [-10, -180], [10, 180], [-12, 280]],
+  [[-12, 280], [-35, 372], [-115, 365], [-125, 305]]
+];
+const IK = 1.05, ICX = 960, ICY = 540;
+const pathPts = []; const pathLen = [];
+(function () {
+  let acc = 0, prev = null;
+  segs.forEach((s, si) => {
+    for (let i = (si ? 1 : 0); i <= 240; i++) {
+      const q = i / 240, a = 1 - q;
+      const x = a * a * a * s[0][0] + 3 * a * a * q * s[1][0] + 3 * a * q * q * s[2][0] + q * q * q * s[3][0];
+      const y = a * a * a * s[0][1] + 3 * a * a * q * s[1][1] + 3 * a * q * q * s[2][1] + q * q * q * s[3][1];
+      const p = { x: ICX + x * IK, y: ICY + y * IK };
+      if (prev) acc += Math.hypot(p.x - prev.x, p.y - prev.y);
+      pathPts.push(p); pathLen.push(acc); prev = p;
+    }
+  });
+})();
+const PATHL = pathLen[pathLen.length - 1];
+function pathAt(s) {
+  const target = clamp(s) * PATHL; let lo = 0, hi = pathLen.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (pathLen[m] < target) lo = m; else hi = m; }
+  const a = pathPts[lo], b = pathPts[hi], seg = (pathLen[hi] - pathLen[lo]) || 1, q = (target - pathLen[lo]) / seg;
+  const tx = b.x - a.x, ty = b.y - a.y, m = Math.hypot(tx, ty) || 1;
+  return { x: lerp(a.x, b.x, q), y: lerp(a.y, b.y, q), tx: tx / m, ty: ty / m };
+}
+
+/* ================= seeded mosaic for the finale ================= */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const cells = [];
+(function () {
+  const r = rng(7), step = 30;
+  for (let cx = T5.x + step / 2; cx < T5.x + T5.w; cx += step) {
+    const u = (cx - T5.x) / T5.w, top = T5.y + T5.h - vN(u) * T5.h * KY;
+    for (let cy = T5.y + T5.h - step / 2; cy > top + 6; cy -= step) cells.push({ x: cx, y: cy });
+  }
+  const mx = 960, my = 360;
+  cells.forEach(c => {
+    const ang = Math.atan2(c.y - my, c.x - mx) + (r() - .5) * 1.4, d = 160 + r() * 300;
+    c.dx = Math.cos(ang) * d; c.dy = Math.sin(ang) * d - 80; c.rot = (r() - .5) * 5;
+    c.g0 = 51.6 + r() * 0.8; c.off = (r() - .5) * 30;
+  });
+  const order = cells.map((c, i) => i).sort((a, b) => cells[a].x - cells[b].x || cells[a].y - cells[b].y);
+  order.forEach((ci, k) => {
+    const c = cells[ci], q = pathAt((k + .5) / order.length);
+    c.tx = q.x - q.ty * c.off; c.ty = q.y + q.tx * c.off;
+  });
+})();
+
+/* ================= canvas ================= */
+const cv = document.getElementById('stage');
+const ctx = cv.getContext('2d');
+
+function line(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+function rrect(x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+const yOf = (b, f, u) => b.y + b.h - f(u) * b.h * KY;
+
+function clockIcon(x, y, r, col, a, wedge = 0) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  if (wedge > 0) { ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + wedge); ctx.closePath(); ctx.fillStyle = rgba(col, .4); ctx.fill(); }
+  ctx.strokeStyle = rgba(col); ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
+  line(x, y, x, y - r * .6); line(x, y, x + r * .45, y);
+  ctx.restore();
+}
+function flagIcon(x, y, s, col, a, hollow = 0) {      // x,y = bottom of pole
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  ctx.strokeStyle = rgba(col); ctx.lineWidth = Math.max(4, s * .07); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  line(x, y, x, y - s);
+  ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s * .66, y - s * .79); ctx.lineTo(x, y - s * .58); ctx.closePath();
+  if (hollow < 1) { ctx.fillStyle = rgba(col, 1 - hollow); ctx.fill(); }
+  if (hollow > 0) { ctx.setLineDash([8, 6]); ctx.lineWidth = 4; ctx.stroke(); }
+  ctx.restore();
+}
+function gauge(x, y, r, a, needle, ink, small = false, fill = 0) {   // x,y = centre of half dial
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.lineCap = 'round';
+  if (!small) { ctx.beginPath(); ctx.arc(x, y, r, Math.PI, TAU); ctx.closePath(); ctx.fillStyle = rgba(ink, .06); ctx.fill(); }
+  if (fill > 0) { ctx.beginPath(); ctx.arc(x, y, r - 16, Math.PI, Math.PI + Math.PI * clamp(fill)); ctx.lineWidth = 20; ctx.lineCap = 'butt'; ctx.strokeStyle = rgba(C.coral, .35); ctx.stroke(); ctx.lineCap = 'round'; }
+  ctx.strokeStyle = rgba(small ? C.coral : ink); ctx.lineWidth = small ? 4 : LW;
+  ctx.beginPath(); ctx.arc(x, y, r, Math.PI, TAU); ctx.stroke();
+  line(x - r, y, x + r, y);
+  if (!small) { ctx.lineWidth = 3; for (let i = 0; i <= 8; i++) { const an = Math.PI + Math.PI * i / 8; line(x + Math.cos(an) * r * .78, y + Math.sin(an) * r * .78, x + Math.cos(an) * r * .9, y + Math.sin(an) * r * .9); } }
+  const an = Math.PI + Math.PI * clamp(needle, -0.02, 1.02);
+  ctx.strokeStyle = rgba(C.coral); ctx.lineWidth = small ? 4 : LW + 1;
+  line(x, y, x + Math.cos(an) * r * .8, y + Math.sin(an) * r * .8);
+  ctx.fillStyle = rgba(small ? C.coral : ink); ctx.beginPath(); ctx.arc(x, y, small ? 4 : 10, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+function axes(b, yIcon, a, ink) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  ctx.strokeStyle = rgba(ink); ctx.fillStyle = rgba(ink); ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const ox = b.x, oy = b.y + b.h;
+  line(ox, oy, ox + b.w + 30, oy); line(ox, oy, ox, b.y - 30);
+  ctx.beginPath(); ctx.moveTo(ox + b.w + 44, oy); ctx.lineTo(ox + b.w + 28, oy - 9); ctx.lineTo(ox + b.w + 28, oy + 9); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(ox, b.y - 44); ctx.lineTo(ox - 9, b.y - 28); ctx.lineTo(ox + 9, b.y - 28); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  clockIcon(ox + b.w + 84, oy, 22, ink, a);
+  if (yIcon === 'flag') flagIcon(ox - 4, b.y - 58, 44, C.blue, a);
+  else gauge(ox, b.y - 64, 26, a, .68, ink, true);
+}
+function curve(b, f, u0, u1, col, a, lw = LW, dash = null, glow = 0) {
+  if (a <= 0 || u1 <= u0) return; ctx.save(); ctx.globalAlpha *= a;
+  ctx.strokeStyle = rgba(col); ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (dash) ctx.setLineDash(dash);
+  if (glow > 0) { ctx.shadowColor = rgba(col, .9); ctx.shadowBlur = glow; }
+  const n = Math.max(2, Math.ceil((u1 - u0) * 260));
+  ctx.beginPath();
+  for (let i = 0; i <= n; i++) { const u = u0 + (u1 - u0) * i / n, x = b.x + u * b.w, y = yOf(b, f, u); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.stroke(); ctx.restore();
+}
+function area(b, f, u0, u1, a) {
+  if (a <= 0 || u1 <= u0) return; ctx.save(); ctx.globalAlpha *= a;
+  const n = Math.max(2, Math.ceil((u1 - u0) * 260));
+  ctx.beginPath(); ctx.moveTo(b.x + u0 * b.w, b.y + b.h);
+  for (let i = 0; i <= n; i++) { const u = u0 + (u1 - u0) * i / n; ctx.lineTo(b.x + u * b.w, yOf(b, f, u)); }
+  ctx.lineTo(b.x + u1 * b.w, b.y + b.h); ctx.closePath();
+  ctx.fillStyle = rgba(C.yel, .58); ctx.fill(); ctx.restore();
+}
+function dot(x, y, r, col, a, glow = 0) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = rgba(col);
+  if (glow) { ctx.shadowColor = rgba(col, .9); ctx.shadowBlur = glow; }
+  ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.restore();
+}
+function road(x0, x1, y, a, d) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  ctx.fillStyle = rgba(mix(C.road, C.roadD, d)); rrect(x0, y - 34, x1 - x0, 68, 12); ctx.fill();
+  ctx.strokeStyle = rgba(mix(C.white, C.inkD, d), d ? .25 : .7); ctx.lineWidth = 3;
+  line(x0 + 16, y - 24, x1 - 16, y - 24); line(x0 + 16, y + 24, x1 - 16, y + 24);
+  ctx.restore();
+}
+function car(x, y, ang, sc, a, spin = 0) {
+  if (a <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(sc, sc); ctx.globalAlpha *= a;
+  ctx.fillStyle = rgba(C.car);
+  ctx.beginPath(); ctx.moveTo(-44, -58); ctx.lineTo(-26, -92); ctx.lineTo(28, -92); ctx.lineTo(52, -58); ctx.closePath(); ctx.fill();
+  rrect(-80, -62, 160, 44, 14); ctx.fill();
+  ctx.fillStyle = rgba(C.glass);
+  ctx.beginPath(); ctx.moveTo(-36, -62); ctx.lineTo(-22, -85); ctx.lineTo(-2, -85); ctx.lineTo(-2, -62); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(5, -62); ctx.lineTo(5, -85); ctx.lineTo(25, -85); ctx.lineTo(42, -62); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = rgba(C.white); rrect(70, -52, 9, 11, 3); ctx.fill();
+  ctx.fillStyle = rgba(C.mute); rrect(-80, -52, 6, 11, 2); ctx.fill();
+  [-46, 48].forEach(wx => {
+    ctx.fillStyle = rgba(C.tire); ctx.beginPath(); ctx.arc(wx, -18, 18, 0, TAU); ctx.fill();
+    ctx.fillStyle = rgba(C.mute); ctx.beginPath(); ctx.arc(wx, -18, 7, 0, TAU); ctx.fill();
+    ctx.strokeStyle = rgba(C.mute); ctx.lineWidth = 3;
+    for (let k = 0; k < 3; k++) { const an = spin + k * TAU / 3; line(wx, -18, wx + Math.cos(an) * 14, -18 + Math.sin(an) * 14); }
+  });
+  ctx.restore();
+}
+function arrow(cx, cy, s, rot, tailC, headC, a) {
+  if (a <= 0 || s <= 0) return; ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(s, s); ctx.globalAlpha *= a;
+  const g = ctx.createLinearGradient(-80, 0, 80, 0); g.addColorStop(0, rgba(tailC)); g.addColorStop(1, rgba(headC));
+  ctx.strokeStyle = g; ctx.fillStyle = g; ctx.lineWidth = LW + 4; ctx.lineCap = 'round';
+  line(-80, 0, 36, 0);
+  ctx.beginPath(); ctx.moveTo(82, 0); ctx.lineTo(28, -30); ctx.lineTo(28, 30); ctx.closePath(); ctx.lineJoin = 'round'; ctx.fill();
+  ctx.restore();
+}
+function qmark(cx, cy, s, col, a) {
+  if (a <= 0 || s <= 0) return; ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); ctx.globalAlpha *= a;
+  ctx.strokeStyle = rgba(col); ctx.fillStyle = rgba(col); ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.arc(0, -34, 30, Math.PI * 1.05, Math.PI * 2.5); ctx.lineTo(0, 14); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 42, 8, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+function tape(len, sa, ga, a) {
+  if (a <= 0) return; const y = ROADY - STRIPH / 2;
+  ctx.save(); ctx.globalAlpha *= a;
+  if (ga > 0) {
+    ctx.save(); ctx.globalAlpha *= ga;
+    ctx.fillStyle = rgba(C.yel, .14); ctx.fillRect(X0, y, len, STRIPH);
+    ctx.setLineDash([10, 8]); ctx.strokeStyle = rgba(C.yelE, .9); ctx.lineWidth = 3; ctx.strokeRect(X0, y, len, STRIPH);
+    ctx.restore();
+  }
+  if (sa > 0) {
+    ctx.save(); ctx.globalAlpha *= sa;
+    ctx.fillStyle = rgba(C.yel, .95); ctx.fillRect(X0, y, len, STRIPH);
+    ctx.strokeStyle = rgba(C.yelE); ctx.lineWidth = 3;
+    for (let k = 0, x = X0; x <= X0 + len; k++, x += 30) line(x, y, x, y + (k % 5 ? 9 : 16));
+    ctx.restore();
+  }
+  ctx.fillStyle = rgba(C.yelE); rrect(X0 - 62, ROADY - 28, 58, 56, 12); ctx.fill();
+  ctx.strokeStyle = rgba(C.yel); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(X0 - 33, ROADY, 13, 0, TAU); ctx.stroke();
+  ctx.restore();
+}
+function barRect(b, j, N, gap) {
+  const w = b.w / N; return { x: b.x + j * w + gap / 2, w: w - gap, base: b.y + b.h };
+}
+function yellowBar(x, base, w, h, yp, a, coralA = 1, glow = 0) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  const top = base - h;
+  if (glow > 0) { ctx.shadowColor = rgba(C.coral, .8); ctx.shadowBlur = glow; }
+  if (yp < 1) { ctx.fillStyle = rgba(C.coral, .82); ctx.fillRect(x, top, w, h * (1 - yp)); }
+  ctx.shadowBlur = 0;
+  if (yp > 0) { ctx.fillStyle = rgba(C.yel, .62); ctx.fillRect(x, base - h * yp, w, h * yp); ctx.strokeStyle = rgba(C.yelE, .55); ctx.lineWidth = 2; ctx.strokeRect(x, base - h * yp, w, h * yp); }
+  if (yp > 0 && coralA > 0) { ctx.globalAlpha *= coralA; ctx.strokeStyle = rgba(C.coral); ctx.lineWidth = 5; ctx.lineCap = 'round'; line(x + 1, top, x + w - 1, top); }
+  ctx.restore();
+}
+function piece(x, w, a, y = ROADY - STRIPH / 2, h = STRIPH) {
+  if (a <= 0 || w <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  ctx.fillStyle = rgba(C.yel, .9); ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = rgba(C.yelE); ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+  ctx.restore();
+}
+
+/* ================= scenes ================= */
+function scene1(t) {
+  const G = G1, aOut = 1 - P(t, 7.3, 7.9);
+  const uc = P(t, 0.4, 3.6), carX = 220 + sN(uc) * 1480;
+  road(120, 1800, ROADY, aOut, 0);
+  const ND = 36;
+  for (let k = 0; k <= ND; k++) {
+    const uk = k / ND; if (uc < uk) continue;
+    const appear = clamp((uc - uk) * 60), sx = 220 + sN(uk) * 1480, sy = ROADY + 18;
+    const ex = G.x + uk * G.w, ey = yOf(G, sN, uk);
+    const t0 = 3.7 + k * 0.02, q = eio(P(t, t0, t0 + 0.85));
+    const cx = sx - 160, cy = ey + (sy - ey) * 0.15;
+    const x = (1 - q) * (1 - q) * sx + 2 * (1 - q) * q * cx + q * q * ex;
+    const y = (1 - q) * (1 - q) * sy + 2 * (1 - q) * q * cy + q * q * ey;
+    dot(x, y, 7, mix(C.mute, C.blue, q), appear * (1 - P(t, 4.9, 5.4)));
+  }
+  axes(G, 'flag', P(t, 3.8, 4.5), C.ink);
+  curve(G, sN, 0, 1, C.blue, P(t, 4.7, 5.3));
+  car(carX, ROADY + 4, 0, 1, aOut, carX / 18);
+  // speedometer
+  let needle = vN(uc), fillv = needle;
+  const ta = P(t, 5.9, 6.15) * (1 - P(t, 7.6, 7.95));
+  if (t >= 5.9) {
+    const ut = 0.04 + 0.92 * eio(P(t, 5.9, 7.6));
+    needle = vN(ut) * ta; fillv = needle;
+    const px = G.x + ut * G.w, py = yOf(G, sN, ut);
+    let dx = G.w, dy = -G.h * KY * vRaw(ut) / S; const m = Math.hypot(dx, dy); dx /= m; dy /= m;
+    const gx = 1640, gy = 290;
+    for (let i = 0; i < 6; i++) {
+      const ph = (t * 1.3 + i / 6) % 1, q = ph;
+      const cx = lerp(px, gx, .5), cy = Math.min(py, gy) - 170;
+      const x = (1 - q) * (1 - q) * px + 2 * (1 - q) * q * cx + q * q * gx;
+      const y = (1 - q) * (1 - q) * py + 2 * (1 - q) * q * cy + q * q * gy;
+      dot(x, y, 7, C.coral, ta * Math.sin(Math.PI * ph) * .9);
+    }
+    ctx.save(); ctx.globalAlpha = ta; ctx.strokeStyle = rgba(C.coral); ctx.lineWidth = LW; ctx.lineCap = 'round';
+    line(px - dx * 120, py - dy * 120, px + dx * 120, py + dy * 120); ctx.restore();
+    dot(px, py, 10, C.coral, ta);
+  }
+  gauge(1640, 330, 120, aOut, needle, C.ink, false, fillv);
+}
+
+function scene2(t) {
+  const pm = eio(P(t, 8.0, 9.0)), Lb = lerpBox(G1, L2, pm), aOut = 1 - P(t, 16.0, 16.8);
+  const pd = eio(P(t, 13.0, 14.0));
+  const blink = t > 14 ? 0.5 - 0.5 * Math.cos(TAU * (t - 14) / 1.0) : 0;
+  if (blink > 0) { ctx.save(); ctx.globalAlpha = aOut * blink * .1; ctx.fillStyle = rgba(C.blue); ctx.fillRect(L2.x + 4, L2.y - 10, L2.w + 20, L2.h + 6); ctx.restore(); }
+  axes(Lb, 'flag', aOut, C.ink);
+  curve(Lb, sN, 0, 1, C.blue, (1 - pd) * aOut);
+  curve(Lb, sN, 0, 1, C.blue, pd * aOut * (0.55 + 0.45 * blink), 4, [14, 12]);
+  if (t > 14.0) qmark(L2.x + L2.w * 0.27, L2.y + L2.h * 0.36 + Math.sin((t - 14) * 2.4) * 6, back(P(t, 14.0, 14.5)), C.blue, aOut);
+  axes(R2, 'gauge', P(t, 8.4, 9.0) * aOut, C.ink);
+  curve(R2, vN, 0, eio(P(t, 8.6, 9.6)), C.coral, aOut);
+  const cp = eio(P(t, 9.8, 10.8));
+  arrow(960, 510, back(P(t, 9.0, 9.5)), Math.PI * back(P(t, 9.8, 10.8)), mix(C.blue, C.coral, cp), mix(C.coral, C.blue, cp), aOut);
+}
+
+const yStart = [31.0, 29.6, 31.5, 32.0], yDur = [0.35, 0.5, 0.35, 0.35], DROP = 0.65;
+const dropAt = i => yStart[i] + yDur[i] + 0.05;
+function pieceX(N, j, lenFn) { let x = X0; for (let k = 0; k < j; k++) x += lenFn(k); return x; }
+
+function scene34(t, dark, ink) {
+  // ---------- dash-cam device ----------
+  if (t < 27.6) {
+    const z = t < 26 ? lerp(0.1, 1, eio(P(t, 16.4, 18.3))) : lerp(1, 1.4, eio(P(t, 26.0, 27.4)));
+    const da = P(t, 16.3, 16.8) * (1 - P(t, 26.0, 27.0));
+    ctx.save(); ctx.translate(960, 360); ctx.scale(z, z); ctx.translate(-960, -360); ctx.globalAlpha = da;
+    ctx.fillStyle = rgba([60, 70, 88]); rrect(860, 52, 200, 20, 8); ctx.fill(); ctx.fillRect(935, 66, 50, 60);
+    ctx.fillStyle = rgba(C.device); rrect(480, 120, 960, 480, 36); ctx.fill();
+    ctx.fillStyle = rgba(C.screen); rrect(SC.x, SC.y, SC.w, SC.h, 12); ctx.fill();
+    ctx.strokeStyle = rgba([24, 30, 42]); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(1400, 360, 22, 0, TAU); ctx.stroke();
+    ctx.fillStyle = rgba([70, 96, 140]); ctx.beginPath(); ctx.arc(1400, 360, 12, 0, TAU); ctx.fill();
+    const rec = t > 18.4 ? (Math.sin(t * 6) > -0.2 ? 1 : 0.25) : 0.25;
+    dot(520, 360, 9, C.rec, rec);
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 2;
+    for (let k = 1; k < 6; k++) line(SCi.x, SCi.y + SCi.h * k / 6, SCi.x + SCi.w, SCi.y + SCi.h * k / 6);
+    for (let k = 1; k < 8; k++) line(SCi.x + SCi.w * k / 8, SCi.y, SCi.x + SCi.w * k / 8, SCi.y + SCi.h);
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 3; line(SCi.x, SCi.y + SCi.h, SCi.x + SCi.w, SCi.y + SCi.h);
+    if (t < 26) {
+      for (let i = 0; i < 4; i++) {
+        const g = back(P(t, 18.7 + i * 0.95, 19.1 + i * 0.95)); if (g <= 0) continue;
+        const r = barRect(SCi, i, 4, 6), h = hBar(4, i) * SCi.h * KY * g;
+        ctx.save(); ctx.shadowColor = rgba(C.coral, .9); ctx.shadowBlur = 18; ctx.fillStyle = rgba(C.coral, .9); ctx.fillRect(r.x, r.base - h, r.w, h); ctx.restore();
+      }
+      const sa = fade(t, 18.4, 18.6, 22.3, 22.6) * .7;
+      if (sa > 0) { const x = SCi.x + SCi.w * P(t, 18.5, 22.4); ctx.save(); ctx.globalAlpha *= sa; ctx.strokeStyle = rgba(C.coral); ctx.lineWidth = 3; line(x, SCi.y, x, SCi.y + SCi.h); ctx.restore(); }
+    }
+    ctx.restore();
+  }
+
+  // ---------- road, flags, tape ----------
+  const ra = P(t, 19.2, 20.0) * (1 - P(t, 39.0, 39.8));
+  if (ra > 0) {
+    road(220, 1700, ROADY, ra, dark);
+    const resolved = P(t, 37.25, 37.6);
+    // tape
+    if (t >= 22.6) {
+      const ext = t < 23.9 ? 1.03 * eo(P(t, 22.6, 23.9)) : lerp(1.03, 1, eio(P(t, 23.9, 24.3)));
+      const blink = (t > 24.3 && t < 26.2) ? 0.6 + 0.4 * Math.cos(TAU * (t - 24.3) / 0.62) : 1;
+      let sa = t < 26.2 ? blink : (t < 37.25 ? 1 - P(t, 26.2, 26.8) : 1), ga = t < 37.25 ? P(t, 26.2, 26.8) : 1 - resolved;
+      tape(LEN * ext, sa, ga, ra);
+    }
+    // pieces on the road strip (scene 4)
+    if (t >= 30.0 && t < 37.25) drawStrip(t, ra);
+    flagIcon(X0, ROADY - 34, 72 * back(P(t, 19.6, 20.0)), C.blue, ra);
+    flagIcon(X1, ROADY - 34, 72 * back(P(t, 20.0, 20.4)), C.blue, ra, 1 - resolved);
+    qmark(X1 + 20, ROADY - 160, 0.5 * back(P(t, 20.2, 20.6)), C.blue, ra * (1 - resolved));
+    if (t > 37.25 && t < 38.2) {
+      const p = P(t, 37.25, 38.0);
+      ctx.save(); ctx.globalAlpha = (1 - p) * ra; ctx.strokeStyle = rgba(C.yel); ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(X1, ROADY, 20 + p * 90, 0, TAU); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.globalAlpha = (1 - p) * .5 * ra; ctx.fillStyle = rgba(C.white); ctx.fillRect(X0, ROADY - STRIPH / 2, LEN, STRIPH); ctx.restore();
+    }
+  }
+
+  // ---------- black-box zoom-out → velocity graph ----------
+  if (t >= 26 && t < 39) {
+    const Bx = lerpBox(SCi, G4, eio(P(t, 26, 27.4)));
+    axes(G4, 'gauge', P(t, 27.0, 27.8), ink);
+    drawGraphBars(t, Bx);
+    curve(G4, vN, 0, 1, C.coral, P(t, 35.2, 35.8));
+    // brackets for the highlighted bar
+    const wa = fade(t, 28.5, 28.9, 30.7, 31.1), ha = fade(t, 28.9, 29.3, 30.7, 31.1);
+    if (wa > 0 || ha > 0) {
+      const r = barRect(G4, 1, 4, 6), top = r.base - hBar(4, 1) * G4.h * KY, by = r.base + 28;
+      ctx.save(); ctx.globalAlpha = wa; ctx.strokeStyle = rgba(ink); ctx.lineWidth = 4; ctx.lineCap = 'round';
+      line(r.x, by, r.x + r.w, by); line(r.x, by - 10, r.x, by + 10); line(r.x + r.w, by - 10, r.x + r.w, by + 10); ctx.restore();
+      clockIcon(r.x + r.w / 2, by + 52, 24, ink, wa, TAU / 4 * eo(P(t, 28.7, 29.3)));
+      ctx.save(); ctx.globalAlpha = ha; ctx.strokeStyle = rgba(C.coral); ctx.lineWidth = 4; ctx.lineCap = 'round';
+      const bx = G4.x - 30; line(bx, r.base, bx, top); line(bx - 10, top, bx + 10, top); line(bx - 10, r.base, bx + 10, r.base);
+      ctx.setLineDash([8, 8]); line(G4.x + 6, top, r.x, top); ctx.restore();
+      gauge(G4.x - 92, (top + r.base) / 2 + 12, 26, ha, hBar(4, 1), ink, true);
+    }
+    // falling copies
+    for (let i = 0; i < 4; i++) {
+      const ds = dropAt(i); if (t < ds || t >= ds + DROP) continue;
+      const pp = P(t, ds, ds + DROP), sh = eio(pp), gv = pp * pp;
+      const r = barRect(G4, i, 4, 6), h = hBar(4, i) * G4.h * KY;
+      const tx = pieceX(4, i, k => lenPiece(4, k)), tw = lenPiece(4, i);
+      const w = lerp(r.w, tw, sh), hh = lerp(h, STRIPH, sh);
+      const cx = lerp(r.x + r.w / 2, tx + tw / 2, sh), bot = lerp(r.base, ROADY + STRIPH / 2, gv);
+      piece(cx - w / 2, w, 1, bot - hh, hh);
+    }
+  }
+}
+function drawGraphBars(t, Bx) {
+  if (t >= 37.2) return;
+  if (t < 33.2) {
+    const hi = fade(t, 28.0, 28.4, 30.8, 31.1);
+    for (let i = 0; i < 4; i++) {
+      const r = barRect(Bx, i, 4, 6), h = hBar(4, i) * Bx.h * KY;
+      const yp = eio(P(t, yStart[i], yStart[i] + yDur[i]));
+      yellowBar(r.x, r.base, r.w, h, yp, i === 1 ? 1 : 1 - .62 * hi, 1, i === 1 ? 26 * hi : 0);
+    }
+    return;
+  }
+  if (t < 35.2) {
+    const first = t < 34.0, N0 = first ? 4 : 8, N = N0 * 2, p = eio(first ? P(t, 33.2, 34.0) : P(t, 34.2, 35.0));
+    const gap = lerp(gapOf(N0), gapOf(N), p);
+    for (let j = 0; j < N; j++) {
+      const r = barRect(Bx, j, N, gap), h = lerp(hBar(N0, j >> 1), hBar(N, j), p) * Bx.h * KY;
+      yellowBar(r.x, r.base, r.w, h, 1, 1);
+    }
+    return;
+  }
+  if (t < 36.3) {
+    const p = eio(P(t, 35.2, 36.2)), n = 480;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(Bx.x, Bx.y + Bx.h);
+    for (let i = 0; i <= n; i++) {
+      const u = i / n, j = Math.min(15, Math.floor(u * 16)), hv = lerp(hBar(16, j), vN(u), p);
+      ctx.lineTo(Bx.x + u * Bx.w, Bx.y + Bx.h - hv * Bx.h * KY);
+    }
+    ctx.lineTo(Bx.x + Bx.w, Bx.y + Bx.h); ctx.closePath(); ctx.fillStyle = rgba(C.yel, .62); ctx.fill();
+    ctx.globalAlpha = 1 - p; ctx.strokeStyle = rgba(C.bg); ctx.lineWidth = 2;
+    for (let k = 1; k < 16; k++) { const x = Bx.x + Bx.w * k / 16; line(x, Bx.y + Bx.h, x, Bx.y + Bx.h - Math.max(hBar(16, k - 1), hBar(16, k)) * Bx.h * KY); }
+    ctx.restore();
+    // coral step tops
+    ctx.save(); ctx.globalAlpha = 1 - P(t, 35.2, 35.8); ctx.strokeStyle = rgba(C.coral); ctx.lineWidth = 5; ctx.beginPath();
+    for (let i = 0; i <= n; i++) { const u = i / n, j = Math.min(15, Math.floor(u * 16)), hv = lerp(hBar(16, j), vN(u), p); const x = Bx.x + u * Bx.w, y = Bx.y + Bx.h - hv * Bx.h * KY; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke(); ctx.restore();
+    return;
+  }
+  // flatten the area onto the tape
+  const p = eio(P(t, 36.3, 37.2)), n = 300, top = [], bot = [];
+  for (let i = 0; i <= n; i++) {
+    const u = i / n, gx = Bx.x + u * Bx.w, tx = X0 + sN(u) * LEN;
+    top.push([lerp(gx, tx, p), lerp(yOf(Bx, vN, u), ROADY - STRIPH / 2, p)]);
+    bot.push([lerp(gx, tx, p), lerp(Bx.y + Bx.h, ROADY + STRIPH / 2, p)]);
+  }
+  ctx.save(); ctx.beginPath(); top.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]));
+  for (let i = n; i >= 0; i--) ctx.lineTo(bot[i][0], bot[i][1]);
+  ctx.closePath(); ctx.fillStyle = rgba(C.yel, lerp(.62, .9, p)); ctx.fill(); ctx.restore();
+}
+function drawStrip(t, a) {
+  if (t < 33.2) {
+    for (let i = 0; i < 4; i++) {
+      if (t < dropAt(i) + DROP) continue;
+      piece(pieceX(4, i, k => lenPiece(4, k)), lenPiece(4, i), a);
+    }
+    return;
+  }
+  if (t < 35.2) {
+    const first = t < 34.0, N0 = first ? 4 : 8, N = N0 * 2, p = eio(first ? P(t, 33.2, 34.0) : P(t, 34.2, 35.0));
+    const lf = j => lerp(lenPiece(N0, j >> 1) / 2, lenPiece(N, j), p);
+    let x = X0; for (let j = 0; j < N; j++) { const w = lf(j); piece(x, w, a); x += w; }
+    return;
+  }
+  const p = eio(P(t, 35.2, 36.2));
+  let x = X0; const y = ROADY - STRIPH / 2;
+  ctx.save(); ctx.globalAlpha = a;
+  for (let j = 0; j < 16; j++) { const w = lerp(lenPiece(16, j), lenExact(16, j), p); ctx.fillStyle = rgba(C.yel, .9); ctx.fillRect(x, y, w, STRIPH); ctx.globalAlpha = a * (1 - p); ctx.strokeStyle = rgba(C.yelE); ctx.lineWidth = 2; ctx.strokeRect(x, y, w, STRIPH); ctx.globalAlpha = a; x += w; }
+  ctx.strokeStyle = rgba(C.yelE); ctx.lineWidth = 2; ctx.strokeRect(X0, y, x - X0, STRIPH);
+  ctx.restore();
+}
+
+function scene5(t, ink) {
+  const Tb = lerpBox(G4, T5, eio(P(t, 39.0, 40.2))), aOut = 1 - P(t, 50.2, 51.2);
+  const ug = t < 43 ? 0 : sine(P(t, 43, 47.2));
+  axes(Tb, 'gauge', aOut, ink);
+  area(Tb, vN, 0, ug, 1 - P(t, 50.0, 50.25));
+  curve(Tb, vN, 0, 1, C.coral, aOut);
+  axes(B5, 'flag', P(t, 39.6, 40.3) * aOut, ink);
+  curve(B5, sN, 0, 1, C.blue, P(t, 40.4, 41.2) * aOut * (1 - .7 * P(t, 47.2, 48.0)), 4, [14, 12]);
+  const pulse = t > 47.2 ? Math.max(0, Math.sin((t - 47.2) * Math.PI * 1.25)) * (1 - P(t, 49.6, 50.2)) : 0;
+  curve(B5, sN, 0, ug, C.blue, aOut, LW + pulse * 3, null, pulse * 30);
+  const ga = fade(t, 42.7, 43.0, 47.2, 47.8);
+  if (ga > 0) {
+    const x = T5.x + ug * T5.w, yb = yOf(B5, sN, ug), yt = yOf(T5, vN, ug);
+    ctx.save(); ctx.globalAlpha = ga * .58; ctx.fillStyle = rgba(C.yel); ctx.fillRect(x - 8, yb, 16, B5.y + B5.h - yb); ctx.restore();
+    ctx.save(); ctx.globalAlpha = ga * .6; ctx.strokeStyle = rgba(ink); ctx.lineWidth = 3; line(x, T5.y - 24, x, B5.y + B5.h); ctx.restore();
+    dot(x, yt, 9, C.coral, ga); dot(x, yb, 11, C.blue, ga, 18);
+  }
+}
+
+function scene6(t) {
+  if (t < 54.6) {
+    const p1 = eo(P(t, 50.2, 51.5)), ca = (t < 50.25 ? P(t, 50.0, 50.25) : 1) * (1 - P(t, 54.0, 54.5));
+    if (ca > 0) {
+      ctx.save(); ctx.globalAlpha = ca;
+      for (const c of cells) {
+        const sx = c.x + c.dx * p1, sy = c.y + c.dy * p1, p2 = eio(P(t, c.g0, c.g0 + 1.4));
+        const x = lerp(sx, c.tx, p2), y = lerp(sy, c.ty, p2), rot = c.rot * p1 * (1 - p2), s = lerp(28, 22, p2);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+        ctx.fillStyle = rgba(C.yel, .85); ctx.fillRect(-s / 2, -s / 2, s, s);
+        ctx.strokeStyle = rgba(C.yelE, .6); ctx.lineWidth = 2; ctx.strokeRect(-s / 2, -s / 2, s, s);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+  }
+  const ia = P(t, 53.9, 54.4) * (1 - P(t, 60.5, 60.8));
+  if (ia > 0) {
+    ctx.save(); ctx.globalAlpha = ia; ctx.strokeStyle = rgba(C.yel); ctx.fillStyle = rgba(C.yel); ctx.lineWidth = 40; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); pathPts.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.stroke();
+    [pathPts[0], pathPts[pathPts.length - 1]].forEach(q => { ctx.beginPath(); ctx.arc(q.x, q.y, 30, 0, TAU); ctx.fill(); });
+    ctx.restore();
+  }
+  if (t >= 55.6 && t < 60.2) {
+    const ca = P(t, 55.6, 56.0);
+    let x, y, dx, dy;
+    if (t < 58.6) {
+      const q = pathAt(1 - eio(P(t, 56.0, 58.6))); x = q.x; y = q.y; dx = -q.tx; dy = -q.ty;
+    } else {
+      const q = pathAt(0); x = q.x; y = q.y; let th = Math.atan2(-q.ty, -q.tx);
+      const e = P(t, 58.6, 59.8), steps = 40;
+      for (let i = 0; i < steps; i++) {
+        const tau = (i + .5) / steps * e; const ang = lerp(th, -0.25, eo(clamp(tau * 2.2)));
+        const sp = (300 + 2200 * tau) * e / steps; x += Math.cos(ang) * sp; y += Math.sin(ang) * sp;
+      }
+      const ang = lerp(th, -0.25, eo(clamp(e * 2.2))); dx = Math.cos(ang); dy = Math.sin(ang);
+    }
+    const ang = Math.atan2(dy, dx), ux = dy, uy = -dx, sc = 0.56;
+    car(x - ux * 50 * sc, y - uy * 50 * sc, ang, sc, ca, t * 14);
+  }
+  if (t > 59.3) {
+    const r = lerp(1150, 0, eio(P(t, 59.3, 60.6)));
+    ctx.save(); ctx.fillStyle = rgba(C.bgD); ctx.beginPath(); ctx.rect(0, 0, W, H);
+    if (r > 0.5) ctx.arc(960, 540, r, 0, TAU, true);
+    ctx.fill('evenodd'); ctx.restore();
+  }
+}
+
+function render(t) {
+  ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+  ctx.globalAlpha = 1; ctx.setLineDash([]);
+  const dark = eio(P(t, 16, 17.2)) * (1 - eio(P(t, 26.2, 27.4)));
+  ctx.fillStyle = rgba(mix(C.bg, C.bgD, dark)); ctx.fillRect(0, 0, W, H);
+  const ink = mix(C.ink, C.inkD, dark);
+  if (t < 8) scene1(t);
+  if (t >= 8 && t < 16.9) scene2(t);
+  if (t >= 16 && t < 39.9) scene34(t, dark, ink);
+  if (t >= 39 && t < 51.3) scene5(t, ink);
+  if (t >= 50) scene6(t);
+}
+
+/* ================= sound ================= */
+const EV = [];
+for (let x = 0.6; x < 3.6; x += 0.26) EV.push([x, 'tick']);
+EV.push([3.7, 'swoosh']);
+for (let x = 5.95; x < 7.6; x += 0.22) EV.push([x, 'tick2']);
+EV.push([9.0, 'pop'], [9.8, 'whoosh'], [10.7, 'pop'], [13.0, 'pulse'], [14.05, 'pop2'], [14.5, 'pulse'], [15.5, 'pulse'], [16.2, 'down']);
+[18.7, 19.65, 20.6, 21.55].forEach(x => EV.push([x, 'beep']));
+EV.push([19.6, 'pop2'], [20.0, 'pop2'], [22.6, 'zip'], [23.9, 'clunk']);
+[24.3, 24.92, 25.54].forEach(x => EV.push([x, 'softbeep']));
+EV.push([26.1, 'whooshUp'], [28.0, 'glow'], [29.6, 'fill']);
+for (let i = 0; i < 4; i++) { if (i !== 1) EV.push([yStart[i], 'fill']); EV.push([dropAt(i) + DROP - 0.03, 'thud']); }
+EV.push([33.2, 'split'], [34.2, 'split'], [35.2, 'shimmer'], [36.3, 'whoosh'], [37.25, 'click'], [39.1, 'whooshUp']);
+EV.push([47.25, 'chime'], [50.1, 'shatter'], [51.7, 'gather'], [53.9, 'shimmer'], [59.3, 'chord']);
+EV.sort((a, b) => a[0] - b[0]);
+
+function contState(t) {
+  let eg = 0, ef = 40;
+  if (t < 4.1) { const uc = P(t, 0.4, 3.6), v = t < 0.4 ? 0 : vN(uc); eg = (0.08 + 0.1 * v) * P(t, 0, 0.3) * (1 - P(t, 3.5, 4.1)); ef = 38 + 55 * v; }
+  if (t > 55.4 && t < 60) { const e = P(t, 56.0, 58.6); eg = 0.13 * P(t, 55.4, 55.9) * (1 - P(t, 59.2, 59.9)); ef = 45 + 45 * Math.sin(Math.PI * e) + 40 * P(t, 58.6, 59.6); }
+  const tg = 0.04 * fade(t, 42.8, 43.2, 47.0, 47.6), tf = 196 * Math.pow(2, t < 43 ? 0 : sine(P(t, 43, 47.2)));
+  const dg = 0.05 * fade(t, 16.0, 17.0, 25.8, 27.0);
+  return { eg, ef, tg, tf, dg };
+}
+function buildAudio(ac) {
+  const A = { ac };
+  A.master = ac.createGain(); A.master.gain.value = 0.85;
+  const comp = ac.createDynamicsCompressor(); A.master.connect(comp); comp.connect(ac.destination);
+  const nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = nb.getChannelData(0), r = rng(3);
+  for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1;
+  A.noise = nb;
+  A.eo1 = ac.createOscillator(); A.eo1.type = 'sawtooth'; A.eo2 = ac.createOscillator(); A.eo2.type = 'square';
+  A.ef = ac.createBiquadFilter(); A.ef.type = 'lowpass'; A.ef.frequency.value = 300;
+  A.eg = ac.createGain(); A.eg.gain.value = 0;
+  A.eo1.connect(A.ef); A.eo2.connect(A.ef); A.ef.connect(A.eg); A.eg.connect(A.master);
+  A.to = ac.createOscillator(); A.to.type = 'sine'; A.tg = ac.createGain(); A.tg.gain.value = 0; A.to.connect(A.tg); A.tg.connect(A.master);
+  A.dro = ac.createOscillator(); A.dro.type = 'triangle'; A.dro.frequency.value = 55; A.dg = ac.createGain(); A.dg.gain.value = 0; A.dro.connect(A.dg); A.dg.connect(A.master);
+  [A.eo1, A.eo2, A.to, A.dro].forEach(o => o.start());
+  return A;
+}
+function setCont(A, s, when, offline) {
+  const set = (param, v) => offline ? param.linearRampToValueAtTime(v, when) : param.setTargetAtTime(v, A.ac.currentTime, 0.04);
+  set(A.eg.gain, s.eg); set(A.eo1.frequency, s.ef); set(A.eo2.frequency, s.ef / 2); set(A.ef.frequency, 220 + s.ef * 4);
+  set(A.tg.gain, s.tg); set(A.to.frequency, s.tf); set(A.dg.gain, s.dg);
+}
+function envG(A, w, at, dec, peak) {
+  const g = A.ac.createGain(); g.gain.setValueAtTime(0, w); g.gain.linearRampToValueAtTime(peak, w + at); g.gain.exponentialRampToValueAtTime(0.0001, w + at + dec); g.connect(A.master); return g;
+}
+function osc(A, type, f, w, dur, dest, f2) {
+  const o = A.ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, w);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, w + dur);
+  o.connect(dest); o.start(w); o.stop(w + dur + 0.05);
+}
+function noise(A, w, dur, dest, type, f1, f2, q = 1.2) {
+  const s = A.ac.createBufferSource(); s.buffer = A.noise; s.loop = true;
+  const f = A.ac.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f1, w);
+  if (f2) f.frequency.exponentialRampToValueAtTime(f2, w + dur);
+  s.connect(f); f.connect(dest); s.start(w); s.stop(w + dur + 0.05);
+}
+function playEv(A, type, w) {
+  switch (type) {
+    case 'tick': osc(A, 'triangle', 2400, w, .05, envG(A, w, .001, .04, .07)); break;
+    case 'tick2': osc(A, 'triangle', 1800, w, .05, envG(A, w, .001, .04, .07)); break;
+    case 'swoosh': noise(A, w, .9, envG(A, w, .3, .6, .12), 'bandpass', 300, 2000); break;
+    case 'whoosh': noise(A, w, .9, envG(A, w, .25, .65, .15), 'bandpass', 400, 1800); break;
+    case 'whooshUp': noise(A, w, 1.1, envG(A, w, .4, .7, .14), 'bandpass', 300, 2600); break;
+    case 'down': noise(A, w, 1.2, envG(A, w, .2, 1.0, .14), 'bandpass', 1500, 200); osc(A, 'sine', 110, w, 1.2, envG(A, w, .1, 1.1, .12), 50); break;
+    case 'pop': osc(A, 'sine', 600, w, .12, envG(A, w, .005, .16, .14), 950); break;
+    case 'pop2': osc(A, 'sine', 900, w, .1, envG(A, w, .005, .12, .1), 1300); break;
+    case 'pulse': osc(A, 'sine', 330, w, .8, envG(A, w, .2, .6, .06)); break;
+    case 'beep': osc(A, 'sine', 1046, w, .2, envG(A, w, .005, .18, .09)); break;
+    case 'softbeep': osc(A, 'sine', 880, w, .15, envG(A, w, .005, .12, .06)); break;
+    case 'zip': noise(A, w, 1.2, envG(A, w, .05, 1.1, .1), 'bandpass', 600, 3500, 3); break;
+    case 'clunk': osc(A, 'sine', 180, w, .25, envG(A, w, .002, .25, .22), 70); noise(A, w, .08, envG(A, w, .001, .08, .08), 'lowpass', 800); break;
+    case 'glow': osc(A, 'sine', 660, w, 1.1, envG(A, w, .3, .8, .04)); osc(A, 'sine', 990, w, 1.1, envG(A, w, .3, .8, .03)); break;
+    case 'fill': osc(A, 'sine', 300, w, .4, envG(A, w, .05, .4, .07), 620); break;
+    case 'thud': osc(A, 'sine', 150, w, .3, envG(A, w, .002, .3, .28), 50); break;
+    case 'split': osc(A, 'sine', 1200, w, .1, envG(A, w, .003, .1, .07)); osc(A, 'sine', 1600, w + .07, .1, envG(A, w + .07, .003, .1, .07)); break;
+    case 'shimmer': [880, 1046, 1318, 1568, 1760].forEach((f, i) => osc(A, 'sine', f, w + i * .07, .2, envG(A, w + i * .07, .005, .2, .05))); break;
+    case 'click': osc(A, 'square', 2200, w, .03, envG(A, w, .001, .03, .1)); osc(A, 'square', 3000, w + .05, .03, envG(A, w + .05, .001, .03, .08)); osc(A, 'sine', 160, w, .2, envG(A, w, .002, .2, .2), 60); break;
+    case 'chime': [1046, 1568, 2093].forEach((f, i) => osc(A, 'sine', f, w, 1.8, envG(A, w, .005, 1.6, [.09, .05, .035][i]))); break;
+    case 'shatter': noise(A, w, .5, envG(A, w, .005, .5, .12), 'highpass', 1500); [2000, 2600, 3100].forEach((f, i) => osc(A, 'sine', f, w + i * .05, .08, envG(A, w + i * .05, .002, .08, .04))); break;
+    case 'gather': noise(A, w, 1.2, envG(A, w, .9, .4, .1), 'bandpass', 2600, 500); break;
+    case 'chord': [261.63, 329.63, 392, 523.25, 659.25].forEach((f, i) => osc(A, 'triangle', f, w + i * .04, 3.2, envG(A, w + i * .04, .25, 3.0, .055))); osc(A, 'sine', 130.81, w, 3.2, envG(A, w, .3, 3.0, .08)); break;
+  }
+}
+async function offlineWav() {
+  const sr = 44100, oac = new OfflineAudioContext(1, sr * DUR, sr), A = buildAudio(oac);
+  for (let k = 0; k <= DUR * 30; k++) setCont(A, contState(k / 30), k / 30, true);
+  EV.forEach(e => playEv(A, e[1], e[0]));
+  const buf = await oac.startRendering(), ch = buf.getChannelData(0);
+  const out = new DataView(new ArrayBuffer(44 + ch.length * 2));
+  const ws = (o, s) => { for (let i = 0; i < s.length; i++) out.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0, 'RIFF'); out.setUint32(4, 36 + ch.length * 2, true); ws(8, 'WAVE'); ws(12, 'fmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+  out.setUint32(24, sr, true); out.setUint32(28, sr * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true); ws(36, 'data'); out.setUint32(40, ch.length * 2, true);
+  for (let i = 0; i < ch.length; i++) out.setInt16(44 + i * 2, clamp(ch[i], -1, 1) * 32767, true);
+  const bytes = new Uint8Array(out.buffer); let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+/* ================= player ================= */
+let t = 0, playing = false, last = 0, soundOn = true, A = null, dirty = true, fixedSize = false;
+const $ = id => document.getElementById(id);
+const bigPlay = $('bigPlay'), playBtn = $('playBtn'), scrub = $('scrub'), timeEl = $('time'), segsEl = $('segs');
+const BOUNDS = [0, 8, 16, 26, 39, 50, 62];
+
+/* ================= narration (Chrome Web Speech) ================= */
+const CUES = [
+  [0.3, "지금까지 우리는, '얼마나 빨리 변하는가'를 물었습니다."],
+  [3.7, '위치를 미분하면,'],
+  [5.9, '속도가 나왔죠.'],
+  [8.5, '그럼, 질문을 뒤집어 볼까요?'],
+  [11.6, '속도만 알고 있다면, 위치를 되찾을 수 있을까요?'],
+  [16.4, '블랙박스에 매 순간의 속도만 남아 있다고 해 봅시다.'],
+  [21.2, '이 차는 모두 몇 킬로미터를 달렸을까요?'],
+  [26.3, '속도에, 아주 짧은 시간을 곱하면, 그동안 간 거리.'],
+  [30.9, '이 조각들을 모두 더하면…'],
+  [34.4, '그래프 아래의 넓이가,'],
+  [36.3, '바로, 이동 거리가 됩니다.'],
+  [39.4, '미분을 거꾸로 되돌리는 길,'],
+  [42.6, '그리고, 넓이를 구하는 방법.'],
+  [45.9, '놀랍게도, 이 둘은 같은 이야기입니다.'],
+  [50.3, '작은 변화를 모아, 전체를 되찾는 수학.'],
+  [55.6, '지금부터, 적분을 시작합니다.']
+];
+const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+const SP = { on: true, voice: null, rate: 1, idx: -1, utter: null, until: 0, done: CUES.map(() => false) };
+let koVoices = [], hasVoices = false;
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+SP.rate = clamp(parseFloat(store.get('narr-rate')) || 1, 0.8, 1.3);
+
+function loadVoices() {
+  if (!synth) { setNote('이 브라우저는 음성 읽기를 지원하지 않아요. 크롬에서 열어 주세요.'); return; }
+  let vs = [];
+  try { vs = synth.getVoices(); } catch (e) {}
+  hasVoices = vs.length > 0;
+  koVoices = vs.filter(v => /^ko/i.test(v.lang || '') || /korean|한국/i.test(v.name || ''));
+  const sel = document.getElementById('voiceSel'); sel.innerHTML = '';
+  koVoices.forEach((v, i) => { const o = document.createElement('option'); o.value = i; o.textContent = v.name.replace(/^Microsoft\s+/, '') + (v.localService ? '' : ' (온라인)'); sel.appendChild(o); });
+  if (!koVoices.length) {
+    const o = document.createElement('option'); o.textContent = '기본 음성'; sel.appendChild(o);
+    setNote(vs.length ? '이 컴퓨터에서 한국어 음성을 찾지 못했어요. 크롬에서 열면 보통 "Google 한국의" 음성을 쓸 수 있어요.' : '');
+    SP.voice = null; return;
+  }
+  setNote('');
+  const saved = store.get('narr-voice');
+  let pick = koVoices.findIndex(v => v.name === saved);
+  if (pick < 0) pick = koVoices.findIndex(v => /google/i.test(v.name));
+  if (pick < 0) pick = 0;
+  SP.voice = koVoices[pick]; sel.value = pick;
+}
+function setNote(s) { const n = document.getElementById('voiceNote'); if (n) n.textContent = s; }
+function say(i, text) {
+  if (!synth) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ko-KR'; if (SP.voice) u.voice = SP.voice; u.rate = SP.rate; u.pitch = 1; u.volume = 1;
+  SP.utter = u; SP.idx = i;
+  SP.until = performance.now() + (text.length * 190 / SP.rate) + 2500;   // safety net if 'end' never fires
+  u.onend = () => { if (SP.utter === u) { SP.utter = null; if (i >= 0) SP.done[i] = true; SP.idx = -1; } };
+  u.onerror = u.onend;
+  try { synth.resume(); synth.speak(u); } catch (e) { SP.utter = null; }
+}
+function speaking() {
+  if (!SP.utter) return false;
+  if (performance.now() > SP.until) { if (SP.idx >= 0) SP.done[SP.idx] = true; SP.utter = null; SP.idx = -1; return false; }
+  return true;
+}
+function stopSpeech() { SP.utter = null; SP.idx = -1; if (synth) try { synth.cancel(); } catch (e) {} }
+function resetCues(at) { stopSpeech(); SP.done = CUES.map(c => c[0] < at - 1.0); }
+// returns the time step to use this frame: slows to a hold at the next cue while a line is still being read
+function narrationStep(dt) {
+  if (!SP.on || !synth || !hasVoices) return dt;
+  const busy = speaking();
+  let k = -1;
+  for (let i = 0; i < CUES.length; i++) if (!SP.done[i] && i !== SP.idx) { k = i; break; }
+  if (k < 0) return dt;
+  const ct = CUES[k][0];
+  if (busy) { const gap = ct - t; if (gap < 0.6) dt *= clamp(gap / 0.6); }
+  else if (ct <= t + dt) say(k, CUES[k][1]);
+  return dt;
+}
+if (synth) { loadVoices(); try { synth.addEventListener('voiceschanged', loadVoices); } catch (e) { synth.onvoiceschanged = loadVoices; } }
+else setNote('이 브라우저는 음성 읽기를 지원하지 않아요. 크롬에서 열어 주세요.');
+const segFills = [];
+for (let i = 0; i < 6; i++) { const s = document.createElement('div'); s.className = 'seg'; s.style.flexGrow = BOUNDS[i + 1] - BOUNDS[i]; const f = document.createElement('i'); s.appendChild(f); segsEl.appendChild(s); segFills.push(f); }
+const ICON_PLAY = '<path class="f" d="M8 5.5v13l11-6.5z"/>', ICON_PAUSE = '<rect class="f" x="6.5" y="5" width="4" height="14" rx="1"/><rect class="f" x="13.5" y="5" width="4" height="14" rx="1"/>';
+const ICON_SND = '<path class="f" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>';
+const ICON_MUTE = '<path class="f" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>';
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+function resize() {
+  if (fixedSize) return;
+  const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; dirty = true; }
+}
+function ui() {
+  playBtn.querySelector('svg').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+  playBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+  bigPlay.hidden = playing;
+  $('bigIcon').innerHTML = t >= DUR ? '<path d="M12 4a8 8 0 1 1-7.4 5h2.3A6 6 0 1 0 12 6v3L7.5 5 12 1z"/>' : '<path d="M8 5.5v13l11-6.5z"/>';
+  $('soundIcon').innerHTML = soundOn ? ICON_SND : ICON_MUTE;
+  $('soundBtn').setAttribute('aria-label', soundOn ? '효과음 끄기' : '효과음 켜기');
+  const nb = $('narrBtn'); nb.classList.toggle('on', SP.on); nb.setAttribute('aria-pressed', String(SP.on)); nb.setAttribute('aria-label', SP.on ? '내레이션 끄기' : '내레이션 켜기');
+}
+function progressUI() {
+  scrub.value = Math.round(t * 1000); timeEl.textContent = `${fmt(t)} / ${fmt(DUR)}`;
+  for (let i = 0; i < 6; i++) segFills[i].style.width = (clamp((t - BOUNDS[i]) / (BOUNDS[i + 1] - BOUNDS[i])) * 100) + '%';
+}
+function ensureAudio() {
+  if (!soundOn) return;
+  try {
+    if (!A) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) A = buildAudio(new AC()); }
+    if (A && A.ac.state === 'suspended') A.ac.resume().catch(() => {});
+    if (A) { A.master.gain.setTargetAtTime(0.85, A.ac.currentTime, 0.02); ducked = false; }
+  } catch (e) { A = null; }
+}
+function silence() { if (A) try { setCont(A, { eg: 0, ef: 40, tg: 0, tf: 196, dg: 0 }, 0, false); } catch (e) {} }
+function play() {
+  if (t >= DUR) { t = 0; resetCues(0); }
+  ensureAudio(); playing = true; last = performance.now();
+  if (SP.on && synth) { try { synth.cancel(); synth.resume(); } catch (e) {} narrationStep(0); }
+  ui();
+}
+function pause() { playing = false; silence(); stopSpeech(); ui(); }
+function toggle() { playing ? pause() : play(); }
+function seek(nt) { t = clamp(nt, 0, DUR); resetCues(t); dirty = true; progressUI(); if (t >= DUR && playing) pause(); else ui(); }
+let ducked = false;
+function duck(on) {
+  if (!A || !soundOn || on === ducked) return; ducked = on;
+  try { A.master.gain.setTargetAtTime(on ? 0.4 : 0.85, A.ac.currentTime, 0.15); } catch (e) {}
+}
+
+function loop(now) {
+  if (playing) {
+    let dt = Math.min(0.1, (now - last) / 1000); last = now;
+    dt = narrationStep(dt);
+    duck(SP.on && !!SP.utter);
+    const nt = Math.min(DUR, t + dt);
+    if (A && soundOn) {
+      try { for (const e of EV) if (e[0] > t && e[0] <= nt) playEv(A, e[1], A.ac.currentTime + 0.01); setCont(A, contState(nt), 0, false); } catch (e) {}
+    }
+    if (nt !== t) { t = nt; dirty = true; progressUI(); }
+    if (t >= DUR && !speaking()) pause();
+  }
+  resize();
+  if (dirty) { render(t); dirty = false; }
+  requestAnimationFrame(loop);
+}
+
+bigPlay.addEventListener('click', e => { e.stopPropagation(); play(); });
+$('stageWrap').addEventListener('click', toggle);
+playBtn.addEventListener('click', toggle);
+$('restartBtn').addEventListener('click', () => { seek(0); play(); });
+scrub.addEventListener('input', () => { seek(scrub.value / 1000); if (playing) silence(); });
+$('soundBtn').addEventListener('click', () => {
+  soundOn = !soundOn;
+  if (soundOn) ensureAudio(); else if (A) { silence(); A.master.gain.setTargetAtTime(0, A.ac.currentTime, 0.02); }
+  ui();
+});
+$('narrBtn').addEventListener('click', () => {
+  SP.on = !SP.on;
+  if (!SP.on) { stopSpeech(); duck(false); } else { resetCues(t); if (playing) narrationStep(0); }
+  ui();
+});
+$('setBtn').addEventListener('click', () => {
+  const p = $('panel'); p.hidden = !p.hidden; $('setBtn').setAttribute('aria-expanded', String(!p.hidden));
+  $('setBtn').classList.toggle('on', !p.hidden);
+  if (!p.hidden && synth) loadVoices();
+});
+$('voiceSel').addEventListener('change', e => {
+  const v = koVoices[+e.target.value]; if (v) { SP.voice = v; store.set('narr-voice', v.name); }
+});
+$('rateIn').value = SP.rate; $('rateOut').textContent = SP.rate.toFixed(2) + '×';
+$('rateIn').addEventListener('input', e => { SP.rate = +e.target.value; $('rateOut').textContent = SP.rate.toFixed(2) + '×'; store.set('narr-rate', SP.rate); });
+$('testBtn').addEventListener('click', () => {
+  if (!synth) return;
+  if (playing) pause();
+  stopSpeech(); say(-1, '위치를 미분하면, 속도가 나왔죠.');
+});
+$('fsBtn').addEventListener('click', () => {
+  const p = $('player');
+  try {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (p.requestFullscreen) p.requestFullscreen().catch(() => {});
+  } catch (e) {}
+});
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+  if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
+  else if (e.key === 'ArrowRight' && e.target !== scrub) seek(t + 5);
+  else if (e.key === 'ArrowLeft' && e.target !== scrub) seek(t - 5);
+});
+
+window.__motion = { render: x => render(x), DUR, setFixed: (w, h) => { fixedSize = true; cv.width = w; cv.height = h; }, offlineWav };
+ui(); progressUI(); requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>

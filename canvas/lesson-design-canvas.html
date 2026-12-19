@@ -156,6 +156,51 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
   footer{padding:2px;font-size:8.5px}
   .warn textarea{box-shadow:none}
 }
+
+/* 머리 띠와 큰 글씨 (2026-12-19, 스킬 넣는 법과 같은 느낌으로) */
+.intro{background:linear-gradient(120deg,var(--lav),var(--skyp) 55%,var(--mint));border-radius:22px;padding:20px 24px;margin-bottom:16px}
+.intro .sub{margin-bottom:0;color:#5E5874}
+@media screen{
+  body{font-size:17px}
+  header .logo{font-size:20px} header .save{font-size:14.5px}
+
+  h1{font-size:30px}
+  .sub{font-size:17.5px}
+  .pr{font-size:15.5px;padding:12px 16px;border-radius:16px} .pr b{font-size:17px}
+  .lab{font-size:14.5px}
+  .info input,.info textarea{font-size:16.5px}
+  .chip{font-size:15px}
+  .grid .h{font-size:16.5px} .grid .h small{font-size:13.5px}
+  .cell.st .nm{font-size:18px} .cell.st .tm{font-size:13.5px}
+  .cell textarea{font-size:16px} .cell.st textarea{font-size:15px}
+  .cell{transition:background-color .2s}
+  .cell:hover{background:#FBFAFF} .cell:focus-within{background:#F5F2FE}
+  details.example{font-size:16px}
+  .paste textarea{font-size:16px}
+  .note{font-size:15px} .msg{font-size:15.5px}
+  .p4 input{font-size:16.5px}
+  .gallery div{font-size:15.5px;border-radius:14px} .gallery b{font-size:17px}
+  .padcard>b{font-size:18.5px} .padsteps li{font-size:16.5px}
+  .stpad{font-size:14.5px}
+  textarea,input[type=text],input:not([type]){transition:border-color .15s,box-shadow .15s}
+  textarea:focus,input[type=text]:focus,input:not([type]):focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,126,216,.18);outline:none}
+}
+@media print{.intro{background:none!important;padding:0;margin:0 0 6px;border-radius:0}}
+/* ===== 손길 효과 (2026-12-19): 마우스를 올리면 살짝 떠오르고, 빛이 마우스를 따라와요. 동작 줄이기 설정과 인쇄에서는 꺼져요 ===== */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .pr,.gallery>div,.padsteps li{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease}
+  .pr:hover,.gallery>div:hover,.padsteps li:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(111,99,191,.15)}
+  .card,.padcard,details.example{position:relative;isolation:isolate}
+  .card::after,.padcard::after,details.example::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(139,126,216,.17),transparent 70%)}
+  .card:hover::after,.padcard:hover::after,details.example:hover::after{opacity:1}
+  .intro{background-size:220% 220%;background-position:0% 50%;transition:background-position 1.4s ease}
+  .intro:hover{background-position:100% 50%}
+  .n{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .padsteps li:hover .n{transform:scale(1.14) rotate(-7deg)}
+  .btn{transition:transform .15s ease,background-color .15s,box-shadow .15s}
+  .btn:hover,.stpad:hover{transform:translateY(-1px)}
+}
+@media print{.card::after,.padcard::after,details.example::after{display:none!important}.pr,.gallery>div,.padsteps li{transform:none!important}}
 </style>
 </head>
 <body>
@@ -176,8 +221,10 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
 </header>
 
 <main>
+  <section class="intro">
   <h1>AI 활용 수업 설계 캔버스</h1>
   <p class="sub">모둠 단원의 1~3차시를 다섯 단계로 나눠, 단계마다 <b>쓰는 AI</b>와 <b>협의한 것 · 생각할 틈 · 검증 방법</b>을 적어요. 단계 실습이 끝날 때마다 그 줄을 채우고, 오후 통합 시간에 완성해 갤러리 워크에 붙여요.</p>
+  </section>
 
   <div class="principles">
     <div class="pr c1"><b>① 만들기 전에 협의</b>AI에게 바로 만들어 달라고 하지 않고, 목표·학생·시간·기기를 먼저 정해 글로 주고받은 것</div>
@@ -560,6 +607,19 @@ document.getElementById('btnClear').addEventListener('click',()=>{
 });
 
 save();
+})();
+</script>
+<script>
+/* 손길 효과: 상자 안의 빛이 마우스를 따라와요 (2026-12-19) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var SEL='.card,.padcard,details.example',ev=null,raf=0;
+  function move(){raf=0;var t=ev.target,el=t&&t.closest?t.closest(SEL):null;
+    while(el){var r=el.getBoundingClientRect();
+      if(r.width&&r.height){el.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100).toFixed(1)+'%');el.style.setProperty('--my',((ev.clientY-r.top)/r.height*100).toFixed(1)+'%');}
+      el=el.parentElement?el.parentElement.closest(SEL):null;}
+  }
+  document.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;ev=e;if(!raf)raf=requestAnimationFrame(move);},{passive:true});
 })();
 </script>
 </body>

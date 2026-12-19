@@ -53,7 +53,35 @@ main{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:12px;font-size:15px;opacity:0;transition:.2s;pointer-events:none}
 .toast.on{opacity:1}
 .panel[hidden]{display:none}
-@media screen and (max-width:640px){body{font-size:15.5px}.card{padding:14px}.card table{font-size:13.5px}.tab{padding:7px 9px;font-size:14.5px}}
+/* 큰 글씨 (2026-12-19, 스킬 넣는 법과 같은 느낌으로). 화면에서만, 인쇄 크기는 그대로 */
+@media screen{
+ body{font-size:17.5px}
+ .logo{font-size:20px}.logo span{font-size:14.5px}
+ .top a.back{font-size:15.5px;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 14px;transition:background-color .2s}
+ .top a.back:hover{background:#fff}
+ .tab{font-size:17px;padding:9px 16px;flex:0 0 auto}
+ .card{padding:18px 22px;border-radius:18px;margin-bottom:16px}
+ .card h2{font-size:22px;margin-bottom:8px}
+ .card h3{font-size:19px}
+ .card h4{font-size:17px}
+ .card h5,.card h6{font-size:16px}
+ .card table{font-size:16px}
+ .card pre{font-size:15.5px}
+ .src{font-size:14.5px}
+ .btn{font-size:15.5px;padding:8px 15px}
+ .note{font-size:15.5px}
+ .toast{font-size:16px}
+}
+/* ===== 손길 효과 (2026-12-19): 마우스를 올리면 살짝 떠오르고, 빛이 마우스를 따라와요. 동작 줄이기 설정과 인쇄에서는 꺼져요 ===== */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card{position:relative;isolation:isolate}
+  .card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(139,126,216,.17),transparent 70%)}
+  .card:hover::after{opacity:1}
+  .btn{transition:transform .15s ease,background-color .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px)}
+}
+@media print{.card::after{display:none!important}}
+@media screen and (max-width:640px){body{font-size:16.5px}.card{padding:14px}.card table{font-size:14px}.tab{padding:7px 10px;font-size:15px}}
 @media print{
  @page{size:A4;margin:12mm}
  header,.btn,.toast,.noprint{display:none!important}
@@ -91,6 +119,15 @@ header{padding-bottom:0}
 .files{background:var(--mint);border-color:#CDEBDD}
 @media screen and (max-width:760px){.lead{grid-template-columns:1fr}.lead figure{max-width:300px;margin:0 auto}.faces{grid-template-columns:1fr}.marks{grid-template-columns:repeat(2,1fr)}}
 @media print{.lead{grid-template-columns:1fr 200px}}
+@media screen{.face{border-radius:16px}.face p{font-size:16px}.std{font-size:16px}.marks{font-size:16px}.say{font-size:16px}.lead figcaption{font-size:14.5px}.dept small{font-size:14px}.lead figure a{display:block;overflow:hidden;border-radius:12px}}
+/* ===== 손길 효과 (2026-12-19): 마우스를 올리면 살짝 떠오르고, 빛이 마우스를 따라와요. 동작 줄이기 설정과 인쇄에서는 꺼져요 ===== */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .face{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease}
+  .face:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(111,99,191,.15)}
+  .lead figure img{transition:transform .5s ease}
+  .lead figure a:hover img{transform:scale(1.04)}
+}
+@media print{.face{transform:none!important}}
 </style>
 </head>
 <body>
@@ -206,5 +243,18 @@ header{padding-bottom:0}
 </div>
 <p class="note" style="text-align:center;margin-top:20px">made by 강원고 지쌤</p>
 </main>
+<script>
+/* 손길 효과: 상자 안의 빛이 마우스를 따라와요 (2026-12-19) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var SEL='.card,.sec,.app,.dlt,.case,details.more',ev=null,raf=0;
+  function move(){raf=0;var t=ev.target,el=t&&t.closest?t.closest(SEL):null;
+    while(el){var r=el.getBoundingClientRect();
+      if(r.width&&r.height){el.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100).toFixed(1)+'%');el.style.setProperty('--my',((ev.clientY-r.top)/r.height*100).toFixed(1)+'%');}
+      el=el.parentElement?el.parentElement.closest(SEL):null;}
+  }
+  document.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;ev=e;if(!raf)raf=requestAnimationFrame(move);},{passive:true});
+})();
+</script>
 </body>
 </html>

@@ -124,7 +124,7 @@ details.info>summary::-webkit-details-marker{display:none}
 .rules span,.rules a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:15.5px;font-weight:700;color:var(--ink);text-decoration:none}
 .rules a:hover{border-color:var(--accent);color:var(--accent-d)}
 /* 단계 머리 */
-.hero{--h1:var(--lav);--h2:var(--skyp);background:linear-gradient(120deg,var(--h1),var(--h2));border-radius:22px;padding:18px 22px 18px;margin-bottom:18px}
+.hero{--h1:var(--lav);--h2:var(--skyp);background:linear-gradient(120deg,var(--h1),var(--h2) 55%,var(--h1));border-radius:22px;padding:18px 22px 18px;margin-bottom:18px}
 .panel[data-id=s0] .hero{--h1:var(--skyp);--h2:var(--lav)}
 .panel[data-id=s2] .hero{--h1:var(--butter);--h2:var(--peach)}
 .panel[data-id=s3] .hero{--h1:var(--skyp);--h2:var(--mint)}
@@ -228,6 +228,24 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
   .pr-only{display:block}
   footer{font-size:8.5px;padding:4px}
 }
+
+/* ===== 손길 효과 (2026-12-19): 마우스를 올리면 살짝 떠오르고, 빛이 마우스를 따라와요. 동작 줄이기 설정과 인쇄에서는 꺼져요 ===== */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .pc,.ladder .way,.road .rd{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease}
+  .pc:hover,.ladder .way:hover,.road .rd:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(111,99,191,.15)}
+  .step,.card,.ladder{position:relative;isolation:isolate}
+  .step::after,.card::after,.ladder::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(139,126,216,.17),transparent 70%)}
+  .step:hover::after,.card:hover::after,.ladder:hover::after{opacity:1}
+  .hero{background-size:220% 220%;background-position:0% 50%;transition:background-position 1.4s ease}
+  .hero:hover{background-position:100% 50%}
+  .ico{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .hero:hover .ico{transform:scale(1.14) rotate(-7deg)}
+  .btn{transition:transform .15s ease,background-color .15s,box-shadow .15s}
+  .btn:hover,.pick button:hover{transform:translateY(-1px)}
+  .rules span,.rules a{transition:border-color .2s,background-color .2s}
+  .rules span:hover{border-color:var(--accent);background:var(--lav)}
+}
+@media print{.step::after,.card::after,.ladder::after{display:none!important}.pc,.ladder .way,.road .rd{transform:none!important}}
 </style>
 </head>
 <body>
@@ -772,6 +790,19 @@ document.getElementById('btnClear').addEventListener('click',()=>{
   try{localStorage.removeItem(KEY);}catch(e){}location.reload();
 });
 save();
+})();
+</script>
+<script>
+/* 손길 효과: 상자 안의 빛이 마우스를 따라와요 (2026-12-19) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var SEL='.step,.card,.ladder',ev=null,raf=0;
+  function move(){raf=0;var t=ev.target,el=t&&t.closest?t.closest(SEL):null;
+    while(el){var r=el.getBoundingClientRect();
+      if(r.width&&r.height){el.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100).toFixed(1)+'%');el.style.setProperty('--my',((ev.clientY-r.top)/r.height*100).toFixed(1)+'%');}
+      el=el.parentElement?el.parentElement.closest(SEL):null;}
+  }
+  document.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;ev=e;if(!raf)raf=requestAnimationFrame(move);},{passive:true});
 })();
 </script>
 </body>

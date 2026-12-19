@@ -53,7 +53,35 @@ main{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:12px;font-size:15px;opacity:0;transition:.2s;pointer-events:none}
 .toast.on{opacity:1}
 .panel[hidden]{display:none}
-@media screen and (max-width:640px){body{font-size:15.5px}.card{padding:14px}.card table{font-size:13.5px}.tab{padding:7px 9px;font-size:14.5px}}
+/* 큰 글씨 (2026-12-19, 스킬 넣는 법과 같은 느낌으로). 화면에서만, 인쇄 크기는 그대로 */
+@media screen{
+ body{font-size:17.5px}
+ .logo{font-size:20px}.logo span{font-size:14.5px}
+ .top a.back{font-size:15.5px;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 14px;transition:background-color .2s}
+ .top a.back:hover{background:#fff}
+ .tab{font-size:17px;padding:9px 16px;flex:0 0 auto}
+ .card{padding:18px 22px;border-radius:18px;margin-bottom:16px}
+ .card h2{font-size:22px;margin-bottom:8px}
+ .card h3{font-size:19px}
+ .card h4{font-size:17px}
+ .card h5,.card h6{font-size:16px}
+ .card table{font-size:16px}
+ .card pre{font-size:15.5px}
+ .src{font-size:14.5px}
+ .btn{font-size:15.5px;padding:8px 15px}
+ .note{font-size:15.5px}
+ .toast{font-size:16px}
+}
+/* ===== 손길 효과 (2026-12-19): 마우스를 올리면 살짝 떠오르고, 빛이 마우스를 따라와요. 동작 줄이기 설정과 인쇄에서는 꺼져요 ===== */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card{position:relative;isolation:isolate}
+  .card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(139,126,216,.17),transparent 70%)}
+  .card:hover::after{opacity:1}
+  .btn{transition:transform .15s ease,background-color .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px)}
+}
+@media print{.card::after{display:none!important}}
+@media screen and (max-width:640px){body{font-size:16.5px}.card{padding:14px}.card table{font-size:14px}.tab{padding:7px 10px;font-size:15px}}
 @media print{
  @page{size:A4;margin:12mm}
  header,.btn,.toast,.noprint{display:none!important}
@@ -64,71 +92,117 @@ main{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
  h2,h3,h4{break-after:avoid}
 }
 
-.hero{background:linear-gradient(120deg,var(--lav),var(--skyp));border-radius:20px;padding:22px 24px;margin-bottom:16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.hero h1{font-size:26px;letter-spacing:-.5px;line-height:1.3}
-.hero p{color:var(--ink);margin-top:6px}
-.hero .three{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.hero .three span{background:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14.5px}
-.hero .qr{margin-left:auto;text-align:center;font-size:13px;color:var(--muted)}
-.hero .qr svg{width:150px;height:150px;background:#fff;border-radius:12px;padding:6px;display:block}
+main{max-width:1080px}
+mark{background:linear-gradient(transparent 56%,#FFE27A 56%);color:inherit;font-weight:800;padding:0 2px}
+.hero{background:linear-gradient(120deg,var(--lav),var(--skyp) 55%,var(--mint));border-radius:22px;padding:24px 26px;margin-bottom:18px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:30px;letter-spacing:-.5px;line-height:1.3}
+.hero p{color:var(--ink);margin-top:8px;font-size:19px}
+.hero .three{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hero .three span{background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px;box-shadow:0 3px 12px rgba(63,58,82,.06)}
+.hero .qr{margin-left:auto;text-align:center;font-size:14px;color:var(--muted)}
+.hero .qr svg{width:150px;height:150px;background:#fff;border-radius:14px;padding:6px;display:block}
+.sec{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:18px}
+.sec>h2{font-size:23px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.sec>h2 .em{width:40px;height:40px;border-radius:50%;background:var(--lav);display:grid;place-items:center;font-size:20px;flex:0 0 auto}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.app{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 3px 14px rgba(139,126,216,.06);transition:.15s}
-.app:hover{border-color:var(--accent);transform:translateY(-2px)}
-.app b{font-size:17px;display:block}
-.app .when{font-size:13.5px;color:var(--accent-d);font-weight:700}
-.app p{font-size:14.5px;color:var(--muted);margin-top:4px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.duo .sec{margin-bottom:18px}
+.app,.dlt,.case,.rule{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.app .ic,.dlt .ic,.case .ic,.rule .ic{font-size:32px;line-height:1.1;flex:0 0 auto}
+.app b{font-size:19px;display:block;line-height:1.35}
+.app .when{display:inline-block;font-size:14px;background:var(--lav);color:var(--accent-d);font-weight:800;border-radius:999px;padding:1px 10px;margin-bottom:5px}
+.app p{font-size:16px;color:var(--muted);margin-top:4px;line-height:1.55}
+.app:hover,.dlt:hover,.case:hover{border-color:var(--accent)}
 .app.warn{background:var(--peach);border-color:#F4D3C4}
-.dl li{margin:6px 0}
-h2.sec{font-size:18px;margin:22px 0 10px}
-.card ul.cases{list-style:none;margin-left:0}
-.card ul.cases li{padding:6px 0;border-bottom:1px dashed var(--line)}
-@media screen and (max-width:760px){.grid{grid-template-columns:1fr}.hero .qr{margin-left:0}}
+.app.warn .when{background:#fff;color:var(--coral-d)}
+.app.warn p{color:#7A6A70}
+.tip{margin-top:12px;background:var(--butter);border-radius:14px;padding:10px 14px;font-size:16px}
+.dlg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.dlt b{display:block;font-size:18px;color:var(--accent-d)}
+.dlt small{display:block;color:var(--muted);font-size:14px}
+.dlt .d{display:block;font-size:15.5px;margin-top:2px;line-height:1.5}
+.dlt.go{background:var(--skyp);border-color:#CFE2F3}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.case .ic{font-size:27px}
+.case b{display:block;font-size:17.5px;color:var(--accent-d)}
+.case b small{font-weight:400;color:var(--muted)}
+.case .d{display:block;font-size:15px;color:var(--muted);line-height:1.5}
+.rules3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rule{background:#FCFBFE;font-size:16px;line-height:1.55}
+.rule .ic{font-size:26px}
+.rule b{display:block;font-size:17px}
+@media screen and (max-width:760px){.grid,.dlg,.rules3,.duo{grid-template-columns:1fr}.duo{gap:0}.hero .qr{margin-left:0}.hero h1{font-size:24px}.hero p{font-size:17px}.sec{padding:16px}.sec>h2{font-size:20px}}
+@media print{.hero{background:none;padding:0;margin-bottom:8px}.hero h1{font-size:20pt}.hero p{font-size:12pt}.hero .qr svg{width:110px;height:110px}mark{background:none}.sec{break-inside:avoid;padding:10px 14px;margin-bottom:10px;border-radius:12px}.sec>h2{font-size:14pt;margin-bottom:6px}.sec>h2 .em{width:28px;height:28px;font-size:14px}.app,.dlt,.case,.rule{padding:8px 10px;gap:8px}.app .ic,.dlt .ic,.case .ic,.rule .ic{font-size:20px}.app b,.dlt b{font-size:12.5pt}.app p,.dlt .d,.case .d,.rule{font-size:10pt}.case b,.rule b{font-size:11.5pt}.tip{font-size:10pt;padding:6px 10px}}
+/* ===== 손길 효과 (2026-12-19): 마우스를 올리면 살짝 떠오르고, 빛이 마우스를 따라와요. 동작 줄이기 설정과 인쇄에서는 꺼져요 ===== */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .app,.dlt,.case,.rule{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease}
+  .app:hover,.dlt:hover,.case:hover,.rule:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(111,99,191,.15)}
+  .sec,.app,.dlt,.case{position:relative;isolation:isolate}
+  .sec::after,.app::after,.dlt::after,.case::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(139,126,216,.17),transparent 70%)}
+  .sec:hover::after,.app:hover::after,.dlt:hover::after,.case:hover::after{opacity:1}
+  .hero{background-size:220% 220%;background-position:0% 50%;transition:background-position 1.4s ease}
+  .hero:hover{background-position:100% 50%}
+  .ic,.ic,.ic,.ic,h2 .em{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .app:hover .ic,.dlt:hover .ic,.case:hover .ic,.rule:hover .ic,.sec:hover h2 .em{transform:scale(1.14) rotate(-7deg)}
+}
+@media print{.sec::after,.app::after,.dlt::after,.case::after{display:none!important}.app,.dlt,.case,.rule{transform:none!important}}
 </style>
 </head>
 <body>
 <main>
 <section class="hero"><div><h1>AI를 활용한 수학 수업설계 연수<br>자료 모음</h1>
 <p>중등수학 1정 연수 · 수업 설계, 준비, 실행, 평가, 성찰</p>
-<div class="three"><span>만들기 전에 협의</span><span>답 대신 생각할 틈</span><span>만든 뒤에 검증</span></div></div>
+<div class="three"><span>🤝 만들기 전에 협의</span><span>🧩 답 대신 생각할 틈</span><span>🔍 만든 뒤에 검증</span></div></div>
 <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 296" class="segno"><path transform="scale(8)" class="qrline" stroke="#3f3a52" d="M2 2.5h7m1 0h1m1 0h2m6 0h3m1 0h3m1 0h7m-33 1h1m5 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h4m1 0h3m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m2 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h1m5 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h1m1 0h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h2m1 0h4m1 0h1m3 0h1m-24 1h1m1 0h2m1 0h3m6 0h4m3 0h2m3 0h1m2 0h1m1 0h2m-32 1h1m3 0h1m1 0h3m2 0h2m2 0h5m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h3m2 0h2m2 0h3m1 0h1m2 0h1m1 0h1m2 0h4m1 0h4m1 0h2m-32 1h2m1 0h1m3 0h1m2 0h1m5 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m-32 1h1m2 0h5m2 0h2m1 0h3m5 0h1m1 0h2m1 0h3m1 0h2m-33 1h1m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m5 0h1m3 0h1m2 0h1m2 0h2m-31 1h6m10 0h3m2 0h1m3 0h4m-28 1h2m1 0h1m2 0h6m1 0h1m2 0h1m2 0h1m1 0h4m1 0h3m-29 1h1m2 0h4m2 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3m-28 1h3m1 0h1m1 0h2m4 0h1m4 0h2m1 0h4m1 0h2m1 0h2m-30 1h2m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-31 1h1m2 0h1m1 0h1m3 0h3m1 0h1m3 0h4m1 0h1m2 0h2m1 0h1m2 0h1m-28 1h1m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m1 0h1m1 0h3m3 0h2m1 0h1m-33 1h1m1 0h1m2 0h1m1 0h1m5 0h4m4 0h1m1 0h1m2 0h2m2 0h1m1 0h1m-31 1h1m3 0h1m1 0h5m1 0h2m2 0h1m4 0h1m7 0h2m-32 1h1m3 0h1m2 0h8m2 0h1m1 0h1m3 0h1m4 0h1m1 0h2m-33 1h1m1 0h1m1 0h4m1 0h5m3 0h1m1 0h1m4 0h6m-22 1h6m1 0h2m2 0h1m1 0h4m3 0h2m-30 1h7m1 0h1m1 0h2m1 0h2m1 0h6m1 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m3 0h5m1 0h2m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h13m1 0h1m-31 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m4 0h3m2 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h3m1 0h1m1 0h2m2 0h4m2 0h1m-31 1h1m5 0h1m2 0h1m1 0h1m1 0h2m2 0h3m4 0h2m1 0h2m3 0h1m-33 1h7m1 0h1m2 0h3m3 0h3m1 0h3m4 0h1m1 0h1"/></svg>
 이 페이지</div></section>
 
-<h2 class="sec">오늘 쓰는 웹앱</h2>
+<section class="sec"><h2><span class="em">🖥️</span>오늘 쓰는 웹앱</h2>
 <div class="grid">
-<a class="app" href="worksheets/practice-workbook.html"><span class="when">하루 종일</span><b>실습지 · 프롬프트 카드</b><p>단계마다 협의 → 만들기 → 검증. 카드를 눌러 복사해 AI에 붙여 넣어요.</p></a>
-<a class="app" href="canvas/lesson-design-canvas.html"><span class="when">모둠 결과물</span><b>수업 설계 캔버스</b><p>1~3차시를 다섯 단계 칸에 정리해요. 스킬이 준 '캔버스 한 줄'을 붙여 넣으면 칸이 채워져요.</p></a>
-<a class="app" href="kpt-board/kpt-reflection-board.html"><span class="when">⑤ 성찰</span><b>KPT 성찰 보드</b><p>K 잘 된 것, P AI가 틀린 순간, T 나의 네 번째 원칙.</p></a>
+<a class="app" href="worksheets/practice-workbook.html"><span class="ic">📝</span><div><span class="when">하루 종일</span><b>실습지 · 프롬프트 카드</b><p>단계마다 협의 → 만들기 → 검증. 카드를 눌러 복사해 AI에 붙여 넣어요.</p></div></a>
+<a class="app" href="canvas/lesson-design-canvas.html"><span class="ic">🧭</span><div><span class="when">모둠 결과물</span><b>수업 설계 캔버스</b><p>1~3차시를 다섯 단계 칸에 정리해요. 스킬이 준 '캔버스 한 줄'을 붙여 넣으면 칸이 채워져요.</p></div></a>
+<a class="app" href="kpt-board/kpt-reflection-board.html"><span class="ic">🪞</span><div><span class="when">⑤ 성찰</span><b>KPT 성찰 보드</b><p>K 잘 된 것, P AI가 틀린 순간, T 나의 네 번째 원칙.</p></div></a>
 </div>
-<p class="note" style="margin-top:8px">적은 내용은 지금 쓰는 브라우저에만 저장돼요. 컴퓨터실 PC라면 끝날 때 파일로 저장하거나 인쇄해서 챙기세요.</p>
+<p class="tip">💾 적은 내용은 <mark>지금 쓰는 브라우저에만 저장</mark>돼요. 컴퓨터실 PC라면 끝날 때 파일로 저장하거나 인쇄해서 챙기세요.</p>
+</section>
 
-<h2 class="sec">내려받기</h2>
-<div class="card"><ul class="dl">
-<li><a href="downloads/math-ai-skills-5.zip"><b>스킬 5종 묶음</b></a> <span class="note">math-ai-skills-5.zip · 68KB · 설계·발문·문항·웹툰·프롬프트 검증 도우미, 넣는 법 포함</span></li>
-<li><a href="downloads/math-ai-chat-md-5.zip"><b>설치 없이 쓰는 md 5종</b></a> <span class="note">math-ai-chat-md-5.zip · 30KB · 대화창에 첨부해서 써요</span></li>
-<li><a href="downloads/math-ai-practice-pack.zip"><b>실습 웹앱 묶음</b></a> <span class="note">math-ai-practice-pack.zip · 42KB · 위 웹앱 세 개를 내 컴퓨터에서 열 때, 압축을 풀어 폴더째 열기</span></li>
-<li><a href="install-guide.html"><b>스킬 넣는 법</b></a> <span class="note">Claude · Gemini · ChatGPT별 순서와 시험해 볼 말</span></li>
-</ul></div>
-
-<h2 class="sec">① 설계 예시</h2>
-<div class="grid" style="grid-template-columns:1fr">
-<a class="app" href="project-2040.html"><span class="when">① 설계 · 미적분Ⅰ 모둠 프로젝트 5차시</span><b>2040 춘천 도시개발본부</b><p>같은 함수 꼴을 두 상황으로 나눈 네 부서 여덟 팀. 계산 전 예상, 3단 힌트 카드, 카드 4장 중 한 장만 통과하는 설계를 흐름과 쓰는 법으로 정리했어요.</p></a>
+<section class="sec"><h2><span class="em">⬇️</span>내려받기</h2>
+<div class="dlg">
+<a class="dlt" href="downloads/math-ai-skills-5.zip"><span class="ic">🧰</span><span><b>스킬 5종 묶음</b><small>math-ai-skills-5.zip · 68KB</small><span class="d">설계·발문·문항·웹툰·프롬프트 검증 도우미, 넣는 법 포함</span></span></a>
+<a class="dlt" href="downloads/math-ai-chat-md-5.zip"><span class="ic">📎</span><span><b>설치 없이 쓰는 md 5종</b><small>math-ai-chat-md-5.zip · 30KB</small><span class="d">대화창에 첨부해서 써요</span></span></a>
+<a class="dlt" href="downloads/math-ai-practice-pack.zip"><span class="ic">🗂️</span><span><b>실습 웹앱 묶음</b><small>math-ai-practice-pack.zip · 45KB</small><span class="d">위 웹앱 세 개를 내 컴퓨터에서 열 때, 압축을 풀어 폴더째 열기</span></span></a>
+<a class="dlt go" href="install-guide.html"><span class="ic">📖</span><span><b>스킬 넣는 법</b><small>웹페이지</small><span class="d">Claude · Gemini · ChatGPT별 순서와 시험해 볼 말</span></span></a>
 </div>
+</section>
 
-<h2 class="sec">AI 접속이 막혔을 때</h2>
-<div class="grid" style="grid-template-columns:1fr">
-<a class="app warn" href="backup-results.html"><span class="when">백업</span><b>미리 만든 결과물</b><p>로그인이 안 되거나 AI 사이트가 막혀도 실습을 이어 가요. 단계마다 스킬의 결과물이 있고, 그걸로 검증을 해요.</p></a>
+<section class="sec"><h2><span class="em">🛟</span>AI 접속이 막혔을 때</h2>
+<a class="app warn" href="backup-results.html"><span class="ic">📦</span><div><span class="when">백업</span><b>미리 만든 결과물</b><p>로그인이 안 되거나 AI 사이트가 막혀도 실습을 이어 가요. 단계마다 스킬의 결과물이 있고, 그걸로 검증을 해요.</p></div></a>
+</section>
+
+<section class="sec"><h2><span class="em">👀</span>사례 둘러보기</h2>
+<div class="cases"><a class="case" href="project-2040.html"><span class="ic">🏙️</span><span><b>2040 춘천 도시개발본부</b><span class="d">① 설계 예시 · 미적분Ⅰ 모둠 프로젝트 5차시</span></span></a><a class="case" href="https://isjee2010-cell.github.io/ai-math-lecture/" target="_blank" rel="noopener"><span class="ic">🎤</span><span><b>특강 발표 화면 43장 <small>↗</small></b><span class="d">답은 AI도 준다, 생각할 틈은 교사가 만든다</span></span></a><a class="case" href="https://isjee2010-cell.github.io/question-jinggeomdari/" target="_blank" rel="noopener"><span class="ic">🪜</span><span><b>질문 징검다리 <small>↗</small></b><span class="d">성취기준별 발문 웹앱 (② 준비: 발문 카드)</span></span></a><a class="case" href="https://eastern-sailboat-3d6.notion.site/3ce26a9f3cfc80ddb995e98bf62d0ed9" target="_blank" rel="noopener"><span class="ic">🖍️</span><span><b>수업 도입 웹툰 <small>↗</small></b><span class="d">② 준비: 도입 웹툰 28편 (노션)</span></span></a><a class="case" href="https://isjee2010-cell.github.io/calculus1-simul/" target="_blank" rel="noopener"><span class="ic">📈</span><span><b>미적분Ⅰ 수업 시뮬레이터 모음 <small>↗</small></b><span class="d">② 준비: 시뮬레이터</span></span></a><a class="case" href="motion-graphics.html"><span class="ic">🎞️</span><span><b>모션그래픽 수업 영상</b><span class="d">② 준비 · 미적분Ⅰ 도입·정리 영상 4편</span></span></a><a class="case" href="https://isjee2010-cell.github.io/space-vector-book/" target="_blank" rel="noopener"><span class="ic">🧊</span><span><b>화살표로 읽는 공간 <small>↗</small></b><span class="d">공간벡터 단원 (② 준비: 시뮬레이터)</span></span></a><a class="case" href="https://kanggo-matrix.netlify.app/" target="_blank" rel="noopener"><span class="ic">🖼️</span><span><b>행렬 시뮬레이터 <small>↗</small></b><span class="d">사진을 행렬로 (② 준비)</span></span></a><a class="case" href="https://isjee2010-cell.github.io/counting-guide/" target="_blank" rel="noopener"><span class="ic">🎲</span><span><b>경우의 수 개념 가이드 <small>↗</small></b><span class="d">학생 되어 보기 (13:00)</span></span></a></div>
+</section>
+
+<section class="sec"><h2><span class="em">🙏</span>지켜 주세요</h2>
+<div class="rules3">
+<div class="rule"><span class="ic">🙈</span><span><b>학생 정보는 AI에 넣지 않아요</b>이름, 학번, 성적, 사진은 빼요. 채점 연습은 가상 답안으로 해요.</span></div>
+<div class="rule"><span class="ic">🚫</span><span><b>지도서·교과서 PDF는 올리지 않아요</b>공개된 교육과정·성취기준 문서와 내가 쓴 정리 노트만 써요.</span></div>
+<div class="rule"><span class="ic">🔒</span><span><b>컴퓨터실 PC는 시크릿 창으로</b>끝나면 로그아웃하고, 내려받은 파일을 지워요.</span></div>
 </div>
-
-<h2 class="sec">사례 둘러보기</h2>
-<div class="card"><ul class="cases"><li><a href="https://isjee2010-cell.github.io/ai-math-lecture/" target="_blank" rel="noopener"><b>특강 발표 화면 43장</b></a> <span class="note">답은 AI도 준다, 생각할 틈은 교사가 만든다</span></li><li><a href="https://isjee2010-cell.github.io/question-jinggeomdari/" target="_blank" rel="noopener"><b>질문 징검다리</b></a> <span class="note">성취기준별 발문 웹앱 (② 준비: 발문 카드)</span></li><li><a href="https://isjee2010-cell.github.io/calculus1-simul/" target="_blank" rel="noopener"><b>미적분Ⅰ 수업 시뮬레이터 모음</b></a> <span class="note">② 준비: 시뮬레이터</span></li><li><a href="https://isjee2010-cell.github.io/space-vector-book/" target="_blank" rel="noopener"><b>화살표로 읽는 공간</b></a> <span class="note">공간벡터 단원 (② 준비: 시뮬레이터)</span></li><li><a href="https://kanggo-matrix.netlify.app/" target="_blank" rel="noopener"><b>행렬 시뮬레이터</b></a> <span class="note">사진을 행렬로 (② 준비)</span></li><li><a href="https://isjee2010-cell.github.io/counting-guide/" target="_blank" rel="noopener"><b>경우의 수 개념 가이드</b></a> <span class="note">학생 되어 보기 (13:00)</span></li></ul></div>
-
-<h2 class="sec">지켜 주세요</h2>
-<div class="card"><ul>
-<li>학생 이름, 학번, 성적, 사진은 AI에 넣지 않아요. 채점 연습은 가상 답안으로 해요.</li>
-<li>지도서·교과서 PDF는 올리지 않아요. 공개된 교육과정·성취기준 문서와 내가 쓴 정리 노트만 써요.</li>
-<li>컴퓨터실 PC라면 시크릿 창에서 로그인하고, 끝나면 로그아웃하고 내려받은 파일을 지워요.</li>
-</ul></div>
+</section>
 <p class="note" style="text-align:center;margin-top:20px">made by 강원고 지쌤</p>
 </main>
+<script>
+/* 손길 효과: 상자 안의 빛이 마우스를 따라와요 (2026-12-19) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var SEL='.card,.sec,.app,.dlt,.case,details.more',ev=null,raf=0;
+  function move(){raf=0;var t=ev.target,el=t&&t.closest?t.closest(SEL):null;
+    while(el){var r=el.getBoundingClientRect();
+      if(r.width&&r.height){el.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100).toFixed(1)+'%');el.style.setProperty('--my',((ev.clientY-r.top)/r.height*100).toFixed(1)+'%');}
+      el=el.parentElement?el.parentElement.closest(SEL):null;}
+  }
+  document.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;ev=e;if(!raf)raf=requestAnimationFrame(move);},{passive:true});
+})();
+</script>
 </body>
 </html>

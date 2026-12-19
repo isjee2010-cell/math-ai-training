@@ -97,6 +97,45 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:24px}
 @media(max-width:600px){.who{grid-template-columns:1fr}main{padding:18px 12px 50px}h1{font-size:25px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{header,.btn,.chip,details.example{display:none!important}.kpt{grid-template-columns:1fr 1fr 1fr}}
+
+/* 머리 띠와 큰 글씨 (2026-12-19, 스킬 넣는 법과 같은 느낌으로) */
+.intro{background:linear-gradient(120deg,var(--lav),var(--peach) 55%,var(--mint));border-radius:22px;padding:20px 24px;margin-bottom:18px}
+.intro .badge{background:#fff}
+.intro .sub{margin-bottom:0;color:#5E5874}
+@media screen{
+  header .logo{font-size:20px} header .save{font-size:14.5px}
+  .sub{font-size:17.5px}
+  .badge{font-size:15px}
+  .chip{font-size:15px}
+  .who label,.kcol label,.lab{font-size:14.5px}
+  .who input{font-size:16.5px}
+  .kcol{border-radius:18px}
+  .kcol h3{font-size:20px;padding:12px 16px} .kcol h3 small{font-size:15px}
+  .kcol textarea{font-size:16.5px}
+  .evhead{font-size:14px}
+  details.example{font-size:16.5px} details.example dl{font-size:16px}
+  .out .pane h4{font-size:16.5px}
+  .note{font-size:15px}
+  textarea,input[type=text],input:not([type]){transition:border-color .15s,box-shadow .15s}
+  textarea:focus,input[type=text]:focus,input:not([type]):focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,126,216,.18);outline:none}
+}
+@media print{.intro{background:none!important;padding:0;margin:0 0 8px;border-radius:0}}
+/* ===== 손길 효과 (2026-12-19): 마우스를 올리면 살짝 떠오르고, 빛이 마우스를 따라와요. 동작 줄이기 설정과 인쇄에서는 꺼져요 ===== */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card,.kcol,details.example{position:relative;isolation:isolate}
+  .card::after,.kcol::after,details.example::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(139,126,216,.17),transparent 70%)}
+  .card:hover::after,.kcol:hover::after,details.example:hover::after{opacity:1}
+  .intro{background-size:220% 220%;background-position:0% 50%;transition:background-position 1.4s ease}
+  .intro:hover{background-position:100% 50%}
+  .badge{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .intro:hover .badge{transform:scale(1.14) rotate(-7deg)}
+  .btn{transition:transform .15s ease,background-color .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .kcol{transition:box-shadow .2s}
+  .kcol:hover{box-shadow:0 10px 24px rgba(111,99,191,.12)}
+  .kcol.warn:hover{box-shadow:0 0 0 3px var(--coral)}
+}
+@media print{.card::after,.kcol::after,details.example::after{display:none!important}}
 </style>
 </head>
 <body>
@@ -107,10 +146,12 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:24px}
 </header>
 
 <main>
+  <section class="intro">
   <span class="badge">⑤ 성찰</span>
   <h1>오늘 AI와 일한 하루, 근거를 붙여 돌아보기</h1>
   <p class="sub">약속 하나: 모든 칸에 근거를 붙입니다. <b>'느낌상'은 오늘 금지어입니다.</b><br>
   근거는 오늘 만든 것에서 가져옵니다. 캔버스 칸, 점검 결과 표, AI가 한 말 한 줄, 직접 풀어 본 결과, 모둠원 의견.</p>
+  </section>
 
   <details class="example">
     <summary>강사의 KPT 한 장 보기 (예시)</summary>
@@ -431,6 +472,19 @@ $('btnClear').onclick=()=>{
 load();
 document.querySelectorAll('[data-single]').forEach(box=>syncSingle(box,box.dataset.single));
 syncHow(); renderTray('K'); renderTray('P');
+</script>
+<script>
+/* 손길 효과: 상자 안의 빛이 마우스를 따라와요 (2026-12-19) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var SEL='.card,.kcol,details.example',ev=null,raf=0;
+  function move(){raf=0;var t=ev.target,el=t&&t.closest?t.closest(SEL):null;
+    while(el){var r=el.getBoundingClientRect();
+      if(r.width&&r.height){el.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100).toFixed(1)+'%');el.style.setProperty('--my',((ev.clientY-r.top)/r.height*100).toFixed(1)+'%');}
+      el=el.parentElement?el.parentElement.closest(SEL):null;}
+  }
+  document.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;ev=e;if(!raf)raf=requestAnimationFrame(move);},{passive:true});
+})();
 </script>
 </body>
 </html>
