@@ -136,6 +136,11 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:24px}
   .kcol.warn:hover{box-shadow:0 0 0 3px var(--coral)}
 }
 @media print{.card::after,.kcol::after,details.example::after{display:none!important}}
+
+/* 자료 모음으로 돌아가기 (2026-12-19): 머리 띠 오른쪽 끝. 자료 모음 탭이 열려 있으면 그 탭으로 가요. 인쇄에서는 머리 띠째 숨어요 */
+a.hub-back{flex:0 0 auto;font-size:15px;font-weight:700;color:var(--accent-d);text-decoration:none;background:rgba(255,255,255,.75);border-radius:999px;padding:5px 14px;white-space:nowrap;transition:background-color .2s}
+a.hub-back:hover{background:#fff}
+@media screen and (max-width:600px){header>.logo{flex:1 0 calc(100% - 115px)}header>.logo span{display:block;margin-left:0;font-size:13px;word-break:keep-all}header>.save{order:2}a.hub-back{padding:4px 11px}a.hub-back .hb-l{display:none}}
 </style>
 </head>
 <body>
@@ -143,6 +148,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding:24px}
 <header>
   <div class="logo">🪞 KPT 성찰 보드<span>AI를 활용한 수학 수업 설계 · 중등수학 1정 연수</span></div>
   <div class="save" id="saveMsg" aria-live="polite">입력은 이 브라우저에 자동 저장됩니다</div>
+    <a class="hub-back" id="hubBack" href="../" target="math-ai-hub" title="연수 자료 모음 탭으로 돌아가요">← <span class="hb-l">연수 </span>자료 모음</a>
 </header>
 
 <main>
@@ -485,6 +491,10 @@ syncHow(); renderTray('K'); renderTray('P');
   }
   document.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;ev=e;if(!raf)raf=requestAnimationFrame(move);},{passive:true});
 })();
+</script>
+<script>
+/* 자료 모음 돌아가기: 내려받은 묶음을 파일로 열었을 때는 공개 자료 모음으로 (2026-12-19) */
+(function(){var a=document.getElementById('hubBack');if(a&&location.protocol==='file:')a.href='https://isjee2010-cell.github.io/math-ai-training/';})();
 </script>
 </body>
 </html>
