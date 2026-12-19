@@ -246,12 +246,20 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
   .rules span:hover{border-color:var(--accent);background:var(--lav)}
 }
 @media print{.step::after,.card::after,.ladder::after{display:none!important}.pc,.ladder .way,.road .rd{transform:none!important}}
+
+/* 자료 모음으로 돌아가기 (2026-12-19): 머리 띠 오른쪽 끝. 자료 모음 탭이 열려 있으면 그 탭으로 가요. 인쇄에서는 머리 띠째 숨어요 */
+a.hub-back{flex:0 0 auto;font-size:15px;font-weight:700;color:var(--accent-d);text-decoration:none;background:rgba(255,255,255,.75);border-radius:999px;padding:5px 14px;white-space:nowrap;margin-left:auto;transition:background-color .2s}
+a.hub-back:hover{background:#fff}
+@media screen and (max-width:1179px){.top>.logo{flex:1 0 calc(100% - 200px)}.top>.save{margin-left:0}}
+@media screen and (min-width:1180px){a.hub-back{order:9;margin-left:0}}
+@media screen and (max-width:600px){.top>.logo{flex-basis:calc(100% - 115px)}.top>.logo span{display:block;margin-left:0;font-size:13px;word-break:keep-all}a.hub-back{padding:4px 11px}a.hub-back .hb-l{display:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
     <div class="logo">📝 실습지와 프롬프트 카드<span>협의 → 만들기 → 검증</span></div>
+    <a class="hub-back" id="hubBack" href="../" target="math-ai-hub" title="연수 자료 모음 탭으로 돌아가요">← <span class="hb-l">연수 </span>자료 모음</a>
     <div class="save" id="saveState" aria-live="polite">자동 저장</div>
     <div class="zoom no-print" role="group" aria-label="글자 크기">
       <button class="btn quiet" id="zOut" type="button" aria-label="글자 작게">가−</button><span id="zVal">100%</span><button class="btn quiet" id="zIn" type="button" aria-label="글자 크게">가+</button>
@@ -274,7 +282,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
     <span title="공개된 교육과정 문서의 성취기준을 그대로 씁니다">🚫 지도서·교과서 PDF 올리지 않기</span>
     <span title="이름·학번·실제 답안 대신 가상 자료를 씁니다">🙈 학생 개인정보 넣지 않기</span>
     <span title="그래프 수치, 식, 문항의 답은 손으로 다시 확인합니다">✍️ 정확해야 할 곳은 교사가</span>
-    <a href="../canvas/lesson-design-canvas.html" target="_blank" rel="noopener" title="도우미가 준 '캔버스 한 줄'은 수업 설계 캔버스에 붙여 넣습니다">🧷 캔버스 한 줄은 캔버스로 ↗</a>
+    <a href="../canvas/lesson-design-canvas.html" target="math-ai-canvas" title="도우미가 준 '캔버스 한 줄'은 수업 설계 캔버스에 붙여 넣습니다">🧷 캔버스 한 줄은 캔버스로 ↗</a>
   </div>
   <div class="ladder" role="note">
     <div class="lhead"><b>🪜 카드가 왜 셋일까요?</b> AI를 써 본 정도와 준비한 도구가 저마다 달라서, <mark>같은 일을 세 가지 길</mark>로 나눴어요. 하나만 골라 쓰면 돼요.</div>
@@ -671,7 +679,7 @@ STAGES.forEach((s,si)=>{
     box.appendChild(el('h3',null,esc(stp.k)+' <small>'+stp.min+'분</small>'));
     const body=el('div','sbody');const L=el('div');const R=el('div','cards');const WIDE=el('div','wide');
     if(stp.todo){const ul=el('ul','todo');stp.todo.forEach(t=>ul.appendChild(el('li',null,esc(t))));L.appendChild(ul);}
-    if(stp.links){const d=el('p','no-print');stp.links.forEach(([t,h])=>{const a=el('a','btn ghost',esc(t));a.href=h;a.target='_blank';a.rel='noopener';a.style.marginRight='6px';a.style.display='inline-block';a.style.marginBottom='8px';d.appendChild(a);});L.appendChild(d);}
+    if(stp.links){const d=el('p','no-print');stp.links.forEach(([t,h])=>{const a=el('a','btn ghost',esc(t));a.href=h;a.target=/canvas/.test(h)?'math-ai-canvas':/kpt-board/.test(h)?'math-ai-kpt':'_blank';if(a.target==='_blank')a.rel='noopener';a.style.marginRight='6px';a.style.display='inline-block';a.style.marginBottom='8px';d.appendChild(a);});L.appendChild(d);}
     (stp.fields||[]).forEach(f=>{
       const w=el('div','f');w.appendChild(el('span','lab',esc(f.label)));
       if(f.chips){w.appendChild(chips(f.k,f.chips,f.label));}
@@ -804,6 +812,10 @@ save();
   }
   document.addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse')return;ev=e;if(!raf)raf=requestAnimationFrame(move);},{passive:true});
 })();
+</script>
+<script>
+/* 자료 모음 돌아가기: 내려받은 묶음을 파일로 열었을 때는 공개 자료 모음으로 (2026-12-19) */
+(function(){var a=document.getElementById('hubBack');if(a&&location.protocol==='file:')a.href='https://isjee2010-cell.github.io/math-ai-training/';})();
 </script>
 </body>
 </html>
