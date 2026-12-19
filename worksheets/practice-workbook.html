@@ -14,6 +14,8 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:18px}
+/* 줄바꿈: 낱말 중간에서 끊지 않고, 마지막 줄에 한두 글자만 남기지 않기 */
+body{word-break:keep-all;overflow-wrap:break-word;text-wrap-style:pretty}h1,h2,h3,h4,h5,h6,td,th{text-wrap-style:balance}
 button{font-family:inherit;cursor:pointer}
 textarea,input{font-family:inherit;color:var(--ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -342,7 +344,7 @@ const STAGES=[
  ]},
 {id:'s1',tab:'① 설계',title:'① 설계',tm:'09:55–10:40 · 45분',
  goal:'공개 성취기준에서 출발해 모둠 단원의 1~3차시 흐름을 정합니다.',
- out:'산출물: 1~3차시 흐름표 → 캔버스 ① 줄',
+ out:'산출물: 1~3차시 흐름표 → 캔버스\u00a0①\u00a0줄',
  pad:'1~3차시 흐름표, 그리고 "버린 것 하나와 그 까닭" 한 줄',
  talk:'AI가 짠 흐름에서 버릴 것 하나는 무엇이고, 왜 버리는가?',
  steps:[
@@ -382,7 +384,7 @@ const STAGES=[
  ]},
 {id:'s2',tab:'② 준비',title:'② 준비',tm:'10:50–11:50 · 60분',
  goal:'각자 자기 차시의 수업 자료 1개를 만들고, 자료 안에 "생각할 틈"을 넣습니다. 모둠 4명이 종류를 나눠요.',
- out:'산출물: 1인 1자료 (링크 또는 캡처) → 캔버스 ② 줄',
+ out:'산출물: 1인 1자료 (링크 또는 캡처) → 캔버스\u00a0②\u00a0줄',
  pad:'만든 자료(링크 또는 캡처)와 "학생이 멈춰서 생각하는 곳" 한 줄',
  talk:'이 자료에서 학생이 멈춰서 생각하는 곳은 어디인가?',
  steps:[
@@ -423,7 +425,7 @@ const STAGES=[
  ]},
 {id:'s3',tab:'③ 실행',title:'③ 실행',tm:'13:15–14:05 · 50분',
  goal:'수업 중 AI가 들어갈 장면을 정합니다. 노트북 챗봇과 확인 퀴즈 세트 중 하나를 골라 만들고, 서로 깨뜨려 봅니다.',
- out:'산출물: 수업 중 AI 사용 장면 1개 → 캔버스 ③ 줄',
+ out:'산출물: 수업 중 AI 사용 장면 1개 → 캔버스\u00a0③\u00a0줄',
  pad:'챗봇 지침 또는 퀴즈 세트, 그리고 깨뜨려 본 결과 한 줄 (어떤 말에 무너졌는지, 어떻게 고쳤는지)',
  talk:'수업 중에 학생이 AI를 직접 쓰게 할 것인가, 교사만 쓸 것인가?',
  steps:[
@@ -458,7 +460,7 @@ const STAGES=[
  ]},
 {id:'s4',tab:'④ 평가',title:'④ 평가',tm:'14:05–14:45 · 40분',
  goal:'AI가 평가를 어디까지 도울 수 있는지 직접 비교합니다. 문항 변형은 모두 하고, 채점 비교는 빨리 끝난 모둠이 합니다.',
- out:'산출물: 형성평가 문항과 채점 기준 → 캔버스 ④ 줄',
+ out:'산출물: 형성평가 문항과 채점 기준 → 캔버스\u00a0④\u00a0줄',
  pad:'변형한 형성평가 문항과 채점 기준, 그리고 직접 풀어 확인한 것 한 줄',
  talk:'AI 채점 초안에서 어디부터 교사가 직접 볼 것인가?',
  steps:[
