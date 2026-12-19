@@ -95,6 +95,20 @@ details.example th{background:#F6EBCB;font-size:14px}
 .gallery b{display:block;font-size:15.5px}
 .gallery .g1{border-color:#CFC6F2} .gallery .g2{border-color:#EBD493} .gallery .g3{border-color:#A9DCC8}
 
+/* 패들렛과 함께 */
+a.btn{text-decoration:none;display:inline-block}
+.padcard{background:var(--mint);border:2px dashed var(--teal);border-radius:16px;padding:12px 18px;margin-bottom:14px}
+.padcard>b{display:block;font-size:17.5px;color:var(--teal-d);margin-bottom:6px}
+.padsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none}
+.padsteps li{background:#fff;border-radius:12px;padding:9px 12px;font-size:15.5px;line-height:1.5;display:flex;gap:9px;align-items:flex-start}
+.padsteps .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+mark{background:linear-gradient(transparent 58%,#FFE27A 58%);color:inherit;font-weight:800;padding:0 1px}
+.stpad{border:1.5px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:10px;padding:4px 8px;font-size:13.5px;font-weight:700;transition:.15s}
+.stpad:hover{background:var(--mint)}
+.stpad.done{background:var(--teal-d);border-color:var(--teal-d);color:#fff}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:90;max-width:min(92vw,640px);text-align:center}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast,.stpad{transition:none}}
 footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
 .print-only{display:none}
 .mirror{display:none}
@@ -105,13 +119,13 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
   .grid .h:not(.stage){display:none}
   .cell{border-left:none}
   .cell:not(.st)::before{content:attr(data-col);font-size:13px;font-weight:700;color:var(--muted)}
-  .principles,.gallery{grid-template-columns:1fr}
+  .principles,.gallery,.padsteps{grid-template-columns:1fr}
 }
 
 @media print{
   @page{size:A4 landscape;margin:8mm}
   body{background:#fff;font-size:11px;line-height:1.35}
-  header,.no-print,details.example,.paste-card,.chips,.p4 .x,#addP4{display:none!important}
+  header,.no-print,.toast,details.example,.paste-card,.chips,.p4 .x,#addP4{display:none!important}
   main{max-width:none;padding:0}
   h1{font-size:18px;margin-bottom:2px}
   .sub{font-size:11px;margin-bottom:6px}
@@ -149,6 +163,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
   <div class="logo">🧭 AI 활용 수업 설계 캔버스<span>교사가 지키는 세 가지로 채우는 모둠 캔버스</span></div>
   <div class="tools">
     <button class="btn" id="btnCheck" type="button">빈칸 점검</button>
+    <a class="btn ghost" id="btnPad" href="#" target="math-ai-padlet" rel="noopener">📮 패들렛 열기</a>
     <button class="btn ghost" id="btnText" type="button">글로 복사</button>
     <button class="btn quiet" id="btnSave" type="button">파일로 저장</button>
     <button class="btn quiet" id="btnLoad" type="button">파일 불러오기</button>
@@ -213,6 +228,15 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
     <div class="msg" id="lineMsg" role="status"></div>
   </section>
 
+  <section class="padcard no-print" aria-label="패들렛과 함께 쓰기">
+    <b>📮 만든 것은 패들렛에, 캔버스에는 한 줄만</b>
+    <ol class="padsteps">
+      <li><span class="n">1</span><span>만든 파일·링크·캡처는 캔버스에 넣지 말고 <mark>패들렛의 같은 단계 칸</mark>에 바로 올려요.</span></li>
+      <li><span class="n">2</span><span>캔버스에는 무엇을 만들었는지, 세 원칙을 어떻게 지켰는지 한 줄씩만 적어요.</span></li>
+      <li><span class="n">3</span><span>줄을 채웠으면 단계 칸의 <b>📮 단추</b>를 눌러요. 글이 복사되고 패들렛이 열려요. 같은 칸에 붙여 넣으면 끝!</span></li>
+    </ol>
+  </section>
+
   <section class="grid" id="grid" aria-label="수업 설계 캔버스">
     <div class="h stage">단계<small>산출물 (링크·한 줄)</small></div>
     <div class="h tool">쓰는 AI·도구<small>어떤 AI, 스킬, 도구를 썼나</small></div>
@@ -240,6 +264,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
 </main>
 
 <footer>✏️ made by 지인섭 · 2026 AI를 활용한 수학 수업 설계 연수</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -259,7 +284,7 @@ const STAGES=[
   {k:'s1',nm:'① 설계',tm:'09:55–10:40',
    ph:{out:'1~3차시 흐름표',tool:'예: 설계 도우미 스킬',agree:'AI에게 먼저 준 것(성취기준 원문, 학생 수준, 차시 수, 수업 형태)과 모둠이 고른 차시 나누기 안',gap:'흐름표에서 학생이 먼저 예측하거나 판단하는 순간',check:'차시 목표를 성취기준 문장과 대조 / AI 흐름에서 버린 것 하나·지킨 것 하나'}},
   {k:'s2',nm:'② 준비',tm:'10:50–11:50',
-   ph:{out:'1인 1자료: 이름 – 자료 (링크)',tool:'예: Claude 아티팩트, 도입 웹툰 도우미, Gemini 노트북 → 캔바',agree:'학생이 이 자료로 발견해야 할 것, 학교 기기 환경',gap:'학생이 자료 앞에서 멈춰서 생각하는 곳',check:'모둠원이 직접 눌러 봄, 그래프 수치와 식을 교사가 다시 계산'}},
+   ph:{out:'1인 1자료: 이름 – 자료 이름 (파일은 패들렛 ② 칸에)',tool:'예: Claude 아티팩트, 도입 웹툰 도우미, Gemini 노트북 → 캔바',agree:'학생이 이 자료로 발견해야 할 것, 학교 기기 환경',gap:'학생이 자료 앞에서 멈춰서 생각하는 곳',check:'모둠원이 직접 눌러 봄, 그래프 수치와 식을 교사가 다시 계산'}},
   {k:'s3',nm:'③ 실행',tm:'13:15–14:05',
    ph:{out:'수업 중 AI 사용 장면 1개 (언제·누가·무엇을)',tool:'예: Gemini 노트북 챗봇 / 문항 도우미로 만든 확인 퀴즈',agree:'교사만 쓸지 학생도 쓸지, 챗봇 지침(힌트 단계·다루지 않을 것·하지 않는 것)',gap:'답 대신 주는 힌트 단계, 퀴즈의 오답 보기와 되묻기',check:'깨뜨려 보기 결과: 답만 알려 줘 / 범위 밖 질문 / 틀린 풀이 우기기'}},
   {k:'s4',nm:'④ 평가',tm:'14:05–14:45',
@@ -267,6 +292,12 @@ const STAGES=[
   {k:'s5',nm:'⑤ 성찰',tm:'14:55–15:15',
    ph:{out:'KPT 글 (패들렛)',tool:'예: KPT 성찰 보드',agree:'모둠이 합의한 AI 사용 규칙',gap:'다음 수업에서 학생에게 남겨 둘 생각할 틈',check:'오늘 AI가 틀린 순간과 알아챈 방법'}}
 ];
+
+/* 연수 패들렛. 다른 보드를 쓰려면 주소 끝에 ?padlet=패들렛주소 */
+const PADLET=(()=>{const d='https://padlet.com/eulerian257/2027-1-ai-s026etxlk2wizk9swu0c';
+  try{const u=new URLSearchParams(location.search).get('padlet');if(!u)return d;const url=new URL(u);
+    return (url.protocol==='https:'&&/(^|\.)padlet\.(com|org)$/.test(url.hostname))?url.href:d;}catch(e){return d;}})();
+document.getElementById('btnPad').href=PADLET;
 
 let S=load()||blank();
 function blank(){
@@ -340,6 +371,10 @@ STAGES.forEach((s,i)=>{
   st.innerHTML='<div class="nm"></div><div class="tm"></div>';
   st.querySelector('.nm').textContent=s.nm;st.querySelector('.tm').textContent=s.tm;
   st.appendChild(ta(s.k,'out',s.ph.out,s.nm+' 산출물'));
+  const pb=document.createElement('button');pb.type='button';pb.className='stpad no-print';
+  pb.textContent='📮 패들렛 '+s.nm.charAt(0)+' 칸에 올리기';pb.title='이 줄을 글로 복사하고 패들렛을 열어요';
+  pb.addEventListener('click',()=>postRow(s,pb));
+  st.appendChild(pb);
   grid.appendChild(st);
   COLS.forEach(c=>{
     const cell=document.createElement('div');cell.className='cell';cell.dataset.col=c.name;cell.dataset.stage=s.k;cell.dataset.colKey=c.k;
@@ -427,6 +462,28 @@ document.getElementById('btnCheck').addEventListener('click',()=>{
   checkMsg.scrollIntoView({behavior:'smooth',block:'center'});
 });
 
+/* 한 줄을 패들렛으로 */
+const toastEl=document.getElementById('toast');let toastT=null;
+function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),4200);}
+function rowText(s){
+  const r=S.rows[s.k];
+  const L=[];
+  const who=[S.team,S.grade,S.unit].filter(x=>x&&x.trim()).join(' · ');
+  L.push(s.nm+(r.out.trim()?' — '+r.out.trim():'')+(who?'  ['+who+']':''));
+  COLS.forEach(c=>{if(r[c.k].trim())L.push('· '+c.name+': '+r[c.k].trim().replace(/\n/g,' / '));});
+  return L.join('\n');
+}
+function openPadlet(){const w=window.open(PADLET,'math-ai-padlet');if(w){try{w.opener=null;}catch(e){}}return !!w;}
+function postRow(s,btn){
+  const r=S.rows[s.k];
+  if(!Object.values(r).some(v=>v.trim())){toast(s.nm+' 줄이 비어 있어요. 먼저 한 칸이라도 적어 주세요.');return;}
+  copy(rowText(s)).then(ok=>{
+    const opened=openPadlet();
+    if(ok){btn.textContent='복사됨 ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent='📮 패들렛 '+s.nm.charAt(0)+' 칸에 올리기';btn.classList.remove('done');},2200);}
+    toast(ok?('복사했어요. 패들렛의 '+s.nm+' 칸에서 + 를 누르고 붙여 넣으세요.'+(opened?'':' (팝업이 막혀 있으면 위의 📮 패들렛 열기를 누르세요)')):'복사가 막혔어요. 표의 글을 직접 골라 복사하세요.');
+  });
+}
+
 /* 글로 복사 */
 function asText(){
   const L=[];
@@ -453,7 +510,7 @@ function fallback(text){
 }
 document.getElementById('btnText').addEventListener('click',()=>{
   const text=asText();
-  copy(text).then(ok=>say(checkMsg,ok?'캔버스 내용을 글로 복사했어요. 패들렛이나 메신저에 붙여 넣으세요.':'복사가 막혔어요. 아래 글을 직접 복사하세요:\n'+text,ok));
+  copy(text).then(ok=>say(checkMsg,ok?'캔버스 전체를 글로 복사했어요. 패들렛에 붙여 넣거나 모둠원에게 보내세요.':'복사가 막혔어요. 아래 글을 직접 복사하세요:\n'+text,ok));
   checkMsg.scrollIntoView({behavior:'smooth',block:'center'});
 });
 

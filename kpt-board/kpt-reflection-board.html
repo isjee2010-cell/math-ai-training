@@ -410,16 +410,15 @@ $('btnCopy').onclick=()=>{
   } else {ta.select();document.execCommand('copy')?ok():(m.className='msg bad',m.textContent='글을 직접 드래그해 복사해 주세요.');}
 };
 
-/* 강사가 주소 뒤에 ?padlet=패들렛주소 를 붙여 나눠 주면 '패들렛 열기' 단추가 생긴다 */
+/* 연수 패들렛으로 가는 '패들렛 열기' 단추. 다른 보드를 쓰려면 주소 끝에 ?padlet=패들렛주소 */
 (function(){
+  let href='https://padlet.com/eulerian257/2027-1-ai-s026etxlk2wizk9swu0c';
   const u=new URLSearchParams(location.search).get('padlet');
-  if(!u)return;
-  try{
+  if(u){try{
     const url=new URL(u);
-    if(url.protocol==='https:'&&/(^|\.)padlet\.(com|org)$/.test(url.hostname)){
-      $('btnPadlet').href=url.href; $('btnPadlet').classList.remove('hidden');
-    }
-  }catch(e){}
+    if(url.protocol==='https:'&&/(^|\.)padlet\.(com|org)$/.test(url.hostname))href=url.href;
+  }catch(e){}}
+  $('btnPadlet').href=href; $('btnPadlet').target='math-ai-padlet'; $('btnPadlet').classList.remove('hidden');
 })();
 
 $('btnPrint').onclick=()=>window.print();
