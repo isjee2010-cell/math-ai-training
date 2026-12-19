@@ -125,7 +125,7 @@ mark{background:linear-gradient(transparent 56%,#FFE27A 56%);color:inherit;font-
 .cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .case .ic{font-size:27px}
 .case b{display:block;font-size:17.5px;color:var(--accent-d)}
-.case b small{font-weight:400;color:var(--muted)}
+.case b small,.app b small{font-weight:400;color:var(--muted)}
 .case .d{display:block;font-size:15px;color:var(--muted);line-height:1.5}
 .rules3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .rule{background:#FCFBFE;font-size:16px;line-height:1.55}
@@ -158,18 +158,18 @@ mark{background:linear-gradient(transparent 56%,#FFE27A 56%);color:inherit;font-
 
 <section class="sec"><h2><span class="em">🖥️</span>오늘 쓰는 웹앱</h2>
 <div class="grid">
-<a class="app" href="worksheets/practice-workbook.html"><span class="ic">📝</span><div><span class="when">하루 종일</span><b>실습지 · 프롬프트 카드</b><p>단계마다 협의 → 만들기 → 검증. 카드를 눌러 복사해 AI에 붙여 넣어요.</p></div></a>
-<a class="app" href="canvas/lesson-design-canvas.html"><span class="ic">🧭</span><div><span class="when">모둠 결과물</span><b>수업 설계 캔버스</b><p>1~3차시를 다섯 단계 칸에 정리해요. 스킬이 준 '캔버스 한 줄'을 붙여 넣으면 칸이 채워져요.</p></div></a>
-<a class="app" href="kpt-board/kpt-reflection-board.html"><span class="ic">🪞</span><div><span class="when">⑤ 성찰</span><b>KPT 성찰 보드</b><p>K 잘 된 것, P AI가 틀린 순간, T 나의 네 번째 원칙.</p></div></a>
+<a class="app" href="worksheets/practice-workbook.html" target="math-ai-workbook"><span class="ic">📝</span><div><span class="when">하루 종일</span><b>실습지 · 프롬프트 카드 <small>↗</small></b><p>단계마다 협의 → 만들기 → 검증. 카드를 눌러 복사해 AI에 붙여 넣어요.</p></div></a>
+<a class="app" href="canvas/lesson-design-canvas.html" target="math-ai-canvas"><span class="ic">🧭</span><div><span class="when">모둠 결과물</span><b>수업 설계 캔버스 <small>↗</small></b><p>1~3차시를 다섯 단계 칸에 정리해요. 스킬이 준 '캔버스 한 줄'을 붙여 넣으면 칸이 채워져요.</p></div></a>
+<a class="app" href="kpt-board/kpt-reflection-board.html" target="math-ai-kpt"><span class="ic">🪞</span><div><span class="when">⑤ 성찰</span><b>KPT 성찰 보드 <small>↗</small></b><p>K 잘 된 것, P AI가 틀린 순간, T 나의 네 번째 원칙.</p></div></a>
 </div>
-<p class="tip">💾 적은 내용은 <mark>지금 쓰는 브라우저에만 저장</mark>돼요. 컴퓨터실 PC라면 끝날 때 파일로 저장하거나 인쇄해서 챙기세요.</p>
+<p class="tip">🗂️ 웹앱은 저마다 새 탭에서 열리고, 다시 눌러도 그 탭으로 가요. 오른쪽 위 <b>← 연수 자료 모음</b>을 누르면 이 탭으로 돌아와요.<br>💾 적은 내용은 <mark>지금 쓰는 브라우저에만 저장</mark>돼요. 컴퓨터실 PC라면 끝날 때 파일로 저장하거나 인쇄해서 챙기세요.</p>
 </section>
 
 <section class="sec"><h2><span class="em">⬇️</span>내려받기</h2>
 <div class="dlg">
 <a class="dlt" href="downloads/math-ai-skills-5.zip"><span class="ic">🧰</span><span><b>스킬 5종 묶음</b><small>math-ai-skills-5.zip · 68KB</small><span class="d">설계·발문·문항·웹툰·프롬프트 검증 도우미, 넣는 법 포함</span></span></a>
 <a class="dlt" href="downloads/math-ai-chat-md-5.zip"><span class="ic">📎</span><span><b>설치 없이 쓰는 md 5종</b><small>math-ai-chat-md-5.zip · 30KB</small><span class="d">대화창에 첨부해서 써요</span></span></a>
-<a class="dlt" href="downloads/math-ai-practice-pack.zip"><span class="ic">🗂️</span><span><b>실습 웹앱 묶음</b><small>math-ai-practice-pack.zip · 45KB</small><span class="d">위 웹앱 세 개를 내 컴퓨터에서 열 때, 압축을 풀어 폴더째 열기</span></span></a>
+<a class="dlt" href="downloads/math-ai-practice-pack.zip"><span class="ic">🗂️</span><span><b>실습 웹앱 묶음</b><small>math-ai-practice-pack.zip · 46KB</small><span class="d">위 웹앱 세 개를 내 컴퓨터에서 열 때, 압축을 풀어 폴더째 열기</span></span></a>
 <a class="dlt go" href="install-guide.html"><span class="ic">📖</span><span><b>스킬 넣는 법</b><small>웹페이지</small><span class="d">Claude · Gemini · ChatGPT별 순서와 시험해 볼 말</span></span></a>
 </div>
 </section>
@@ -191,6 +191,10 @@ mark{background:linear-gradient(transparent 56%,#FFE27A 56%);color:inherit;font-
 </section>
 <p class="note" style="text-align:center;margin-top:20px">made by 강원고 지쌤</p>
 </main>
+<script>
+/* 이 탭에 이름을 붙여, 웹앱의 '← 연수 자료 모음'이 새 탭 대신 이 탭으로 오게 해요 (2026-12-19) */
+window.name='math-ai-hub';
+</script>
 <script>
 /* 손길 효과: 상자 안의 빛이 마우스를 따라와요 (2026-12-19) */
 (function(){
