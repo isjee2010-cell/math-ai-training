@@ -473,7 +473,8 @@ const STAGES=[
      text:'아래 문항으로 형성평가를 하려고 해. 성취기준에 비추어 이 문항이 무엇을 재는지 한 줄로 말하고, 3단계 채점 기준(잘함·보통·노력 필요)을 제안해 줘. 기준마다 학생 답의 예를 하나씩 들어 줘.\n성취기준: {std}\n문항: {item}'}
    ]},
   {k:'만들기',min:10,
-   todo:['변형 갈래 하나를 골라 문항 세 개 만들기 (문제 변신 공작소의 네 갈래)','빨리 끝난 모둠은 가상 답안을 먼저 직접 채점한 뒤, 도전 카드로 AI 채점 초안 받기'],
+   todo:["변형 갈래 하나를 골라 문항 세 개 만들기 (아래 카드로, 또는 '이 문제, 바꿔 볼까?'로)",'빨리 끝난 모둠은 가상 답안을 먼저 직접 채점한 뒤, 도전 카드로 AI 채점 초안 받기'],
+   links:[["💬 '이 문제, 바꿔 볼까?' 열기 (내 Gemini API 키 필요)",'../variation/problem-variation.html']],
    cards:[
     {lv:'디딤',title:'숫자·조건 바꾸기',how:'수치나 조건만 바꿔 같은 풀이 구조를 다시 연습하게 해요.',
      text:'아래 문항의 숫자와 조건만 바꿔 3개 만들어 줘. 풀이 구조는 그대로 두고, 성취기준 범위 안에서. 문항마다 정답과 풀이, 원래 문항과 달라진 점 한 줄을 붙여 줘.\n성취기준: {std}\n원래 문항: {item}'},
@@ -681,7 +682,7 @@ STAGES.forEach((s,si)=>{
     box.appendChild(el('h3',null,esc(stp.k)+' <small>'+stp.min+'분</small>'));
     const body=el('div','sbody');const L=el('div');const R=el('div','cards');const WIDE=el('div','wide');
     if(stp.todo){const ul=el('ul','todo');stp.todo.forEach(t=>ul.appendChild(el('li',null,esc(t))));L.appendChild(ul);}
-    if(stp.links){const d=el('p','no-print');stp.links.forEach(([t,h])=>{const a=el('a','btn ghost',esc(t));a.href=h;a.target=/canvas/.test(h)?'math-ai-canvas':/kpt-board/.test(h)?'math-ai-kpt':'_blank';if(a.target==='_blank')a.rel='noopener';a.style.marginRight='6px';a.style.display='inline-block';a.style.marginBottom='8px';d.appendChild(a);});L.appendChild(d);}
+    if(stp.links){const d=el('p','no-print');stp.links.forEach(([t,h])=>{const a=el('a','btn ghost',esc(t));a.href=h;a.target=/canvas/.test(h)?'math-ai-canvas':/kpt-board/.test(h)?'math-ai-kpt':/variation/.test(h)?'math-ai-variation':'_blank';if(a.target==='_blank')a.rel='noopener';a.style.marginRight='6px';a.style.display='inline-block';a.style.marginBottom='8px';d.appendChild(a);});L.appendChild(d);}
     (stp.fields||[]).forEach(f=>{
       const w=el('div','f');w.appendChild(el('span','lab',esc(f.label)));
       if(f.chips){w.appendChild(chips(f.k,f.chips,f.label));}
