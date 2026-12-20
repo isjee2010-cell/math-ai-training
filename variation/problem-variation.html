@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이 문제, 바꿔 볼까? · 문항 변형 아이디어</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #FFFDF9;
+    --panel: #FFFFFF;
+    --panelSoft: #FAF8FF;
+    --border: #ECE7F6;
+    --borderSoft: #F2EEFA;
+    --textPrimary: #3A3550;
+    --textMuted: #8B86A0;
+    --textFaint: #B7B2C8;
+    --accent: #8B80F9;
+    --accentSoft: #F0EEFF;
+    --accentLine: #C9C2F0;
+    --numColor: #FF8FA0;  --numBg: #FFF1F3;
+    --strColor: #4FA8E8;  --strBg: #EFF7FE;
+    --lvlColor: #F5A54B;  --lvlBg: #FFF6EB;
+    --ctxColor: #3FC087;  --ctxBg: #EDFAF3;
+    --ok: #3FC087;
+    --err: #E0637A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--textPrimary);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    padding: 24px 16px 60px;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .desc, .sub, .tip, .ideaText, .howList { text-wrap: pretty; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .eyebrow { font-size: 12px; letter-spacing: 1.5px; color: var(--textFaint); text-transform: uppercase; margin-bottom: 4px; }
+  h1 { font-size: 24px; font-weight: 700; margin: 4px 0 6px; }
+  .desc { font-size: 14px; color: var(--textMuted); margin: 0 0 20px; line-height: 1.6; }
+
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(60,50,100,0.03); }
+  .cardSoft { background: var(--panelSoft); border: 1px solid var(--borderSoft); border-radius: 12px; padding: 14px 16px; }
+
+  .stepHead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .stepNum { width: 26px; height: 26px; border-radius: 50%; background: var(--accentSoft); color: var(--accent); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .stepTitle { font-size: 15px; font-weight: 700; }
+  .stepBadge { margin-left: auto; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--borderSoft); color: var(--textFaint); white-space: nowrap; }
+  .stepBadge.ok { background: #EDFAF3; color: var(--ok); }
+
+  .sub { font-size: 12px; color: var(--textFaint); line-height: 1.6; margin: 0 0 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  input[type=text], input[type=password], textarea {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; color: var(--textPrimary); font-size: 14px; font-family: inherit; width: 100%;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  button { border: none; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 14px; font-family: inherit; min-height: 44px; }
+  .btnPrimary { background: var(--accent); color: #fff; padding: 10px 20px; box-shadow: 0 4px 12px #8B80F944; }
+  .btnPrimary:disabled { background: var(--accentLine); box-shadow: none; cursor: not-allowed; }
+  .btnGhost { background: var(--accentSoft); color: var(--accent); padding: 8px 14px; font-size: 12px; min-height: 44px; }
+  .btnDanger { background: #FFF1F3; color: var(--err); padding: 8px 14px; font-size: 12px; min-height: 44px; }
+
+  .errBox { color: var(--err); font-size: 12px; margin-top: 8px; min-height: 14px; line-height: 1.5; }
+  .okBox { color: var(--ok); font-size: 12px; margin-top: 8px; }
+
+  details.advSet { margin-top: 10px; }
+  details.advSet summary { font-size: 12px; color: var(--textFaint); cursor: pointer; }
+  details.advSet .row { margin-top: 8px; }
+
+  /* upload */
+  .dropZone {
+    border: 2px dashed var(--accentLine); border-radius: 12px; background: var(--panelSoft);
+    padding: 22px 14px; text-align: center; color: var(--textMuted); font-size: 13px; cursor: pointer; line-height: 1.6;
+  }
+  .dropZone.dragOver { border-color: var(--accent); background: var(--accentSoft); }
+  .previewImg { max-width: 100%; max-height: 220px; border-radius: 10px; border: 1px solid var(--border); display: block; margin: 10px auto 0; }
+
+  /* accordion sections */
+  details.axis { border: 1px solid var(--border); border-radius: 14px; background: var(--panel); margin-bottom: 10px; overflow: hidden; }
+  details.axis summary {
+    list-style: none; cursor: pointer; padding: 14px 16px; font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  details.axis summary::-webkit-details-marker { display: none; }
+  details.axis summary .arrow { margin-left: auto; color: var(--textFaint); transition: transform .15s; font-size: 12px; }
+  details.axis[open] summary .arrow { transform: rotate(90deg); }
+  .axisBody { padding: 0 16px 14px; }
+  .btnGrid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .morphBtn {
+    padding: 10px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    border: 1.5px solid transparent; min-height: 44px;
+  }
+  .morphBtn:disabled { opacity: .45; cursor: not-allowed; }
+  .ax-num .morphBtn { background: var(--numBg); color: var(--numColor); }
+  .ax-str .morphBtn { background: var(--strBg); color: var(--strColor); }
+  .ax-lvl .morphBtn { background: var(--lvlBg); color: var(--lvlColor); }
+  .ax-ctx .morphBtn { background: var(--ctxBg); color: var(--ctxColor); }
+  .axDot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* result cards */
+  .ideaCard {
+    border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 14px 14px 12px; margin-top: 10px; background: #fff;
+    animation: fadeIn .25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .ideaTag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .ideaText { font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
+  .ideaFoot { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .starBtn { background: none; border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 12px; color: var(--textMuted); min-height: 36px; }
+  .starBtn.saved { background: #FFF9E8; border-color: #F0DCA0; color: #C99A2E; }
+
+  .spinner { display: inline-block; width: 15px; height: 15px; border: 2.5px solid var(--accentLine); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -3px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loadingLine { font-size: 13px; color: var(--textMuted); margin-top: 12px; }
+
+  /* saved box */
+  .savedItem { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 10px; background: var(--panelSoft); position: relative; }
+  .savedItem .ideaText { font-size: 13px; }
+  .savedDel { position: absolute; top: 8px; right: 8px; background: none; border: none; color: var(--textFaint); font-size: 15px; min-height: 30px; min-width: 30px; padding: 0; }
+  .emptyMsg { font-size: 13px; color: var(--textFaint); text-align: center; padding: 14px 0; }
+
+  .tip { font-size: 12px; color: var(--textFaint); margin-top: 18px; line-height: 1.6; }
+  .footer { text-align: center; font-size: 12px; color: var(--textFaint); margin-top: 28px; }
+
+  .topRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .topRow .eyebrow { margin: 0; }
+  a.hub-back { flex: 0 0 auto; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; background: var(--accentSoft); border-radius: 999px; padding: 6px 14px; white-space: nowrap; transition: background-color .2s; }
+  a.hub-back:hover { background: #E4E0FF; }
+  .howList { margin: 8px 0 4px; padding-left: 20px; font-size: 13px; color: var(--textMuted); line-height: 1.7; }
+  .howList a { color: var(--accent); font-weight: 700; }
+  .rule { font-size: 12px; color: var(--textMuted); background: #FFF9E8; border: 1px solid #F3E3B5; border-radius: 10px; padding: 8px 12px; margin: 0 0 12px; line-height: 1.6; }
+  @media (max-width: 600px) { a.hub-back .hb-l { display: none; } }
+  @media print { a.hub-back { display: none; } }
+
+  /* print: only the saved box */
+  #printArea { display: none; }
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { display: block; position: absolute; left: 0; top: 0; width: 100%; padding: 20px; }
+    #printArea h2 { font-size: 18px; }
+    #printArea .pItem { border-bottom: 1px solid #ddd; padding: 10px 0; page-break-inside: avoid; }
+    #printArea .pTag { font-size: 11px; color: #777; }
+    #printArea .pText { font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topRow">
+    <div class="eyebrow">💬 교사용 · 문항 변형 아이디어</div>
+    <a class="hub-back" id="hubBack" href="../" target="math-ai-hub" title="연수 자료 모음 탭으로 돌아가요">← <span class="hb-l">연수 </span>자료 모음</a>
+  </div>
+  <h1>이 문제, 바꿔 볼까?</h1>
+  <p class="desc">수학 문제 하나를 올리면 숫자·구조·난이도·맥락 네 갈래로 바꿔 볼 아이디어를 함께 떠올려 주는 도구입니다. 가벼운 AI 모델을 사용하므로 완성된 문제보다는 <b>아이디어의 씨앗</b>을 얻는 용도로 활용하세요. 고른 아이디어는 <b>직접 풀어 보고</b> 다듬어 쓰세요.</p>
+
+  <!-- STEP 1: API -->
+  <div class="card">
+    <div class="stepHead">
+      <div class="stepNum">1</div>
+      <div class="stepTitle">Gemini API 연결</div>
+      <div class="stepBadge" id="apiBadge">미연결</div>
+    </div>
+    <p class="sub">🔒 API 키는 이 브라우저 <b>탭에만 임시 저장</b>되며, 탭을 닫으면 자동으로 삭제됩니다. 서버로 전송되거나 파일에 남지 않습니다.</p>
+    <div class="row">
+      <input type="password" id="apiKeyInput" placeholder="Gemini API 키를 붙여넣으세요" style="flex:1;min-width:200px" autocomplete="off">
+      <button class="btnPrimary" id="connectBtn" onclick="connectApi()">연결</button>
+      <button class="btnDanger" id="disconnectBtn" onclick="disconnectApi()" style="display:none">키 삭제</button>
+    </div>
+    <details class="advSet">
+      <summary>🔑 키가 없다면: 받는 법 (처음 한 번, 3분 정도)</summary>
+      <ol class="howList">
+        <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에 구글 계정으로 들어가세요. 학교 계정은 막혀 있을 수 있어 개인 계정을 권합니다.</li>
+        <li><b>API 키 만들기</b>(Create API key)를 눌러 키를 만들고 복사하세요.</li>
+        <li>위 칸에 붙여 넣고 <b>연결</b>을 누르세요.</li>
+      </ol>
+      <p class="sub" style="margin:4px 0 0">결제 정보를 연결하지 않은 무료 키로 충분합니다. 키는 비밀번호처럼 다루세요. 다른 사람에게 보내거나 패들렛·화면에 올리지 않습니다.</p>
+    </details>
+    <details class="advSet">
+      <summary>⚙️ 모델 설정 (기본: gemini-3.5-flash-lite)</summary>
+      <div class="row">
+        <input type="text" id="modelInput" class="mono" value="gemini-3.5-flash-lite" style="flex:1;min-width:200px;font-size:13px">
+      </div>
+      <p class="sub" style="margin:6px 0 0">모델명이 바뀌면 여기만 수정하면 됩니다.</p>
+    </details>
+    <div class="errBox" id="apiErr"></div>
+  </div>
+
+  <!-- STEP 2: PROBLEM INPUT -->
+  <div class="card">
+    <div class="stepHead">
+      <div class="stepNum">2</div>
+      <div class="stepTitle">문제 입력</div>
+      <div class="stepBadge" id="probBadge">대기</div>
+    </div>
+    <p class="sub">문제 <b>이미지</b>를 올리거나(사진·화면캡처), 아래에 직접 입력하세요. PDF는 해당 문제 부분을 화면 캡처해서 이미지로 올려주세요. 이미지를 올리면 AI가 문제 텍스트를 읽어옵니다 — 수식 인식이 틀린 부분은 아래 칸에서 직접 고친 뒤 확정하면 됩니다.</p>
+
+    <p class="rule">📌 교과서·문제집 사진 대신 <b>내가 만든 문항</b>을 넣으세요. 학생 이름이나 실제 학생 답안은 넣지 않습니다.</p>
+    <div class="dropZone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      📷 여기를 눌러 문제 이미지 선택<br><span style="font-size:12px;color:var(--textFaint)">(또는 이미지를 이 영역에 드래그 / 모바일에선 카메라 촬영 가능)</span>
+      <img id="previewImg" class="previewImg" style="display:none" alt="문제 이미지 미리보기">
+    </div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFile(this.files[0])">
+    <div class="row" style="margin-top:10px">
+      <button class="btnGhost" id="ocrBtn" onclick="runOcr()" disabled>🔍 이미지에서 문제 읽어오기</button>
+      <span class="loadingLine" id="ocrLoading" style="display:none;margin:0"><span class="spinner"></span>문제를 읽는 중...</span>
+    </div>
+
+    <div style="margin-top:14px">
+      <p class="sub" style="margin-bottom:6px">문제 텍스트 (확인·수정 가능)</p>
+      <textarea id="problemText" placeholder="예) 함수 f(x) = 2sin(x) + 1 의 최댓값과 최솟값을 구하시오."></textarea>
+    </div>
+    <div class="row" style="margin-top:10px;justify-content:space-between">
+      <button class="btnPrimary" id="confirmProbBtn" onclick="confirmProblem()">✅ 이 문제로 확정</button>
+      <button class="btnGhost" onclick="resetProblem()">↺ 새 문제로 시작</button>
+    </div>
+    <div class="errBox" id="probErr"></div>
+  </div>
+
+  <!-- STEP 3: MORPH BUTTONS -->
+  <div class="card">
+    <div class="stepHead">
+      <div class="stepNum">3</div>
+      <div class="stepTitle">변형 아이디어 버튼</div>
+    </div>
+    <p class="sub">버튼을 누르면 확정된 문제를 바탕으로 변형 아이디어 3개를 제안합니다. 마음에 드는 카드는 ⭐로 보관하세요.</p>
+
+    <details class="axis ax-num" open>
+      <summary><span class="axDot" style="background:var(--numColor)"></span>🔢 숫자·조건 바꾸기 <span class="arrow">▶</span></summary>
+      <div class="axisBody"><div class="btnGrid">
+        <button class="morphBtn m" data-label="숫자 바꾸기" data-prompt="문제 속 숫자(계수, 상수 등)를 바꿔서 난이도나 계산 느낌이 달라지는 변형 아이디어를 제안해줘. 어떤 숫자를 왜 그렇게 바꾸는지 의도도 함께.">숫자 바꾸기</button>
+        <button class="morphBtn m" data-label="조건 추가" data-prompt="문제에 조건을 하나 추가해서 더 깊은 사고를 요구하는 변형 아이디어를 제안해줘.">조건 추가</button>
+        <button class="morphBtn m" data-label="조건 제거·완화" data-prompt="문제의 조건을 하나 제거하거나 완화해서 답이 여러 개가 되거나 열린 문제가 되는 변형 아이디어를 제안해줘.">조건 제거·완화</button>
+      </div></div>
+    </details>
+
+    <details class="axis ax-str">
+      <summary><span class="axDot" style="background:var(--strColor)"></span>🔄 구조 바꾸기 <span class="arrow">▶</span></summary>
+      <div class="axisBody"><div class="btnGrid">
+        <button class="morphBtn m" data-label="역문제" data-prompt="이 문제의 조건과 결론을 뒤집은 '역문제' 형태의 변형 아이디어를 제안해줘. (답을 주고 조건을 찾게 하는 방식 등)">역문제 만들기</button>
+        <button class="morphBtn m" data-label="참·거짓형" data-prompt="이 문제를 참·거짓(O/X) 판별 또는 옳은 것 고르기(ㄱ,ㄴ,ㄷ 합답형) 형태로 바꾸는 변형 아이디어를 제안해줘.">참·거짓형</button>
+        <button class="morphBtn m" data-label="빈칸 채우기형" data-prompt="이 문제의 풀이 과정 일부를 빈칸으로 만들어 채우게 하는 변형 아이디어를 제안해줘.">빈칸 채우기형</button>
+        <button class="morphBtn m" data-label="서술형" data-prompt="이 문제를 풀이 과정과 근거 설명을 요구하는 서술형으로 바꾸는 변형 아이디어를 제안해줘. 채점 포인트도 간단히.">서술형으로</button>
+      </div></div>
+    </details>
+
+    <details class="axis ax-lvl">
+      <summary><span class="axDot" style="background:var(--lvlColor)"></span>📊 난이도 조절 <span class="arrow">▶</span></summary>
+      <div class="axisBody"><div class="btnGrid">
+        <button class="morphBtn m" data-label="쉽게" data-prompt="이 문제를 한 단계 쉽게 만드는 변형 아이디어를 제안해줘. (기초가 부족한 학생도 접근할 수 있게)">한 단계 쉽게</button>
+        <button class="morphBtn m" data-label="어렵게" data-prompt="이 문제를 한 단계 어렵게 만드는 변형 아이디어를 제안해줘. (상위권 변별용)">한 단계 어렵게</button>
+        <button class="morphBtn m" data-label="함정 추가" data-prompt="학생들이 자주 하는 실수나 오개념을 건드리는 '함정 요소'를 넣은 변형 아이디어를 제안해줘. 어떤 오개념을 겨냥하는지도 함께.">함정 요소 추가</button>
+      </div></div>
+    </details>
+
+    <details class="axis ax-ctx">
+      <summary><span class="axDot" style="background:var(--ctxColor)"></span>🌍 맥락 입히기 <span class="arrow">▶</span></summary>
+      <div class="axisBody"><div class="btnGrid">
+        <button class="morphBtn m" data-label="실생활" data-prompt="이 문제에 실생활 상황(스토리텔링)을 입힌 변형 아이디어를 제안해줘. 그 학교급 학생이 공감할 만한 소재로.">실생활 상황 입히기</button>
+        <button class="morphBtn m" data-label="타 단원 융합" data-prompt="이 문제를 같은 학교급 수학의 다른 단원 개념과 융합하는 변형 아이디어를 제안해줘. 어떤 단원과 어떻게 연결되는지 명시해줘.">다른 단원과 융합</button>
+      </div></div>
+    </details>
+
+    <div class="loadingLine" id="morphLoading" style="display:none"><span class="spinner"></span>아이디어를 만드는 중...</div>
+    <div id="morphResults"></div>
+    <div class="errBox" id="morphErr"></div>
+  </div>
+
+  <!-- STEP 4: FREE PROMPT -->
+  <div class="card">
+    <div class="stepHead">
+      <div class="stepNum">4</div>
+      <div class="stepTitle">자유 질문</div>
+    </div>
+    <p class="sub">버튼에 없는 변형 방향을 직접 물어보세요. 확정된 문제가 자동으로 함께 전달됩니다.</p>
+    <textarea id="freePrompt" style="min-height:70px" placeholder="예) 이 문제를 모둠 활동용 협력 과제로 바꾸려면? / 그래프 없이 말로만 풀 수 있게 바꾸면?"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btnPrimary" id="freeBtn" onclick="runFree()">💬 물어보기</button>
+      <span class="loadingLine" id="freeLoading" style="display:none;margin:0"><span class="spinner"></span>생각 중...</span>
+    </div>
+    <div id="freeResults"></div>
+    <div class="errBox" id="freeErr"></div>
+  </div>
+
+  <!-- STEP 5: SAVED -->
+  <div class="card">
+    <div class="stepHead">
+      <div class="stepNum">5</div>
+      <div class="stepTitle">⭐ 아이디어 보관함</div>
+      <div class="stepBadge" id="savedBadge">0개</div>
+    </div>
+    <div id="savedList"><p class="emptyMsg">아직 보관된 아이디어가 없습니다. 마음에 드는 카드의 ⭐ 버튼을 눌러보세요.</p></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btnGhost" onclick="copyAll()">📋 전체 복사</button>
+      <button class="btnGhost" onclick="exportTxt()">📄 텍스트(.txt) 저장</button>
+      <button class="btnGhost" onclick="exportDoc()">📝 워드(.doc) 저장</button>
+      <button class="btnGhost" onclick="window.print()">🖨️ PDF로 인쇄</button>
+      <button class="btnDanger" onclick="clearSaved()">🗑 비우기</button>
+    </div>
+    <div class="okBox" id="savedMsg"></div>
+    <p class="sub" style="margin-top:8px">⚠️ 보관함은 탭을 닫으면 사라집니다. 수업 준비가 끝나면 꼭 저장해두세요.</p>
+  </div>
+
+  <p class="tip">Tip. flash-lite는 가벼운 모델이라 제안이 거칠 수 있습니다. 아이디어를 그대로 쓰기보다 "이 방향으로 내가 다듬으면 되겠다"는 출발점으로 활용하는 것이 가장 효과적입니다.</p>
+  <p class="footer">AI를 활용한 수학 수업 설계 · 중등수학 1정 연수</p>
+</div>
+
+<!-- print-only area -->
+<div id="printArea"></div>
+
+<script>
+/* ================= state ================= */
+const SS_KEY = 'pmw_gemini_key';
+let apiKey = sessionStorage.getItem(SS_KEY) || '';
+let imageData = null;        // { base64, mimeType }
+let confirmedProblem = '';
+let savedIdeas = [];         // { tag, text }
+let ideaSeq = 0;
+
+/* ================= step 1: API ================= */
+function apiUrl(){
+  const model = (document.getElementById('modelInput').value.trim() || 'gemini-3.5-flash-lite');
+  return `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+}
+function updateApiUi(){
+  const on = !!apiKey;
+  document.getElementById('apiBadge').textContent = on ? '연결됨' : '미연결';
+  document.getElementById('apiBadge').classList.toggle('ok', on);
+  document.getElementById('disconnectBtn').style.display = on ? '' : 'none';
+  document.getElementById('connectBtn').textContent = on ? '재연결' : '연결';
+  if (on) document.getElementById('apiKeyInput').placeholder = '연결됨 (키는 화면에 표시되지 않습니다)';
+}
+async function connectApi(){
+  const errEl = document.getElementById('apiErr');
+  errEl.textContent = '';
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (!key) { errEl.textContent = 'API 키를 입력해주세요.'; return; }
+  const btn = document.getElementById('connectBtn');
+  btn.disabled = true; btn.textContent = '확인 중...';
+  try {
+    const res = await fetch(apiUrl(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({ contents: [{ parts: [{ text: 'ping' }] }], generationConfig: { maxOutputTokens: 5 } })
+    });
+    if (!res.ok) {
+      const j = await res.json().catch(()=>({}));
+      throw new Error(j?.error?.message || `HTTP ${res.status}`);
+    }
+    apiKey = key;
+    sessionStorage.setItem(SS_KEY, key);
+    document.getElementById('apiKeyInput').value = '';
+    updateApiUi();
+  } catch(e){
+    errEl.textContent = '연결 실패: ' + (e.message || '') + ' — 키 또는 모델명을 확인해주세요.';
+  } finally {
+    btn.disabled = false; updateApiUi();
+    if (!apiKey) btn.textContent = '연결';
+  }
+}
+function disconnectApi(){
+  apiKey = '';
+  sessionStorage.removeItem(SS_KEY);
+  document.getElementById('apiKeyInput').placeholder = 'Gemini API 키를 붙여넣으세요';
+  updateApiUi();
+}
+function requireKey(errEl){
+  if (!apiKey) { errEl.textContent = '먼저 1단계에서 API 키를 연결해주세요.'; return false; }
+  errEl.textContent = '';
+  return true;
+}
+
+/* ================= Gemini call ================= */
+async function callGemini(parts, maxTokens){
+  const res = await fetch(apiUrl(), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+    body: JSON.stringify({
+      contents: [{ parts }],
+      generationConfig: { maxOutputTokens: maxTokens || 1500, temperature: 0.9 }
+    })
+  });
+  if (!res.ok) {
+    const j = await res.json().catch(()=>({}));
+    throw new Error(j?.error?.message || `HTTP ${res.status}`);
+  }
+  const data = await res.json();
+  const text = (data?.candidates?.[0]?.content?.parts || []).map(p=>p.text||'').join('').trim();
+  if (!text) throw new Error('빈 응답이 왔습니다. 다시 시도해주세요.');
+  return text;
+}
+
+/* ================= step 2: problem input ================= */
+const dropZone = document.getElementById('dropZone');
+dropZone.addEventListener('dragover', e=>{ e.preventDefault(); dropZone.classList.add('dragOver'); });
+dropZone.addEventListener('dragleave', ()=>dropZone.classList.remove('dragOver'));
+dropZone.addEventListener('drop', e=>{
+  e.preventDefault(); dropZone.classList.remove('dragOver');
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+});
+function handleFile(file){
+  const errEl = document.getElementById('probErr');
+  errEl.textContent = '';
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    errEl.textContent = '이미지 파일만 올릴 수 있습니다. PDF는 해당 부분을 화면 캡처해서 올려주세요.';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const base64 = reader.result.split(',')[1];
+    imageData = { base64, mimeType: file.type };
+    const img = document.getElementById('previewImg');
+    img.src = reader.result; img.style.display = 'block';
+    document.getElementById('ocrBtn').disabled = false;
+  };
+  reader.readAsDataURL(file);
+}
+async function runOcr(){
+  const errEl = document.getElementById('probErr');
+  if (!requireKey(errEl)) return;
+  if (!imageData) { errEl.textContent = '먼저 이미지를 올려주세요.'; return; }
+  const btn = document.getElementById('ocrBtn');
+  btn.disabled = true;
+  document.getElementById('ocrLoading').style.display = '';
+  try {
+    const text = await callGemini([
+      { inline_data: { mime_type: imageData.mimeType, data: imageData.base64 } },
+      { text: '이 이미지에 있는 수학 문제를 텍스트로 정확히 옮겨 적어줘. 수식은 일반 텍스트 표기(예: 2sin(x)+1, x^2, 1/2)로 써줘. 문제 텍스트만 출력하고 풀이나 설명은 붙이지 마.' }
+    ], 800);
+    document.getElementById('problemText').value = text;
+    errEl.textContent = '';
+  } catch(e){
+    errEl.textContent = '읽기 실패: ' + e.message;
+  } finally {
+    btn.disabled = false;
+    document.getElementById('ocrLoading').style.display = 'none';
+  }
+}
+function confirmProblem(){
+  const errEl = document.getElementById('probErr');
+  const text = document.getElementById('problemText').value.trim();
+  if (!text) { errEl.textContent = '문제 텍스트를 입력하거나 이미지에서 읽어온 뒤 확정해주세요.'; return; }
+  errEl.textContent = '';
+  confirmedProblem = text;
+  const badge = document.getElementById('probBadge');
+  badge.textContent = '확정됨'; badge.classList.add('ok');
+}
+function resetProblem(){
+  confirmedProblem = ''; imageData = null;
+  document.getElementById('problemText').value = '';
+  document.getElementById('previewImg').style.display = 'none';
+  document.getElementById('ocrBtn').disabled = true;
+  document.getElementById('fileInput').value = '';
+  const badge = document.getElementById('probBadge');
+  badge.textContent = '대기'; badge.classList.remove('ok');
+  document.getElementById('morphResults').innerHTML = '';
+  document.getElementById('freeResults').innerHTML = '';
+  document.getElementById('probErr').textContent = '';
+}
+function requireProblem(errEl){
+  if (!confirmedProblem) {
+    // allow implicit confirm if textarea has content
+    const t = document.getElementById('problemText').value.trim();
+    if (t) { confirmedProblem = t; confirmProblem(); }
+    else { errEl.textContent = '먼저 2단계에서 문제를 입력하고 확정해주세요.'; return false; }
+  }
+  errEl.textContent = '';
+  return true;
+}
+
+/* ================= idea cards ================= */
+const AXIS_COLORS = { '🔢':'var(--numColor)', '🔄':'var(--strColor)', '📊':'var(--lvlColor)', '🌍':'var(--ctxColor)', '💬':'var(--accent)' };
+function splitIdeas(text){
+  // model is asked to separate ideas with a line containing only ---
+  const parts = text.split(/\n\s*-{3,}\s*\n/).map(s=>s.trim()).filter(Boolean);
+  return parts.length ? parts : [text.trim()];
+}
+function renderIdeas(containerId, tag, emoji, ideas){
+  const wrap = document.getElementById(containerId);
+  const color = AXIS_COLORS[emoji] || 'var(--accent)';
+  ideas.forEach(txt=>{
+    const id = 'idea' + (++ideaSeq);
+    const card = document.createElement('div');
+    card.className = 'ideaCard';
+    card.style.borderLeftColor = color;
+    card.innerHTML = `
+      <span class="ideaTag" style="background:${'var(--accentSoft)'};color:${color}">${emoji} ${escapeHtml(tag)}</span>
+      <div class="ideaText">${escapeHtml(txt)}</div>
+      <div class="ideaFoot"><button class="starBtn" id="${id}">⭐ 보관하기</button></div>`;
+    wrap.prepend(card);
+    document.getElementById(id).addEventListener('click', function(){
+      if (this.classList.contains('saved')) return;
+      savedIdeas.push({ tag: emoji + ' ' + tag, text: txt });
+      this.classList.add('saved'); this.textContent = '⭐ 보관됨';
+      renderSaved();
+    });
+  });
+}
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ================= step 3: morph buttons ================= */
+const IDEA_FORMAT = '아이디어는 정확히 3개를 제안하고, 각 아이디어 사이는 --- 만 있는 줄로 구분해줘. 각 아이디어는 [변형 방향 한 줄] + [변형된 문제 예시 또는 스케치] + [교육적 의도 한 줄] 로 짧게 써줘. 마크다운 기호(#, *, **)는 쓰지 말고 일반 텍스트로.';
+
+document.querySelectorAll('.morphBtn.m').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    const errEl = document.getElementById('morphErr');
+    if (!requireKey(errEl) || !requireProblem(errEl)) return;
+    const axisEmoji = btn.closest('details').querySelector('summary').textContent.trim().match(/[🔢🔄📊🌍]/)?.[0] || '💬';
+    setMorphBusy(true);
+    try {
+      const text = await callGemini([{ text:
+`너는 중·고등학교 수학 교사의 문제 변형 브레인스토밍을 돕는 조력자야. 원 문제의 학교급과 성취기준 범위를 벗어나지 마.
+
+[원 문제]
+${confirmedProblem}
+
+[요청]
+${btn.dataset.prompt}
+
+${IDEA_FORMAT}` }], 1600);
+      renderIdeas('morphResults', btn.dataset.label, axisEmoji, splitIdeas(text));
+      errEl.textContent = '';
+    } catch(e){
+      errEl.textContent = '생성 실패: ' + e.message;
+    } finally {
+      setMorphBusy(false);
+    }
+  });
+});
+function setMorphBusy(b){
+  document.getElementById('morphLoading').style.display = b ? '' : 'none';
+  document.querySelectorAll('.morphBtn.m').forEach(x=>x.disabled = b);
+}
+
+/* ================= step 4: free prompt ================= */
+async function runFree(){
+  const errEl = document.getElementById('freeErr');
+  if (!requireKey(errEl) || !requireProblem(errEl)) return;
+  const q = document.getElementById('freePrompt').value.trim();
+  if (!q) { errEl.textContent = '질문을 입력해주세요.'; return; }
+  const btn = document.getElementById('freeBtn');
+  btn.disabled = true;
+  document.getElementById('freeLoading').style.display = '';
+  try {
+    const text = await callGemini([{ text:
+`너는 중·고등학교 수학 교사의 문제 변형 브레인스토밍을 돕는 조력자야. 원 문제의 학교급과 성취기준 범위를 벗어나지 마.
+
+[원 문제]
+${confirmedProblem}
+
+[교사의 질문]
+${q}
+
+질문에 맞는 변형 아이디어를 2~3개 제안해줘. 각 아이디어 사이는 --- 만 있는 줄로 구분하고, 마크다운 기호 없이 일반 텍스트로 간결하게 써줘.` }], 1600);
+    renderIdeas('freeResults', '자유 질문', '💬', splitIdeas(text));
+    errEl.textContent = '';
+  } catch(e){
+    errEl.textContent = '생성 실패: ' + e.message;
+  } finally {
+    btn.disabled = false;
+    document.getElementById('freeLoading').style.display = 'none';
+  }
+}
+
+/* ================= step 5: saved box & export ================= */
+function renderSaved(){
+  const list = document.getElementById('savedList');
+  document.getElementById('savedBadge').textContent = savedIdeas.length + '개';
+  if (!savedIdeas.length){
+    list.innerHTML = '<p class="emptyMsg">아직 보관된 아이디어가 없습니다. 마음에 드는 카드의 ⭐ 버튼을 눌러보세요.</p>';
+    return;
+  }
+  list.innerHTML = '';
+  savedIdeas.forEach((it, i)=>{
+    const div = document.createElement('div');
+    div.className = 'savedItem';
+    div.innerHTML = `<span class="ideaTag" style="background:#fff;color:var(--textMuted);border:1px solid var(--border)">${escapeHtml(it.tag)}</span>
+      <div class="ideaText">${escapeHtml(it.text)}</div>
+      <button class="savedDel" title="삭제">✕</button>`;
+    div.querySelector('.savedDel').addEventListener('click', ()=>{ savedIdeas.splice(i,1); renderSaved(); });
+    list.appendChild(div);
+  });
+}
+function savedAsText(){
+  const head = `[이 문제, 바꿔 볼까? — 변형 아이디어 모음]\n생성일: ${new Date().toLocaleDateString('ko-KR')}\n\n[원 문제]\n${confirmedProblem || '(미입력)'}\n\n`;
+  const body = savedIdeas.map((it,i)=>`${i+1}. (${it.tag})\n${it.text}`).join('\n\n----------------------------------------\n\n');
+  return head + body + '\n';
+}
+function flashMsg(msg){
+  const el = document.getElementById('savedMsg');
+  el.textContent = msg;
+  setTimeout(()=>{ el.textContent=''; }, 2500);
+}
+function requireSaved(){
+  if (!savedIdeas.length){ flashMsg('보관된 아이디어가 없습니다.'); return false; }
+  return true;
+}
+async function copyAll(){
+  if (!requireSaved()) return;
+  try {
+    await navigator.clipboard.writeText(savedAsText());
+    flashMsg('✅ 클립보드에 복사되었습니다.');
+  } catch(e){
+    flashMsg('복사 실패 — 텍스트 저장을 이용해주세요.');
+  }
+}
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 500);
+}
+function exportTxt(){
+  if (!requireSaved()) return;
+  downloadBlob(new Blob([savedAsText()], {type:'text/plain;charset=utf-8'}), '문제변형_아이디어.txt');
+  flashMsg('✅ 텍스트 파일로 저장했습니다.');
+}
+function exportDoc(){
+  if (!requireSaved()) return;
+  const items = savedIdeas.map((it,i)=>
+    `<p style="margin:14px 0 4px"><b>${i+1}. ${escapeHtml(it.tag)}</b></p><p style="white-space:pre-wrap;line-height:1.7;margin:0">${escapeHtml(it.text)}</p>`).join('<hr style="border:none;border-top:1px solid #ccc;margin:14px 0">');
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
+<body style="font-family:'Malgun Gothic',sans-serif;font-size:11pt">
+<h2>이 문제, 바꿔 볼까? — 변형 아이디어 모음</h2>
+<p style="color:#777">생성일: ${new Date().toLocaleDateString('ko-KR')}</p>
+<h3>원 문제</h3><p style="white-space:pre-wrap">${escapeHtml(confirmedProblem||'(미입력)')}</p>
+<h3>보관한 아이디어 (${savedIdeas.length}개)</h3>${items}
+</body></html>`;
+  downloadBlob(new Blob(['\ufeff', html], {type:'application/msword;charset=utf-8'}), '문제변형_아이디어.doc');
+  flashMsg('✅ 워드 파일로 저장했습니다. (워드/한글에서 열 수 있어요)');
+}
+function clearSaved(){
+  if (!savedIdeas.length) return;
+  if (!confirm('보관함을 모두 비울까요?')) return;
+  savedIdeas = [];
+  renderSaved();
+}
+/* print area sync */
+window.addEventListener('beforeprint', ()=>{
+  const pa = document.getElementById('printArea');
+  pa.innerHTML = `<h2>이 문제, 바꿔 볼까? — 변형 아이디어 모음</h2>
+    <p class="pTag">생성일: ${new Date().toLocaleDateString('ko-KR')}</p>
+    <div class="pItem"><div class="pTag">원 문제</div><div class="pText">${escapeHtml(confirmedProblem||'(미입력)')}</div></div>` +
+    savedIdeas.map((it,i)=>`<div class="pItem"><div class="pTag">${i+1}. ${escapeHtml(it.tag)}</div><div class="pText">${escapeHtml(it.text)}</div></div>`).join('');
+});
+
+/* ================= init ================= */
+updateApiUi();
+(function(){var a=document.getElementById('hubBack');if(a&&location.protocol==='file:')a.href='https://isjee2010-cell.github.io/math-ai-training/';})();
+</script>
+</body>
+</html>
